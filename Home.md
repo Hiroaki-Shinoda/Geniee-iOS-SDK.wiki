@@ -1,7 +1,7 @@
-## MoPub iOS SDK
+## Geniee iOS SDK
 
 ### [[Getting Started|Getting-Started]]
-### Integrating the MoPub SDK
+### Integrating the Geniee SDK
   
   - [[Integrating Banner Ads|Banner-Integration-For-iOS]]
   - [[Integrating Interstitial Ads|Interstitial-Integration-For-iOS]]
