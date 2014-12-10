@@ -1,1 +1,1 @@
-# Native-Ads-Integration-For-iOS
+# バナー広告の実装
