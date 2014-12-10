@@ -1,5 +1,6 @@
 **[[目次|Home]]**  
-**[[スタートガイド|Getting-Started]]**
+**スタートガイド**
+  - [[広告SDKの導入|Install-iOS-SDK]]
 
 **広告SDKの実装**
   - [[バナー広告の実装|Banner-Integration-For-iOS]]
