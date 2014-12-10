@@ -1,20 +1,13 @@
 ## Geniee iOS SDK
 
-### [[Getting Started|Getting-Started]]
-### Integrating the Geniee SDK
+### [[スタートガイド|Getting-Started]]
+### Geniee 広告SDKの実装
   
-  - [[Integrating Banner Ads|Banner-Integration-For-iOS]]
-  - [[Integrating Interstitial Ads|Interstitial-Integration-For-iOS]]
-  - [[Integrating Native Ads|Native-Ads-Integration]]
-  - [[Conversion Tracking|Conversion-Tracking]]
-  - [[Integrating Universal Apps|Integrating-Universal-Apps]]
-  - [Integrating With Unity](https://github.com/mopub/mopub-unity-ios-plugin)
+  - [[バナー広告の実装|Banner-Integration-For-iOS]]
+  - [[インタースティシャル広告の実装|Interstitial-Integration-For-iOS]]
+  - [[動画広告の実装|Video-Ads-Integration-For-iOS]]
+  - [[ネイティブ広告の実装|Native-Ads-Integration-For-iOS]]
+  - [[AdMobメディエーションAdapterの実装|Admob-Adapter-Integration-For-iOS]]
+  - [[GenieeメディエーションSDKの実装|Geniee-Mediation-Integration-For-iOS]]
 
-
-### Integrating with Third Party Networks
-  - [[Integrating Banner and Interstitial Third Party Ad Networks|Integrating-Third-Party-Ad-Networks]]
-  - [[Integrating Native Third Party Ad Networks|Integrating-Native-Third-Party-Ad-Networks]]
-  - [[Writing Custom Events for Unsupported Ad Networks|Custom-Events]]
-
-### Other
-  - [[Data Passing|Data-Passing]]
+### [[よくある質問(Ｑ＆Ａ)|QA-For-iOS]]
