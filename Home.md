@@ -1,6 +1,6 @@
 ## Geniee iOS SDK
 
-### [[スタートガイド|スタートガイド]]
+### [[スタートガイド|Getting-Started]]
 ### Geniee 広告SDKの実装
   
   - [[バナー広告の実装|Banner-Integration-For-iOS]]
