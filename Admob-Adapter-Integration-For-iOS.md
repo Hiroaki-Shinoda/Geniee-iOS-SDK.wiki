@@ -1,1 +1,1 @@
-# Native-Ads-Integration-For-iOS
+# AdMobメディエーションAdapterの実装
