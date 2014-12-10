@@ -1,1 +1,1 @@
-# Native-Ads-Integration-For-iOS
+# ネイティブ広告の実装
