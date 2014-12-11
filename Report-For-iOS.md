@@ -19,7 +19,7 @@
 https://github.com/geniee-ssp/Geniee-iOS-SDK/issues
 
 ### 記述種類のラベル
-記述内容により、下記種類のラベルを設定お願いします。
+記述内容によって、下記種類のラベルを設定お願いします。
 - bug：バグ報告
 - question：質問
 - enhancement：機能拡張、改善要望
