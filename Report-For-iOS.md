@@ -22,6 +22,7 @@ https://github.com/geniee-ssp/Geniee-iOS-SDK/issues
 - bug：バグ報告
 - question：質問
 - enhancement：機能拡張、改善要望
+
 記述を確認後、下記種類のラベルを設定します。
 - duplicate：重複
 - help wanted：求人
