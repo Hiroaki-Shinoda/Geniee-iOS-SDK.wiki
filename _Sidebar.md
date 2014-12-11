@@ -16,4 +16,4 @@
 **導入サポート**
   - [[よくある質問(Ｑ＆Ａ)|QA-For-iOS]]
   - [[Debugログ出力|Debug-Log-For-iOS]]
-  - [[バグ報告、要望|Report-For-iOS]]
+  - [[バグ報告と要望|Report-For-iOS]]
