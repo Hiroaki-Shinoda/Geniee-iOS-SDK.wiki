@@ -29,3 +29,5 @@ https://github.com/geniee-ssp/Geniee-iOS-SDK/issues
 - help wanted：求人
 - invalid：報告の間違い
 - wontfix：対処しない
+
+![image](images/report_label.png)
