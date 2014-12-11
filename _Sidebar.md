@@ -13,6 +13,7 @@
 **広告SDKの最適化**
   - [[広告SDKの最適化|Optimization-For-iOS]]
 
-**導入トラブル対処**
+**導入サポート**
   - [[よくある質問(Ｑ＆Ａ)|QA-For-iOS]]
   - [[Debugログ出力|Debug-Log-For-iOS]]
+  - [[バグ報告、要望|Report-For-iOS]]
