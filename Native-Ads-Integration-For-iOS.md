@@ -108,8 +108,9 @@ app_appid | アプリのID(ios:数値、Android:パッケージ)
 app_rating | アプリの評価
 app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
+    
+**Example Code**
 
-UITableViewControllerの実装例：
     ~~~ objective-c
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
     {
