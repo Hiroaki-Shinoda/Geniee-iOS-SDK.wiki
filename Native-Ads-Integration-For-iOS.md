@@ -84,7 +84,7 @@ UITableViewControllerの実装例：
    _nativeAdRequest.delegate = nil;
    ```
 
-## ネイティブ広告のレンダリングとインプレッショントラッキング
+## ネイティブ広告のレンダリング
 受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。
 ネイティブ広告の情報は、`GNNativeAd.h`クラスの定義を参照してください。
 
@@ -92,21 +92,21 @@ UITableViewControllerの実装例：
     -------------------------|---------------------------|
     zoneID | Geniee内での枠の管理ID
     advertiser | 広告主の名前
-	title | feed広告のタイトル
-	description | 広告説明
-	cta | call to actionの文言
-	icon_aspectRatio | icon画像のXXX
-	icon_url | icon画像のURL
-	icon_height | icon画像の高さ
-	icon_width | icon画像の幅
-	screenshots_aspectRatio | screenshot画像のXXX
-	screenshots_url | screenshot画像のURL
-	screenshots_height | screenshot画像の高さ
-	screenshots_width | screenshot画像の幅
-	app_appName | アプリの名前
-	app_appid | アプリのID(ios:数値、Android:パッケージ)
-	app_rating | アプリの評価
-	app_storeURL | アプリのストアのURL
-	app_targetAge | アプリの対象年齢、ios-appでいうとrating
+    title | feed広告のタイトル
+    description | 広告説明
+    cta | call to actionの文言
+    icon_aspectRatio | icon画像のXXX
+    icon_url | icon画像のURL
+    icon_height | icon画像の高さ
+    icon_width | icon画像の幅
+    screenshots_aspectRatio | screenshot画像のXXX
+    screenshots_url | screenshot画像のURL
+    screenshots_height | screenshot画像の高さ
+    screenshots_width | screenshot画像の幅
+    app_appName | アプリの名前
+    app_appid | アプリのID(ios:数値、Android:パッケージ)
+    app_rating | アプリの評価
+    app_storeURL | アプリのストアのURL
+    app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
 
