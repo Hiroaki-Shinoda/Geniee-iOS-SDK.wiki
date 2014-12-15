@@ -20,16 +20,16 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     #import "GNNativeAd.h"
     ```
 
-2. `GNNativeAdRequest`の変数を宣言します。
-    ```objc
-    GNNativeAdRequest *_nativeAdRequest;
-    ```
-
-3. `GNNativeAdRequestDelegate`プロトコルを採用します。
+2. `GNNativeAdRequestDelegate`プロトコルを採用します。
     ```objc
     @interface TableViewController () <GNNativeAdRequestDelegate>
     {
     }
+    ```
+
+3. `GNNativeAdRequest`の変数を宣言します。
+    ```objc
+    GNNativeAdRequest *_nativeAdRequest;
     ```
 
 4. `GNNativeAdRequest` のインスタンスを初期化します。
