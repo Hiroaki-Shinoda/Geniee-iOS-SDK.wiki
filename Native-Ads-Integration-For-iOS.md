@@ -46,14 +46,14 @@ UITableViewControllerの実装例：
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
 
-    @interface MyTableViewController () <GNNativeAdRequestDelegate>
+    @interface TableViewController () <GNNativeAdRequestDelegate>
     {
         GNNativeAdRequest *_nativeAdRequest;
     }
     @property (nonatomic, strong) NSMutableArray *cellDataList;
     @end
 
-    @implementation MyTableViewController
+    @implementation TableViewController
 
     - (void)viewDidLoad {
         [super viewDidLoad];
@@ -75,7 +75,7 @@ UITableViewControllerの実装例：
 
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error
     {
-        NSLog(@"MyTableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
+        NSLog(@"TableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
     }
     ```
 
@@ -86,27 +86,73 @@ UITableViewControllerの実装例：
 
 ## ネイティブ広告のレンダリング
 受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。
-ネイティブ広告の情報は、`GNNativeAd.h`クラスの定義を参照してください。
+ネイティブ広告の情報データの型は、`GNNativeAd.h`クラスの定義を参照してください。
 
-    |  情報の名前             |   情報の内容               |
-    -------------------------|---------------------------|
-    zoneID | Geniee内での枠の管理ID
-    advertiser | 広告主の名前
-    title | feed広告のタイトル
-    description | 広告説明
-    cta | call to actionの文言
-    icon_aspectRatio | icon画像のXXX
-    icon_url | icon画像のURL
-    icon_height | icon画像の高さ
-    icon_width | icon画像の幅
-    screenshots_aspectRatio | screenshot画像のXXX
-    screenshots_url | screenshot画像のURL
-    screenshots_height | screenshot画像の高さ
-    screenshots_width | screenshot画像の幅
-    app_appName | アプリの名前
-    app_appid | アプリのID(ios:数値、Android:パッケージ)
-    app_rating | アプリの評価
-    app_storeURL | アプリのストアのURL
-    app_targetAge | アプリの対象年齢、ios-appでいうとrating
+|  情報の名前             |  情報の内容               |
+|------------------------|--------------------------|
+zoneID | Geniee内での枠の管理ID
+advertiser | 広告主の名前
+title | feed広告のタイトル
+description | 広告説明
+cta | call to actionの文言
+icon_aspectRatio | icon画像のXXX
+icon_url | icon画像のURL
+icon_height | icon画像の高さ
+icon_width | icon画像の幅
+screenshots_aspectRatio | screenshot画像のXXX
+screenshots_url | screenshot画像のURL
+screenshots_height | screenshot画像の高さ
+screenshots_width | screenshot画像の幅
+app_appName | アプリの名前
+app_appid | アプリのID(ios:数値、Android:パッケージ)
+app_rating | アプリの評価
+app_storeURL | アプリのストアのURL
+app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
+UITableViewControllerの実装例：
+```objc
+    - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+    {
+        return 1;
+    }
+
+    - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+    {
+        return _cellDataList.count;
+    }
+
+    - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+    {
+        static NSString *CellIdentifier = @"SampleDataCell";
+        TableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
+        
+        if ([[_cellDataList objectAtIndex:indexPath.row] isKindOfClass:[GNNativeAd class]]) {
+            GNNativeAd *nativeAd = (GNNativeAd *)[_cellDataList objectAtIndex:indexPath.row];
+            if (nativeAd != nil) {
+                cell.nativeAd = nativeAd;
+                cell.title.text = nativeAd.title;
+                cell.description.text = nativeAd.description;
+                cell.icon.image = nil;
+                NSURL *url = [NSURL URLWithString:nativeAd.icon_url];
+                [TableViewController requestImageWithURL:url completion:^(UIImage *image, NSError *error) {
+                    if (error) return;
+                    cell.icon.image = image;
+                }];
+                [nativeAd trackingImpression];
+            }
+        } else {
+            MyCellData *myCellData = (MyCellData *)[_cellDataList objectAtIndex:indexPath.row];
+            cell.nativeAd = nil;
+            cell.title.text = [myCellData.title stringByAppendingFormat:@" No.%ld", indexPath.row + 1];
+            cell.description.text = myCellData.content;
+            cell.icon.image = nil;
+            NSURL *url = myCellData.imgURL;
+            [TableViewController requestImageWithURL:url completion:^(UIImage *image, NSError *error) {
+                if (error || ![url isEqual:myCellData.imgURL]) return;
+                cell.icon.image = image;
+            }];
+        }
+        return cell;
+    }
+    ```
 
