@@ -171,6 +171,8 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
 ## ネイティブ広告のインプレッション報告
 
 - ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+- インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
+- 新しい広告を表示には、ネイティブ広告を再取得してください。
 
     ```objc
     [nativeAd trackingImpression];
@@ -183,6 +185,7 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     ```objc
     [nativeAd trackingClick];
     ```
+
 - UITableViewControllerの実装例：
     ```objc
     -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -194,4 +197,16 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
             // GNNativeAd以外セルのクリック処理
         }
     }
+    ```
+
+## ネイティブ広告の再取得
+
+- 新しい広告を表示には、ネイティブ広告を再取得してください。
+    ```objc
+    [_nativeAdRequest loadAds];
+    ```
+- `GNNativeAdRequestDelegate`のコールバック関数で取得結果を受け取ります。
+    ```objc
+    - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
+    - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
