@@ -64,7 +64,10 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 8. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
     ```objc
-    _nativeAdRequest.delegate = nil;
+    - (void)dealloc
+    {
+        _nativeAdRequest.delegate = nil;
+    }
     ```
 
 - UITableViewControllerの実装例：
@@ -92,7 +95,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
     {
         for (GNNativeAd *nativeAd in nativeAds) {
-            //複数ネイティブ広告の振り分け処理には、GNNativeAd の zoneID 情報で行います。
+            // You can identify the GNNativeAd by using the zoneID field of GNNativeAd.
             //if ([nativeAd.zoneID isEqualToString:@"YOUR_SSP_APP_ID"]) {
             //    [_cellDataList addObject:nativeAd];
             //}
