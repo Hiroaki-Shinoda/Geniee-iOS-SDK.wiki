@@ -109,7 +109,6 @@ app_rating | アプリの評価
 app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
-**Example Code**
 
     ~~~ objective-c
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
