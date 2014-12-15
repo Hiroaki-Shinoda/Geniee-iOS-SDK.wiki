@@ -6,10 +6,11 @@
 ネイティブ広告の実装準備は、下記スタートガイドより、Geniee SDK をプロジェクトにインストール必要です。
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## 使用クラス
+## クラスとプロトコル
 iOS ネイティブ広告配信には、下記クラスを使用します。
 - GNNativeAdRequest 非同期でネイティブ広告を取得するクラス
 - GNNativeAd ネイティブ広告の情報を提供するクラス
+- GNNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るプロトコル
 
 ## ネイティブ広告の取得
 
@@ -48,6 +49,7 @@ UITableViewControllerの実装例：
     {
         GNNativeAdRequest *_nativeAdRequest;
     }
+    @property (nonatomic, strong) NSMutableArray *cellDataList;
     @end
 
     @implementation MyTableViewController
@@ -59,5 +61,19 @@ UITableViewControllerの実装例：
         _nativeAdRequest.delegate = self;
         [_nativeAdRequest loadAds];
     }
-    @end
+    ```
+
+6. `GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。
+    ```objc
+- (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
+{
+    for (GNNativeAd *nativeAd in nativeAds) {
+        [_cellDataList addObject:nativeAd];
+    }
+}
+
+- (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error
+{
+    NSLog(@"MyTableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
+}
     ```
