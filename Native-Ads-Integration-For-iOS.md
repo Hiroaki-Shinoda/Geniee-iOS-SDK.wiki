@@ -215,6 +215,14 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     [_nativeAdRequest loadAds];
     ```
 
+- UITableViewControllerの実装例：
+    ```objc
+    - (void)scrollViewDidScroll:(UIScrollView *)scrollView
+    {
+        [_nativeAdRequest loadAds];
+    }
+    ```
+
 - `GNNativeAdRequestDelegate`のコールバック関数で取得結果を受け取ります。
 
     ```objc
