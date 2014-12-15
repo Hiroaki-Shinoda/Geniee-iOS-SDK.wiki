@@ -141,18 +141,13 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
                 }];
                 [nativeAd trackingImpression];
             }
-        } else {
-            MyCellData *myCellData = (MyCellData *)[_cellDataList objectAtIndex:indexPath.row];
-            cell.nativeAd = nil;
-            cell.title.text = [myCellData.title stringByAppendingFormat:@" No.%ld", indexPath.row + 1];
-            cell.description.text = myCellData.content;
-            cell.icon.image = nil;
-            NSURL *url = myCellData.imgURL;
-            [TableViewController requestImageWithURL:url completion:^(UIImage *image, NSError *error) {
-                if (error || ![url isEqual:myCellData.imgURL]) return;
-                cell.icon.image = image;
-            }];
         }
         return cell;
     }
     ```
+
+## ネイティブ広告のインプレッショントラッキング
+ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+    ~~~ objective-c
+    [_nativeAdRequest loadAds];
+    ~~~
