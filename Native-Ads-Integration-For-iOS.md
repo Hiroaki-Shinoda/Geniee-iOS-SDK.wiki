@@ -80,9 +80,9 @@ UITableViewControllerの実装例：
     ```
 
 7. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
-```objc
-   _nativeAdRequest.delegate = nil;
-   ```
+    ```objc
+    _nativeAdRequest.delegate = nil;
+    ```
 
 ## ネイティブ広告のレンダリング
 受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。
