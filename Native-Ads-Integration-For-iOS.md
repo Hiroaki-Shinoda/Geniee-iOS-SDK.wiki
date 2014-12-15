@@ -25,21 +25,35 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     GNNativeAdRequest *_nativeAdRequest;
     ```
 
-3. `GNNativeAdRequest` のインスタンスを初期化します。
+3. `GNNativeAdRequestDelegate`プロトコルを採用します。
+
+4. `GNNativeAdRequest` のインスタンスを初期化します。
     ```objc
     _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
 
-4. `GNNativeAdRequest`のdelegateを設定します。
+5. `GNNativeAdRequest`のdelegateを設定します。
 ネイティブ広告ロードイベントの結果は、delegate経由で通知されます。
 `GNNativeAdRequestDelegate`プロトコルを実装したインスタンス変数を設定します。
     ```objc
     _nativeAdRequest.delegate = self;
     ```
 
-5. ネイティブ広告をロードします。
+6. ネイティブ広告をロードします。
     ```objc
     [_nativeAdRequest loadAds];
+    ```
+
+7. `GNNativeAdRequestDelegate`プロトコルの実装
+`GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。
+    ```objc
+    - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
+    - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
+    ```
+
+8. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+    ```objc
+    _nativeAdRequest.delegate = nil;
     ```
 
 - UITableViewControllerの実装例：
@@ -63,10 +77,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
         _nativeAdRequest.delegate = self;
         [_nativeAdRequest loadAds];
     }
-    ```
 
-6. `GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。
-    ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
     {
         for (GNNativeAd *nativeAd in nativeAds) {
@@ -78,11 +89,6 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     {
         NSLog(@"TableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
     }
-    ```
-
-7. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
-    ```objc
-    _nativeAdRequest.delegate = nil;
     ```
 
 ## ネイティブ広告のレンダリング
@@ -146,11 +152,11 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     }
     ```
 
-## ネイティブ広告のインプレッショントラッキング
+## ネイティブ広告のインプレッション報告
 
-ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+- ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
 
-    ~~~ objective-c
-    [_nativeAdRequest loadAds];
-    ~~~
+    ```objc
+    [nativeAd trackingImpression];
+    ```
 
