@@ -50,7 +50,8 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 7. `GNNativeAdRequestDelegate`プロトコルの実装  
-`GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。  
+`GNNativeAdRequestDelegate`のコールバック関数実装し、  
+ネイティブ広告のロードイベントの結果を受け取ります。  
     ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
@@ -58,7 +59,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 受信したネイティブ広告は、配列の`nativeAds`引数で渡されます。  
 配列`nativeAds`の要素数：
     - 1個　管理画面に複数広告を同時に取得する機能を利用しない場合
-    - 複数個　管理画面に複数広告を同時に取得する機能を利用した場合 (サーバ未実装)
+    - 複数個　管理画面に複数広告を同時に取得する機能を利用した場合 (サーバ実装予定)
 
 8. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
     ```objc
@@ -126,7 +127,7 @@ app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
 - UITableViewControllerの実装例：  
-管理画面下記ネイティブ広告の情報を設定した場合
+管理画面に下記ネイティブ広告の情報を設定した場合
     - title
     - description
     - icon image URL
@@ -160,6 +161,8 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
                 }];
                 [nativeAd trackingImpression];
             }
+        }　else {
+            // GNNativeAd以外セルの表示処理
         }
         return cell;
     }
@@ -173,3 +176,22 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     [nativeAd trackingImpression];
     ```
 
+## ネイティブ広告のクリックトラッキング
+
+- ネイティブ広告がクリックされた時、広告のランディングページを外部アプリで起動します。
+
+    ```objc
+    [nativeAd trackingClick];
+    ```
+- UITableViewControllerの実装例：
+    ```objc
+    -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+    {
+        TableViewCell *cell = (TableViewCell*)[tableView cellForRowAtIndexPath:indexPath];
+        if (cell.nativeAd != nil) {
+            [cell.nativeAd trackingClick];
+        } else {
+            // GNNativeAd以外セルのクリック処理
+        }
+    }
+    ```
