@@ -65,15 +65,15 @@ UITableViewControllerの実装例：
 
 6. `GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。
     ```objc
-- (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
-{
-    for (GNNativeAd *nativeAd in nativeAds) {
-        [_cellDataList addObject:nativeAd];
+    - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
+    {
+        for (GNNativeAd *nativeAd in nativeAds) {
+            [_cellDataList addObject:nativeAd];
+        }
     }
-}
 
-- (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error
-{
-    NSLog(@"MyTableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
-}
+    - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error
+    {
+        NSLog(@"MyTableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
+    }
     ```
