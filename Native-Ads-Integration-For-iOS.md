@@ -40,24 +40,25 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     [_nativeAdRequest loadAds];
     ```
 
-実装例：
+UITableViewControllerの実装例：
     ```objc
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
-    
+
     @interface MyTableViewController () <GNNativeAdRequestDelegate>
     {
         GNNativeAdRequest *_nativeAdRequest;
     }
     @end
 
-    @implementation TableViewController
+    @implementation MyTableViewController
 
     - (void)viewDidLoad {
         [super viewDidLoad];
-    
+
         _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
         _nativeAdRequest.delegate = self;
         [_nativeAdRequest loadAds];
     }
+    @end
     ```
