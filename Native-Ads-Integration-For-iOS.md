@@ -218,3 +218,14 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
+
+## SwiftからiOS SDK の利用について
+
+SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
+ヘッダファイルのインポート文を書くことで可能です。
+- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
+- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+    ```objc
+    #import "GNNativeAdRequest.h"
+    #import "GNNativeAd.h"
+    ````
