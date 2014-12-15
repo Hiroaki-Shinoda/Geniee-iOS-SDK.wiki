@@ -56,10 +56,11 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-受信したネイティブ広告は、配列の`nativeAds`引数で渡されます。  
-配列`nativeAds`の要素数：
+- 受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
+- 配列`nativeAds`の要素数：
     - 1個　管理画面に複数広告を同時に取得する機能を利用しない場合
     - 複数個　管理画面に複数広告を同時に取得する機能を利用した場合 (サーバ実装予定)
+- 複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。
 
 8. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
     ```objc
@@ -91,6 +92,10 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds
     {
         for (GNNativeAd *nativeAd in nativeAds) {
+            //複数ネイティブ広告の振り分け処理には、GNNativeAd の zoneID 情報で行います。
+            //if ([nativeAd.zoneID isEqualToString:@"YOUR_SSP_APP_ID"]) {
+            //    [_cellDataList addObject:nativeAd];
+            //}
             [_cellDataList addObject:nativeAd];
         }
     }
@@ -172,7 +177,7 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
 - ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
 - インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
-- 新しい広告を表示には、ネイティブ広告を再取得してください。
+- 新しい広告の表示は、ネイティブ広告を再取得してください。
 
     ```objc
     [nativeAd trackingImpression];
@@ -201,7 +206,7 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
 ## ネイティブ広告の再取得
 
-- 新しい広告を表示には、ネイティブ広告を再取得してください。
+- 新しい広告の表示は、ネイティブ広告を再取得してください。
 
     ```objc
     [_nativeAdRequest loadAds];
