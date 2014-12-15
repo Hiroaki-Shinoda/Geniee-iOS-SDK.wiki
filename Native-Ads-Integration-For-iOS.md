@@ -125,8 +125,7 @@ app_rating | アプリの評価
 app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
-- UITableViewControllerの実装例：
-
+- UITableViewControllerの実装例：  
 管理画面下記ネイティブ広告の情報を設定した場合
     - title
     - description
