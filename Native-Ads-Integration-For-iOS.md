@@ -110,7 +110,7 @@ app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
 UITableViewControllerの実装例：
-```objc
+    ```objc
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
     {
         return 1;
