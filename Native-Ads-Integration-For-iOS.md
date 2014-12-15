@@ -147,7 +147,10 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
     ```
 
 ## ネイティブ広告のインプレッショントラッキング
+
 ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
+
     ~~~ objective-c
     [_nativeAdRequest loadAds];
     ~~~
+
