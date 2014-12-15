@@ -201,11 +201,14 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
 
 ## ネイティブ広告の再取得
 
-- 新しい広告を表示には、ネイティブ広告を再取得してください。  
+- 新しい広告を表示には、ネイティブ広告を再取得してください。
+
     ```objc
     [_nativeAdRequest loadAds];
     ```
-- `GNNativeAdRequestDelegate`のコールバック関数で取得結果を受け取ります。  
+
+- `GNNativeAdRequestDelegate`のコールバック関数で取得結果を受け取ります。
+
     ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
