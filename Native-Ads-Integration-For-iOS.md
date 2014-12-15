@@ -225,6 +225,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 ヘッダファイルのインポート文を書くことで可能です。
 - `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+
     ```objc
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
