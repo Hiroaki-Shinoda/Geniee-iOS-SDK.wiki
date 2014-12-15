@@ -55,7 +55,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-受信したネイティブ広告は、配列の`nativeAds`引数で渡されます。
+受信したネイティブ広告は、配列の`nativeAds`引数で渡されます。  
 配列`nativeAds`の要素数：
     - 1個　管理画面に複数広告を同時に取得する機能を利用しない場合
     - 複数個　管理画面に複数広告を同時に取得する機能を利用した場合
