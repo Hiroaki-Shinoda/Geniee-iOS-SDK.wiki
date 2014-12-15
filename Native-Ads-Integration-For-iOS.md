@@ -109,8 +109,8 @@ app_rating | アプリの評価
 app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
-
-    ~~~ objective-c
+- UITableViewControllerの実装例：
+    ```objc
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
     {
         return 1;
@@ -154,4 +154,4 @@ app_targetAge | アプリの対象年齢、ios-appでいうとrating
         }
         return cell;
     }
-    ~~~
+    ```
