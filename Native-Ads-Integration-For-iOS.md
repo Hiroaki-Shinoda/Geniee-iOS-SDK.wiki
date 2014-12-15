@@ -39,9 +39,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```objc
     [_nativeAdRequest loadAds];
     ```
-
 UITableViewControllerの実装例：
-
     ```objc
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
