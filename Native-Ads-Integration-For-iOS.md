@@ -26,14 +26,19 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 3. `GNNativeAdRequestDelegate`プロトコルを採用します。
+    ```objc
+    @interface TableViewController () <GNNativeAdRequestDelegate>
+    {
+    }
+    ```
 
 4. `GNNativeAdRequest` のインスタンスを初期化します。
     ```objc
     _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
 
-5. `GNNativeAdRequest`のdelegateを設定します。
-ネイティブ広告ロードイベントの結果は、delegate経由で通知されます。
+5. `GNNativeAdRequest`のdelegateを設定します。  
+ネイティブ広告ロードイベントの結果は、delegate経由で通知されます。  
 `GNNativeAdRequestDelegate`プロトコルを実装したインスタンス変数を設定します。
     ```objc
     _nativeAdRequest.delegate = self;
@@ -44,7 +49,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     [_nativeAdRequest loadAds];
     ```
 
-7. `GNNativeAdRequestDelegate`プロトコルの実装
+7. `GNNativeAdRequestDelegate`プロトコルの実装  
 `GNNativeAdRequestDelegate`のコールバック関数実装し、ネイティブ広告のロードイベントの結果を受け取ります。
     ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
@@ -92,7 +97,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 ## ネイティブ広告のレンダリング
-受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。
+受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。  
 ネイティブ広告の情報データの型は、`GNNativeAd.h`クラスの定義を参照してください。
 
 |  情報の名前             |  情報の内容               |
