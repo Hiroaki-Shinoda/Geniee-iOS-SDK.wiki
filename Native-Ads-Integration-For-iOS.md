@@ -126,6 +126,10 @@ app_storeURL | アプリのストアのURL
 app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
 - UITableViewControllerの実装例：
+管理画面下記情報設定した場合
+    - title
+    - description
+    - icon image URL
     ```objc
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
     {
