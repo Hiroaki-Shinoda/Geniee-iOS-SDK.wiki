@@ -139,8 +139,7 @@ GNAdSizeTypeW1024H66 | 1024x66
 
 ## `GNAdViewDelegate`プロトコル
 
-`GNAdViewDelegate`のコールバック関数実装し、
-広告処理サイクルイベントを受け取ります。
+- `GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```objc
     @protocol GNAdViewDelegate <NSObject>
