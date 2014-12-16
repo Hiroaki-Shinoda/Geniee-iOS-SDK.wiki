@@ -128,7 +128,8 @@ GNAdSizeTypeW1024H66 | 1024x66
 設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
 リフレッシュを停止する場合、下記のいずれか方法で可能です。
 - 管理画面より、「Enable banner rotation」を無効します。
-- `stopAdLoop`関数を呼び出します。  
+- `stopAdLoop`関数を呼び出します。
+
     ```objc
     - (void)dealloc
     {
@@ -139,7 +140,8 @@ GNAdSizeTypeW1024H66 | 1024x66
 ## `GNAdViewDelegate`プロトコル
 
 `GNAdViewDelegate`のコールバック関数実装し、
-広告処理サイクルイベントを受け取ります。  
+広告処理サイクルイベントを受け取ります。
+
     ```objc
     @protocol GNAdViewDelegate <NSObject>
     @optional
