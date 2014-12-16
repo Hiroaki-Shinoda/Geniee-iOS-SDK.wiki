@@ -4,7 +4,7 @@
 
 ## 実装準備
 ネイティブ広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。
+Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## クラスとプロトコル
