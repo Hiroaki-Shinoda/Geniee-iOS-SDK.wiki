@@ -39,22 +39,6 @@ initWithFrameパラメータは、広告の画面配置領域を設定します�
 adSizeTypeパラメータは、広告のサイズタイプを設定します。  
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-|  adSizeTypeの定義       |  定義の意味               |
-|------------------------|--------------------------|
-GNAdSizeTypeXSmall | 320x48
-GNAdSizeTypeSmall | 320x50
-GNAdSizeTypeTall | 300x250
-GNAdSizeTypeLarge | 728x90
-GNAdSizeTypeW468H60 | 468x60
-GNAdSizeTypeW120H600 | 120x600
-GNAdSizeTypeW160H600 | 160x600
-GNAdSizeTypeW320H100 | 320x100
-GNAdSizeTypeW57H57 | 57x57
-GNAdSizeTypeW76H76 | 76x76
-GNAdSizeTypeW480H32 | 480x32
-GNAdSizeTypeW768H66 | 768x66
-GNAdSizeTypeW1024H66 | 1024x66
-
 5. `GNAdView`のdelegateを設定します。  
 バナー広告処理サイクルイベントのは、delegate経由で通知されます。  
 `GNAdViewDelegate`プロトコルを採用したインスタンス変数を設定します。
@@ -116,6 +100,28 @@ GNAdSizeTypeW1024H66 | 1024x66
     }
     ```
 
+## 広告のサイズタイプの設定
+
+広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置されます。
+- アイコン型広告 : GNAdSizeTypeW57H57, GNAdSizeTypeW76H76
+- インライン型広告 : GNAdSizeTypeTall
+
+|  adSizeTypeの定義       |  定義の意味               |
+|------------------------|--------------------------|
+GNAdSizeTypeXSmall | 320x48
+GNAdSizeTypeSmall | 320x50
+GNAdSizeTypeTall | 300x250
+GNAdSizeTypeLarge | 728x90
+GNAdSizeTypeW468H60 | 468x60
+GNAdSizeTypeW120H600 | 120x600
+GNAdSizeTypeW160H600 | 160x600
+GNAdSizeTypeW320H100 | 320x100
+GNAdSizeTypeW57H57 | 57x57
+GNAdSizeTypeW76H76 | 76x76
+GNAdSizeTypeW480H32 | 480x32
+GNAdSizeTypeW768H66 | 768x66
+GNAdSizeTypeW1024H66 | 1024x66
+
 ## バナーローテーション(リフレッシュ)
 
 管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
@@ -130,9 +136,9 @@ GNAdSizeTypeW1024H66 | 1024x66
     }
     ```
 
-7. `GNAdViewDelegate`プロトコルの実装  
-`GNAdViewDelegate`のコールバック関数実装し、  
-広告処理サイクルイベントを受け取ります。  
+## `GNAdViewDelegate`プロトコル
+
+`GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
     ```objc
     @protocol GNAdViewDelegate <NSObject>
     @optional
