@@ -106,21 +106,21 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 - アイコン型広告 : GNAdSizeTypeW57H57, GNAdSizeTypeW76H76
 - インライン型広告 : GNAdSizeTypeTall
 
-|  adSizeTypeの定義       |  定義の意味               |
-|------------------------|--------------------------|
-GNAdSizeTypeXSmall | 320x48
-GNAdSizeTypeSmall | 320x50
-GNAdSizeTypeTall | 300x250
-GNAdSizeTypeLarge | 728x90
-GNAdSizeTypeW468H60 | 468x60
-GNAdSizeTypeW120H600 | 120x600
-GNAdSizeTypeW160H600 | 160x600
-GNAdSizeTypeW320H100 | 320x100
-GNAdSizeTypeW57H57 | 57x57
-GNAdSizeTypeW76H76 | 76x76
-GNAdSizeTypeW480H32 | 480x32
-GNAdSizeTypeW768H66 | 768x66
-GNAdSizeTypeW1024H66 | 1024x66
+    |  adSizeTypeの定義       |  定義の意味               |
+    |------------------------|--------------------------|
+    GNAdSizeTypeXSmall | 320x48
+    GNAdSizeTypeSmall | 320x50
+    GNAdSizeTypeTall | 300x250
+    GNAdSizeTypeLarge | 728x90
+    GNAdSizeTypeW468H60 | 468x60
+    GNAdSizeTypeW120H600 | 120x600
+    GNAdSizeTypeW160H600 | 160x600
+    GNAdSizeTypeW320H100 | 320x100
+    GNAdSizeTypeW57H57 | 57x57
+    GNAdSizeTypeW76H76 | 76x76
+    GNAdSizeTypeW480H32 | 480x32
+    GNAdSizeTypeW768H66 | 768x66
+    GNAdSizeTypeW1024H66 | 1024x66
 
 ## バナーローテーション(リフレッシュ)
 
