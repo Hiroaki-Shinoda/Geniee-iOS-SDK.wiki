@@ -114,26 +114,26 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 ネイティブ広告の情報データの型は、`GNNativeAd.h`クラスの定義を参照してください。  
 情報の値が未設定場合、`nil`となります。
 
-|  情報の名前             |  情報の内容               |
-|------------------------|--------------------------|
-zoneID | Geniee内での枠の管理ID
-advertiser | 広告主の名前
-title | feed広告のタイトル
-description | 広告説明
-cta | call to actionの文言
-icon_aspectRatio | icon画像のXXX
-icon_url | icon画像のURL
-icon_height | icon画像の高さ
-icon_width | icon画像の幅
-screenshots_aspectRatio | screenshot画像のXXX
-screenshots_url | screenshot画像のURL
-screenshots_height | screenshot画像の高さ
-screenshots_width | screenshot画像の幅
-app_appName | アプリの名前
-app_appid | アプリのID(ios:数値、Android:パッケージ)
-app_rating | アプリの評価
-app_storeURL | アプリのストアのURL
-app_targetAge | アプリの対象年齢、ios-appでいうとrating
+    |  情報の名前             |  情報の内容               |
+    |------------------------|--------------------------|
+    zoneID | Geniee内での枠の管理ID
+    advertiser | 広告主の名前
+    title | feed広告のタイトル
+    description | 広告説明
+    cta | call to actionの文言
+    icon_aspectRatio | icon画像のXXX
+    icon_url | icon画像のURL
+    icon_height | icon画像の高さ
+    icon_width | icon画像の幅
+    screenshots_aspectRatio | screenshot画像のXXX
+    screenshots_url | screenshot画像のURL
+    screenshots_height | screenshot画像の高さ
+    screenshots_width | screenshot画像の幅
+    app_appName | アプリの名前
+    app_appid | アプリのID(ios:数値、Android:パッケージ)
+    app_rating | アプリの評価
+    app_storeURL | アプリのストアのURL
+    app_targetAge | アプリの対象年齢、ios-appでいうとrating
     
 - UITableViewControllerの実装例：  
 管理画面に下記ネイティブ広告の情報を設定した場合
