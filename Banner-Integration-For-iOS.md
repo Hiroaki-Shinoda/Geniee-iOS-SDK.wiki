@@ -1,6 +1,6 @@
 ## iOS バナー広告の実装
 
-バナー広告は、アプリ画面の下部、上部に配置する広告です。広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置されます。
+バナー広告は、アプリ画面の下部、上部に配置する広告です。広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
 
 ## 実装準備
 バナー広告の実装準備は、下記スタートガイドより、Geniee SDK をプロジェクトにインストール必要です。
@@ -86,7 +86,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
         [super viewDidLoad];
 
         _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
-                                       adSizeType:GNAdSizeTypeSmall appID:@"1003523"];
+                                       adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
         _adView.delegate = self;
         _adView.rootViewController = self;
         [self.view addSubview:_adView];
@@ -102,7 +102,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## 広告のサイズタイプの設定
 
-広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置されます。
+広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
 - アイコン型広告 : GNAdSizeTypeW57H57, GNAdSizeTypeW76H76
 - インライン型広告 : GNAdSizeTypeTall
 
@@ -125,10 +125,10 @@ GNAdSizeTypeW1024H66 | 1024x66
 ## バナーローテーション(リフレッシュ)
 
 管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
-設定した場合、広告が指定した間隔秒数で自動的にリフレッシュします。  
+設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
 リフレッシュを停止する場合、下記のいずれか方法で可能です。
-- 管理画面より、「Enable banner rotation」を無効
-- `stopAdLoop`関数を呼び出します。
+- 管理画面より、「Enable banner rotation」を無効します。
+- `stopAdLoop`関数を呼び出します。  
     ```objc
     - (void)dealloc
     {
@@ -138,7 +138,8 @@ GNAdSizeTypeW1024H66 | 1024x66
 
 ## `GNAdViewDelegate`プロトコル
 
-`GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+`GNAdViewDelegate`のコールバック関数実装し、
+広告処理サイクルイベントを受け取ります。  
     ```objc
     @protocol GNAdViewDelegate <NSObject>
     @optional
