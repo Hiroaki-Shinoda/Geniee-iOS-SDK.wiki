@@ -144,18 +144,19 @@ GNAdSizeTypeW1024H66 | 1024x66
     ```objc
     @protocol GNAdViewDelegate <NSObject>
     @optional
+    /// 広告データの読み込みが完了した時に送られます。
     - (void)adViewDidReceiveAd:(GNAdView *)adView;
-    広告データの読み込みが完了した時に送られます。
+    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
     - (void)adView:(GNAdView *)adView didFailReceiveAdWithError:(NSError *)error;
-    ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+    /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
     - (void)adViewWillShowInDefaultBrowser:(GNAdView *)adView;
-    広告のタッチにより端末のブラウザが起動する直前に送られます。
+    /// 広告がタップされ、アプリ内ブラウザが起動する直前に送られます。
     - (void)adViewWillShowInInternalBrowser:(GNAdView *)adView;
-    広告がタップされ、アプリ内ブラウザが起動する直前に送られます。
+    /// アプリ内ブラウザでの操作により端末のブラウザが起動する直前に送られます。
     - (void)adViewWillShiftToDefaultBrowser:(GNAdView *)adView;
-    アプリ内ブラウザでの操作により端末のブラウザが起動する直前に送られます。
+    /// アプリ内ブラウザが閉じられる直前に送られます。
     - (void)adViewWillTerminateInternalBrowser:(GNAdView *)adView;
-    アプリ内ブラウザが閉じられる直前に送られます。
+
     @end
     ```
 
