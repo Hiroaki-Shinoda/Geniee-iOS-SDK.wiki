@@ -63,6 +63,12 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
     上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。  
     設定には、ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
 
+## AdMob 広告の処理サイクルのDelegate
+
+`GADBannerViewDelegate`を使用することにより、AdMob 広告の処理サイクルに応じた処理をすることができます。
+
+[GADBannerViewDelegate](https://developers.google.com/mobile-ads-sdk/docs/admob/intermediate?hl=ja#ios)
+
 ## AdMob メディエーションの実装例
 
 - AdMob SDKのバナー広告を配信できるようにアプリを設定します。
