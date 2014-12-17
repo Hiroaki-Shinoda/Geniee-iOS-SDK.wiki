@@ -40,13 +40,11 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 5. `GNInterstitial`のdelegateを設定します。  
 インタースティシャル広告処理サイクルイベントのは、delegate経由で通知されます。  
 `GNInterstitialDelegate`プロトコルを採用したインスタンス変数を設定します。
-
     ```objc
     _interstitial.delegate = self;
     ```
 
 6. `GNInterstitial`のrootViewControllerを設定します。
-
     ```objc
     _interstitial.rootViewController = self;
     ```
@@ -112,8 +110,8 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     BOOL is_show = [_interstitial show:self];
     ```
 
-- パラメータ`self`：カレント画面のViewControllerの変数
-- 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
+    - パラメータ`self`：カレント画面のViewControllerの変数
+    - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告表示の高速化
 
