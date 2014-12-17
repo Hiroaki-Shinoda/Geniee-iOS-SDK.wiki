@@ -48,7 +48,7 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
 2. ADMOB メディエーションにカスタム イベントの作成
 
     AdMob管理画面より、カスタム イベントを作成します。  
-    カスタム イベントに Adapter の情報を設定します。
+    カスタム イベントに Adapter の情報を設定します。  
     詳細手順：[カスタム イベントを作成する](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
 
     - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
