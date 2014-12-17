@@ -30,7 +30,7 @@ Geniee SDK メディエーションは、Geniee SDK で iAd、AdMob などの SD
 
 ## Geniee SDK メディエーション Adapter の実装
 
-Geniee SDK Mediation の Adapter の実装より、iAd、AdMob などの広告を配信できます。
+Geniee SDK Mediation の Adapter の実装より、各 SDK 広告を配信できます。
 
 - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
 - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
