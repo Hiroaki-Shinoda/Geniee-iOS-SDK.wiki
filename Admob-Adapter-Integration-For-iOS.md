@@ -26,3 +26,11 @@ AdMobメディエーションAdapterは、AdMob広告メディエーションで
 
 - 広告のリンク先の起動方法  
   デフォルトブラウザアプリで起動します。
+
+## 実装準備
+
+AdMob Adapter 導入に必要な SDK は次の通りです。
+- AdMob SDK  
+  [AdMob SDK バナーの導入手順](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#ios)
+- Geniee SDK  
+  [Geniee SDK の導入手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
