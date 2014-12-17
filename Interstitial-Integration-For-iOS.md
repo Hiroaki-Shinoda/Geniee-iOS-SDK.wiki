@@ -3,7 +3,7 @@
 インタースティシャル広告は、リッチ HTML5 等の形式の全面広告が、アプリの起動、動画のプレロール、ゲームのレベル読み込みなど、アプリの画面切り替え時に表示されます。
 
 ## 実装準備
-インタースティシャル広告準備は、下記スタートガイドより、  
+インタースティシャル広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
@@ -92,36 +92,39 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## インタースティシャル広告のロード
 
-インタースティシャル広告表示用広告タグを Ad サーバから取得します。
-- 広告タグ取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
-- 広告タグ取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
+インタースティシャル広告表示用タグを Ad サーバから取得します。
+- 取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
+- 取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
+
     ```objc
     [_interstitial load];
     ```
 
 ## インタースティシャル広告の表示
 
-Ad サーバから取得した広告タグを新しいUIViewControllerで表示します。
+取得した広告タグをUIViewController画面で表示します。
 - 広告タグ取得が成功した場合、インタースティシャル広告を表示します。
 - 広告タグ取得が失敗した場合、インタースティシャル広告を表示しない。
+
     ```objc
     BOOL is_show = [_interstitial show:self];
     ```
+
 パラメータ`self`：カレント画面のViewControllerの変数
 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告表示の高速化
 
 インタースティシャル広告画面を高速表示するために、あらかじめ広告タグをロードします。
-広告タグをあらかじめロードしておくと、広告表示する際に、高速化できます。
+広告表示する際に、あらかじめロードした広告タグを表示することで高速化できます。
 
 ## インタースティシャル広告の更新
 
-- 新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
+新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
 
-## `GNInterstitialDelegate`プロトコル
+## GNInterstitialDelegateプロトコル
 
-- `GNInterstitialDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+`GNInterstitialDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```objc
     @protocol GNInterstitialDelegate <NSObject>
@@ -141,7 +144,7 @@ Ad サーバから取得した広告タグを新しいUIViewControllerで表示�
 
     /// 管理画面より、広告画面に設置したボタンがタップされ、
     /// インタースティシャル広告画面が閉じられる直後に送られます。
-    /// タップされたボランの番号は、`nButtonIndex`パラメータで通知されます。
+    /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
     - (void)onButtonClick:(NSUInteger)nButtonIndex;
 
     @end
