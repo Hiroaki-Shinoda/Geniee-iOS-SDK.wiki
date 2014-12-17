@@ -105,7 +105,7 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
                                                 GAD_SIZE_320x50.height)];
         
         // Change the ad unit ID to AdMob_Mediation_ID.
-        bannerView_.adUnitID = @"MY_BANNER_UNIT_ID";
+        bannerView_.adUnitID = @"YOUR_ADMOB_BANNER_UNIT_ID";
         
         // Set reference to the current root view controller.
         // and then add to view layer
