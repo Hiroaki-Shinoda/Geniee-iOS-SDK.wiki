@@ -34,3 +34,11 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
   [AdMob SDK バナーの導入手順](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#ios)
 - Geniee SDK  
   [Geniee SDK の導入手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+
+## AdMob メディエーションへの実装
+
+1. AdMob広告ネットワークメディエーションの設定  
+    AdMob管理画面よりAdMob広告ネットワークメディエーションプレースメントを使用します。  
+    詳細については、[AdMob メディエーション](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)を参考にしてください。
+
+2. 
