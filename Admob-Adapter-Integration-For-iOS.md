@@ -30,6 +30,7 @@ AdMobメディエーションAdapterは、AdMob広告メディエーションで
 ## 実装準備
 
 AdMob Adapter 導入に必要な SDK は次の通りです。
+
 - AdMob SDK  
   [AdMob SDK バナーの導入手順](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#ios)
 - Geniee SDK  
@@ -40,7 +41,7 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
 1. AdMob メディエーションの設定
 
     AdMob管理画面より、AdMob メディエーションを設定します。  
-    詳細手順：[AdMob メディエーション](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
+    詳細手順：[AdMob メディエーションを設定する](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
 
 2. ADMOB メディエーションにカスタム イベントの作成
 
@@ -48,7 +49,16 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
     詳細手順：[カスタム イベントを作成する](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
 
     - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
-    - Class Name : GNAdMediationAdapter
+    - Class Name : `GNAdMediationAdapter`
     - Parameter : GenieeのアプリID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
 
 3. AdMob Adapter ライブラリの追加
+
+    ライブラリファイル「libGNAdMediationAdapter-<version_number>.a」をプロジェクトに追加します。
+    プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
+
+4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
+
+    静的ライブラリをリンクしているため上記の指定が必要になります。
+    上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。
+    ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
