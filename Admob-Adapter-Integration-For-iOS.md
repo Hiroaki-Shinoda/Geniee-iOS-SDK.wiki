@@ -55,17 +55,17 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
 3. `GNAdMediationAdapter`ライブラリの追加
 
     ライブラリファイル `libGNAdMediationAdapter-(version_number).a` をプロジェクトに追加します。
-    プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
+    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
 
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
 
     静的ライブラリをリンクしているため上記の指定が必要になります。  
     上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。  
-    ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
+    設定には、ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
 
 ## AdMob メディエーションの実装例
 
-- AdMob バナー広告を配信できるようにアプリを設定します。
+- AdMob SDKのバナー広告を配信できるようにアプリを設定します。
     ```objc
     //  MyViewController.h
 
