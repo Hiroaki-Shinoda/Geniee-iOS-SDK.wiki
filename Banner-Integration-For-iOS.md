@@ -48,22 +48,22 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     _adView.delegate = self;
     ```
 
-5. `GNAdView`のrootViewControllerを設定します。  
+6. `GNAdView`のrootViewControllerを設定します。  
     ```objc
     _adView.rootViewController = self;
     ```
 
-6. 広告を画面に追加します。
+7. 広告を画面に追加します。
     ```objc
     [self.view addSubview:_adView];
     ```
 
-6. 広告をロード、表示します。
+8. 広告をロード、表示します。
     ```objc
     [_adView startAdLoop];
     ```
 
-8. `GNAdView` のインスタンスをリリースする際に、リフレッシュ停止とdelegateを`nil`に設定します。
+9. `GNAdView` のインスタンスをリリースする際に、リフレッシュ停止とdelegateを`nil`に設定します。
     ```objc
     - (void)dealloc
     {
