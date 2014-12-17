@@ -9,7 +9,7 @@
   - [[動画広告|Video-Ads-Integration-For-iOS]]
   - [[ネイティブ広告|Native-Ads-Integration-For-iOS]]
 
-### 広告SDKのメディエーション機能の実装
+### メディエーション機能の実装
   - [[AdMobメディエーションのAdapter|Admob-Adapter-Integration-For-iOS]]
   - [[GenieeメディエーションのAdapter|Geniee-Mediation-Integration-For-iOS]]
 
