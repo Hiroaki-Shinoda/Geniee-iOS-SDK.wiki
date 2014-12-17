@@ -59,6 +59,67 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
 
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
 
-    静的ライブラリをリンクしているため上記の指定が必要になります。
-    上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。
+    静的ライブラリをリンクしているため上記の指定が必要になります。  
+    上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。  
     ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
+
+## AdMob メディエーションの実装例
+
+- AdMob バナー広告を配信できるようにアプリを設定します。
+    ```objc
+    //  MyViewController.h
+
+    #import <UIKit/UIKit.h>
+    #import "GADBannerView.h"
+    #import "GADBannerViewDelegate.h"
+
+    @interface ViewController : UIViewController <GADBannerViewDelegate> {
+        GADBannerView *bannerView_;
+    }
+    @end
+    ```
+
+    ```objc
+    //  MyViewController.m
+
+    #import "ViewController.h"
+
+    @implementation MyViewController
+
+    - (void)viewDidLoad
+    {
+        [super viewDidLoad];
+        
+        // Create a view of the standard size at the top of the screen.
+        bannerView_ = [[GADBannerView alloc] initWithFrame:CGRectMake(0.0,20.0,
+                                                GAD_SIZE_320x50.width,
+                                                GAD_SIZE_320x50.height)];
+        
+        // Change the ad unit ID to AdMob_Mediation_ID.
+        bannerView_.adUnitID = @"MY_BANNER_UNIT_ID";
+        
+        // Set reference to the current root view controller.
+        // and then add to view layer
+        bannerView_.delegate = self;
+        bannerView_.rootViewController = self;
+        [self.view addSubview:bannerView_];
+        
+        bannerView_.center =
+        CGPointMake(self.view.center.x, bannerView_.center.y);
+        // Load the ads with a general ad request.
+        [bannerView_ loadRequest:[GADRequest request]];
+    }
+
+    #pragma mark GADBannerViewDelegate impl
+
+    // We've received an ad successfully.
+    - (void)adViewDidReceiveAd:(GADBannerView *)adView {
+        NSLog(@"Received ad successfully");
+    }
+
+    - (void)adView:(GADBannerView *)view
+    didFailToReceiveAdWithError:(GADRequestError *)error {
+        NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
+    }
+
+    @end
