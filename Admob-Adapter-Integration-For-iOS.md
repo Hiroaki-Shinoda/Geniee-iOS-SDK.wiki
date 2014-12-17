@@ -31,10 +31,12 @@ AdMobメディエーションAdapterは、AdMob広告メディエーションで
 
 AdMob Adapter 導入に必要な SDK は次の通りです。
 
-- AdMob SDK  
-  [AdMob SDK バナーの導入手順](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja#ios)
-- Geniee SDK  
-  [Geniee SDK の導入手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+- AdMob SDK の導入  
+  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
+- AdMob SDK バナー広告の実装  
+  [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/fundamentals?hl=ja)
+- Geniee SDK の導入  
+  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## AdMob メディエーションへの実装
 
