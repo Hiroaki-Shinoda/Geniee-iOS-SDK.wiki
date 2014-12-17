@@ -3,57 +3,57 @@
 動画広告は、インタースティシャル広告と同様、全画面型広告、アプリの起動、動画のプレロール、ゲームのレベル読み込みなど、アプリの画面切り替え時に表示されます。
 
 ## 実装準備
-インタースティシャル広告の実装準備は、下記スタートガイドより、  
+動画広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## クラスとプロトコル
-iOS インタースティシャル広告配信には、下記クラスを使用します。
-- GNInterstitial 非同期でインタースティシャル広告を取得、表示するクラス
-- GNInterstitialDelegate インタースティシャル処理サイクルイベントのプロトコル
+iOS 動画広告配信には、下記クラスを使用します。
+- GNAdVideo 非同期で動画広告を取得、表示するクラス
+- GNAdVideoDelegate インタースティシャル処理サイクルイベントのプロトコル
 
-## インタースティシャル広告の初期化
+## 動画広告の初期化
 
-1. `GNInterstitial.h`ををインポートします。
+1. `GNAdVideo.h`ををインポートします。
     ```objc
-    #import "GNInterstitial.h"
+    #import "GNAdVideo.h"
     ```
 
-2. `GNInterstitialDelegate`プロトコルを採用します。
+2. `GNAdVideoDelegate`プロトコルを採用します。
     ```objc
-    @interface MyViewController : UIViewController<GNInterstitialDelegate>
+    @interface MyViewController : UIViewController<GNAdVideoDelegate>
     {
     }
     ```
 
-3. `GNInterstitial`の変数を宣言します。
+3. `GNAdVideo`の変数を宣言します。
     ```objc
-    GNInterstitial *_interstitial;
+    GNAdVideo *_videoAd;
     ```
 
-4. `GNInterstitial` のインスタンスを初期化します。
+4. `GNAdVideo` のインスタンスを初期化します。
     ```objc
-    _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
-5. `GNInterstitial`のdelegateを設定します。  
-インタースティシャル広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNInterstitialDelegate`プロトコルを採用したインスタンス変数を設定します。
+5. `GNAdVideo`のdelegateを設定します。  
+動画広告処理サイクルイベントのは、delegate経由で通知されます。  
+`GNAdVideoDelegate`プロトコルを採用したインスタンス変数を設定します。
     ```objc
-    _interstitial.delegate = self;
+    _videoAd.delegate = self;
     ```
 
-6. `GNInterstitial`のrootViewControllerを設定します。
+6. `GNAdVideo`のrootViewControllerを設定します。
     ```objc
-    _interstitial.rootViewController = self;
+    _videoAd.rootViewController = self;
     ```
 
-7. `GNInterstitial` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+7. `GNAdVideo` のインスタンスをリリースする際に、delegateを`nil`に設定します。
     ```objc
     - (void)dealloc
     {
-        _interstitial.delegate = nil;
+        _videoAd.delegate = nil;
     }
     ```
 
@@ -61,11 +61,11 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     ```objc
     // MyViewController.h
 
-    #import "GNInterstitial.h"
+    #import "GNAdVideo.h"
 
-    @interface MyViewController : UIViewController<GNInterstitialDelegate>
+    @interface MyViewController : UIViewController<GNAdVideoDelegate>
     {
-       GNInterstitial *_interstitial;
+       GNAdVideo *_videoAd;
     }
     @end
     ```
@@ -78,74 +78,82 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)viewDidLoad {
         [super viewDidLoad];
 
-        _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
-        _interstitial.delegate = self;
-        _interstitial.rootViewController = self;
+        _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _videoAd.delegate = self;
+        _videoAd.rootViewController = self;
     }
 
     - (void)dealloc
     {
-        _interstitial.delegate = nil;
+        _videoAd.delegate = nil;
     }
     @end
     ```
 
-## インタースティシャル広告のロード
+## 動画広告のロード
 
-インタースティシャル広告表示用タグを Ad サーバから取得します。
-- 取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
+動画広告表示用タグを Ad サーバから取得します。
+- 取得成功場合、delegateの`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
+- 取得失敗場合、delegateの`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
 
     ```objc
-    [_interstitial load];
+    [_videoAd load];
     ```
 
-## インタースティシャル広告の表示
+## 動画広告の表示
 
 取得した広告タグをUIViewController画面で表示します。
-- 広告タグ取得が成功した場合、インタースティシャル広告を表示します。
-- 広告タグ取得が失敗した場合、インタースティシャル広告を表示しない。
+- 広告タグ取得が成功した場合、動画広告を表示します。
+- 広告タグ取得が失敗した場合、動画広告を表示しない。
 
     ```objc
-    BOOL is_show = [_interstitial show:self];
+    BOOL is_show = [_videoAd show:self];
     ```
 
     - パラメータ`self`：カレント画面のViewControllerの変数
-    - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
+    - 戻り値`is_show`：動画広告を表示したかしないかのフラグ
 
-## インタースティシャル広告表示の高速化
+## 動画広告表示の高速化
 
-インタースティシャル広告画面を高速表示するために、あらかじめ広告タグをロードします。
+動画広告画面を高速表示するために、あらかじめ広告タグをロードします。
 広告表示する際に、あらかじめロードした広告タグを表示することで高速化できます。
 
-## インタースティシャル広告の更新
+## 動画広告の更新
 
-新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
+新しい動画広告の表示には、広告を再度ロードしてから表示する必要があります。
 
-## GNInterstitialDelegateプロトコル
+## 代替インタースティシャル広告の設定
 
-- `GNInterstitialDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+動画広告の在庫がない、取得失敗時、代替インタースティシャル広告の設定ができます。  
+代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
+    ```objc
+    [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
+    ```
+
+## GNAdVideoDelegateプロトコル
+
+- `GNAdVideoDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
     ```objc
-    @protocol GNInterstitialDelegate <NSObject>
+    @protocol GNAdVideoDelegate <NSObject>
 
     @required
 
     /// 広告データの読み込みが完了した時に送られます。
-    - (void)onReceiveSetting;
+    - (void)onGNAdVideoReceiveSetting;
 
     @optional
 
     /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
-    - (void)onFailedToReceiveSetting;
+    - (void)onGNAdVideoFailedToReceiveSetting;
 
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
-    - (void)onClose;
+    /// 動画広告画面が閉じられる直後に送られます。
+    - (void)onGNAdVideoClose;
 
     /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
+    /// インタースティシャル画面が閉じられる直後に送られます。
     /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
-    - (void)onButtonClick:(NSUInteger)nButtonIndex;
+    - (void)onGNAdVideoButtonClick:(NSUInteger)nButtonIndex;
 
     @end
     ```
@@ -158,5 +166,5 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNInterstitial.h"
+    #import "GNAdVideo.h"
     ````
