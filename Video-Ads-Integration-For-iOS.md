@@ -124,8 +124,9 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## 代替インタースティシャル広告の設定
 
-動画広告の在庫がない、取得失敗時、代替インタースティシャル広告の設定ができます。  
-代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
+- 動画広告の在庫がない、取得失敗時、代替インタースティシャル広告を表示できます。  
+- 代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
+
     ```objc
     [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
     ```
@@ -151,7 +152,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)onGNAdVideoClose;
 
     /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// インタースティシャル画面が閉じられる直後に送られます。
+    /// 代替インタースティシャル広告画面が閉じられる直後に送られます。
     /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
     - (void)onGNAdVideoButtonClick:(NSUInteger)nButtonIndex;
 
