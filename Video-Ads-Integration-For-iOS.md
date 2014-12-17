@@ -33,7 +33,7 @@ iOS 動画広告配信には、下記クラスを使用します。
 
 4. `GNAdVideo` のインスタンスを初期化します。
     ```objc
-    _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
     ```
 YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
@@ -78,7 +78,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)viewDidLoad {
         [super viewDidLoad];
 
-        _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
         _videoAd.delegate = self;
         _videoAd.rootViewController = self;
     }
