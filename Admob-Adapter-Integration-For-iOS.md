@@ -52,9 +52,9 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
     - Class Name : `GNAdMediationAdapter`
     - Parameter : GenieeのアプリID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
 
-3. AdMob Adapter ライブラリの追加
+3. `GNAdMediationAdapter`ライブラリの追加
 
-    ライブラリファイル「libGNAdMediationAdapter-<version_number>.a」をプロジェクトに追加します。
+    ライブラリファイル `libGNAdMediationAdapter-(version_number).a` をプロジェクトに追加します。
     プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
 
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
