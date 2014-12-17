@@ -40,12 +40,13 @@ AdMob Adapter 導入に必要な SDK は次の通りです。
 1. AdMob メディエーションの設定
 
     AdMob管理画面より、AdMob メディエーションを設定します。  
-    詳細については、[AdMob メディエーション](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)を参考にしてください。
+    詳細手順：[AdMob メディエーション](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
 
 2. ADMOB メディエーションにカスタム イベントの作成
 
-    AdMob管理画面より、ADMOB メディエーションにカスタム イベントの作成します。  
-    詳細については、[カスタム イベントを作成する](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)を参考にしてください。  
+    AdMob管理画面より、カスタム イベントを作成します。  
+    詳細手順：[カスタム イベントを作成する](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
+
     - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
     - Class Name : GNAdMediationAdapter
     - Parameter : GenieeのアプリID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
