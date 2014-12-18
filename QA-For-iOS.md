@@ -32,7 +32,7 @@ A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加
 
 ---
 
-Q: インタースティシャル広告の表示を高速化可能でしょうか。
+Q: インタースティシャル広告の表示を高速化できますか。
 
 A: あらかじめ広告タグをロードしておくことで、[インタースティシャル広告表示の高速化](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Interstitial-Integration-For-iOS)できます。
 
