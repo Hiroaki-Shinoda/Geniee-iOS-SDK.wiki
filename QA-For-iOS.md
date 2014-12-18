@@ -10,7 +10,10 @@ Q: SDKに設定する`APP_ID`は、どのようなIDですか。
 
 A: Geniee 側から発行した枠の管理用IDです。
 
-Q: SDKに設定する`adSizeType`引数の値の種類の意味を教えてください。
+Q: SDKに設定する`adSizeType`引数の種類の意味を教えてください。
 
-A: 引数の値の種類について、[広告のサイズタイプの設定](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)を参照してください。
+A: 引数の種類について、[広告のサイズタイプの設定](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)を参照してください。
 
+Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあります。
+
+A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加してください。
