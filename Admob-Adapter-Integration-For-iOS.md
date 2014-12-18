@@ -29,7 +29,7 @@ AdMobメディエーションAdapterは、AdMob広告メディエーションで
 
 ## 実装準備
 
-AdMob Adapter 導入に必要な SDK は次の通りです。
+AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 - AdMob SDK の導入  
   [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
