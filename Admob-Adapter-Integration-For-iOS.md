@@ -1,4 +1,4 @@
-## AdMobメディエーションAdapterの実装
+## AdMobメディエーションAdapter
 
 AdMobメディエーションAdapterは、AdMob広告メディエーションで Geniee SDK から広告を配信するためのライブラリです。
 
