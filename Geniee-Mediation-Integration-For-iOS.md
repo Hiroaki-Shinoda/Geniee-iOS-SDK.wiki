@@ -4,8 +4,8 @@ Geniee メディエーションは、Geniee SDK で iAd、AdMob などの SDK �
 複数のSDKに広告リクエストを配信して最適なネットワークを見つけることができるため、広告掲載率を最大化して収益アップを図ることができます。
 
 以下の機能を備えています。
-- Geniee SDK Mediationに iAd、AdMob などの広告 SDK の追加
-- Geniee SDK Mediationで、各広告 SDK の配信比率の設定
+- Geniee Mediationに iAd、AdMob などの広告 SDK の追加
+- Geniee Mediationで、各広告 SDK の配信比率の設定
 - Geniee 管理画面で各広告 SDK へのリクエストパラメータの設定
 - Geniee レポート画面で各広告 SDK から配信した広告の表示回数のレポートの連携
 
