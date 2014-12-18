@@ -23,4 +23,5 @@
 ![image](images/geo-plist.png)
 
 3. アプリの初期起動時に、位置情報の取得許可を尋ねられます。
+    - 追加したキーの文字列が表示されます。
 ![image](images/geo-dialog.png)
