@@ -5,3 +5,12 @@ Q: 「ARC」を使わないタイプの SDK はあるか。
 A: 非ARCプロジェクトにARCを有効にすることで、ARCのSDKを正しくリンクできます。
     [ARCを有効にする手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)  
     また、ARC有効の設定は、他の非ARCのライブラリに影響を及ばすことはありません。
+
+Q: SDKに設定する`APP_ID`は、どのようなIDですか。
+
+A: Geniee 側から発行した枠の管理用IDです。
+
+Q: SDKに設定する`adSizeType`引数の値の種類の意味を教えてください。
+
+A: 引数の値の種類について、[広告のサイズタイプの設定](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)を参照してください。
+
