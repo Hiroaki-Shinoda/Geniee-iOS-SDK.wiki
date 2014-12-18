@@ -20,4 +20,4 @@
     - NSLocationWhenInUseUsageDescription
     - NSLocationAlwaysUsageDescription
 ![image](images/geo-plist.png)
-![image](images/geo-dialog1.png)
+![image](images/geo-dialog.png)
