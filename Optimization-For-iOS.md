@@ -22,5 +22,5 @@
     - NSLocationAlwaysUsageDescription
 ![image](images/geo-plist.png)
 
-3. アプリが起動する際、ユーザーは位置情報の取得許可を尋ねられます。
+3. 上記1,2を設定すると、アプリの初期起動時に、位置情報の取得許可を尋ねられます。
 ![image](images/geo-dialog.png)
