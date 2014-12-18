@@ -74,9 +74,9 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 [GADBannerViewDelegate](https://developers.google.com/mobile-ads-sdk/docs/admob/intermediate?hl=ja#ios)
 
-## AdMob メディエーションの実装例
+## AdMob SDK バナー広告の実装例
 
-- AdMob SDKのバナー広告を配信できるようにアプリを設定します。
+- AdMob SDK バナー広告の実装より、AdMob メディエーションの広告を配信できます。
     ```objc
     //  MyViewController.h
 
