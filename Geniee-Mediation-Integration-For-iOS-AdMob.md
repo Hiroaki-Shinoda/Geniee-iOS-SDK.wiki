@@ -50,8 +50,8 @@ SDK が適切に組み込まれていることを確認するには、テスト�
 
 - テスト広告を受け取る端末の指定
     ```objc
-    コンソールログで、次のように端末の識別子を出力します。出力したIDを GNAdView.requestExtra の「AdmobTestDevice」キーに設定します。
-    <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
+    // コンソールログで、次のように端末の識別子を出力します。出力したIDを GNAdView.requestExtra の「AdmobTestDevice」キーに設定します。
+    // <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
     // 例：iPhoneテスト用端末
     NSMutableDictionary *requestExtra = [NSMutableDictionary dictionary];
     requestExtra[@"AdmobTestDevice"] = [NSArray arrayWithObjects:
