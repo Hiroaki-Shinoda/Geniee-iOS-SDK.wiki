@@ -19,7 +19,7 @@ iAd Adapter 導入に必要な SDK の導入は次の通りです。
 
 1. Geniee のAd Source の作成
 
-    Geniee管理画面より、iAd 配信用 `Ad Source` を作成します。  
+    Geniee管理画面より、iAd 広告配信用の `Ad Source` を作成します。  
     `Ad Source` に `Tag` の情報を設定します。  
     `Tag` 欄の入力内容：
     ```html
@@ -34,4 +34,3 @@ iAd Adapter 導入に必要な SDK の導入は次の通りです。
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
 
     アプリのターゲットのビルド設定にある [Other Linker Flags] に `-ObjC` を追加します。
-
