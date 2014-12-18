@@ -18,3 +18,6 @@ Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあり�
 
 A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加してください。
 
+Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
+
+A: SDK の実装ソースに`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定してください。
