@@ -64,9 +64,7 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
 
-    静的ライブラリをリンクしているため上記の指定が必要になります。  
-    上記の指定をしなかった場合には実行例外（unrecognized selector sent to instance XXXX）が発生しますのでご注意下さい。  
-    設定には、ターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に `-ObjC` を追加します。
+    アプリのターゲットのビルド設定にある [Other Linker Flags] に `-ObjC` を追加します。
 
 ## AdMob 広告の処理サイクルのDelegate
 
