@@ -20,20 +20,26 @@ A: 引数の種類について、[広告のサイズタイプの設定](https://
 
 ---
 
-Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあります。
-
-A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加してください。
-
----
-
 Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
 
 A: SDK の実装ソースに`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定してください。
 
 ---
 
+Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあります。
+
+A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加してください。
+
+---
+
 Q: SDK は、64 bitをサポートしていますか。
 
 A: はい、32 bit / 64 bit 両方ををサポートしています。
+
+---
+
+Q: SDK は、swift言語をサポートしていますか。
+
+A: はい、Objective-C bridging headerを使用することで、swift言語をサポートできます。
 
 ---
