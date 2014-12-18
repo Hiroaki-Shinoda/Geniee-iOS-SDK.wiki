@@ -49,7 +49,7 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 SDK が適切に組み込まれていることを確認するには、テストする端末を追加し、表示されたテスト広告をクリックします。
 
 1. コンソールログで、次のように端末の識別子を出力します。
-2. 出力したIDを GNAdView.requestExtra の「AdmobTestDevice」キーの値に設定します。  
+2. 出力した DEVICE_IDENTIFIER を GNAdView.requestExtra の「AdmobTestDevice」キーの値に設定します。  
     ```log
     <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
     ```
