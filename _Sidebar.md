@@ -10,7 +10,7 @@
 
 **メディエーションへの実装**
   - [[AdMobメディエーションのAdapter|Admob-Adapter-Integration-For-iOS]]
-  - [[Geniee SDK メディエーション|Geniee-Mediation-Integration-For-iOS]]
+  - [[GenieeメディエーションのAdapter|Geniee-Mediation-Integration-For-iOS]]
     - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
     - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
 
