@@ -11,13 +11,16 @@
 ## 位置情報 GeoLocation の利用（オプション）
 
 バージョン1.4.0以降のSDKで利用可能です。
+
 1. パラメータ「geoLocationEnable」を「YES」に設定します。
     ```objc
     _adView.geoLocationEnable = YES;
     ```
 
-2. アプリのInfo.plist内に  の2つキーの追加（iOS8では追加必要）
+2. アプリのInfo.plist内に2つキーを追加します。（iOS8では追加必要）
     - NSLocationWhenInUseUsageDescription
     - NSLocationAlwaysUsageDescription
 ![image](images/geo-plist.png)
+
+3. アプリが起動する際、ユーザーは位置情報の取得許可を尋ねられます。
 ![image](images/geo-dialog.png)
