@@ -48,12 +48,15 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 無駄な表示回数が発生しないよう、このプロパティは開発段階でのみ使用して下さい。  
 SDK が適切に組み込まれていることを確認するには、テストする端末を追加し、表示されたテスト広告をクリックします。
 
-テスト広告を受け取る端末の指定
+1. コンソールログで、次のように端末の識別子を出力します。
+2. 出力したIDを GNAdView.requestExtra の「AdmobTestDevice」キーの値に設定します。  
+    ```log
+    <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
+    ```
 
     ```objc
-    // コンソールログで、次のように端末の識別子を出力します。出力したIDを GNAdView.requestExtra の「AdmobTestDevice」キーに設定します。
-    // <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
-    // 例：iPhoneテスト用端末
+    //  MyViewController.m
+
     NSMutableDictionary *requestExtra = [NSMutableDictionary dictionary];
     requestExtra[@"AdmobTestDevice"] = [NSArray arrayWithObjects:
                                             @"YOUR_SIMULATOR_IDENTIFIER",
