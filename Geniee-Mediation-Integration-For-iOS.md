@@ -1,6 +1,6 @@
-## Geniee SDK メディエーションの実装
+## Geniee メディエーションの実装
 
-Geniee SDK メディエーションは、Geniee SDK で iAd、AdMob などの SDK の広告をアプリに配信できる機能です。
+Geniee メディエーションは、Geniee SDK で iAd、AdMob などの SDK の広告をアプリに配信できる機能です。
 複数のSDKに広告リクエストを配信して最適なネットワークを見つけることができるため、広告掲載率を最大化して収益アップを図ることができます。
 
 以下の機能を備えています。
@@ -9,7 +9,7 @@ Geniee SDK メディエーションは、Geniee SDK で iAd、AdMob などの SD
 - Geniee 管理画面で各広告 SDK へのリクエストパラメータの設定
 - Geniee レポート画面で各広告 SDK から配信した広告の表示回数のレポートの連携
 
-## Geniee SDK メディエーションの仕様
+## Geniee メディエーションの仕様
 
 - 広告のサイズ  
   320×50  
@@ -28,9 +28,9 @@ Geniee SDK メディエーションは、Geniee SDK で iAd、AdMob などの SD
 - 広告のリンク先の起動方法  
   デフォルトブラウザアプリで起動します。
 
-## Geniee SDK メディエーション Adapter の実装
+## Geniee メディエーション Adapter の実装
 
-Geniee SDK Mediation の Adapter 実装より、各 SDK 広告を配信できます。
+Geniee メディエーション Adapter より、他社の SDK 広告を配信できます。
 
 - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
 - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
