@@ -76,7 +76,7 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
 ## AdMob SDK バナー広告の実装例
 
-- AdMob SDK バナー広告の実装より、AdMob メディエーションの広告を配信できます。
+- AdMob SDK バナー広告の実装より、メディエーションの広告を配信できます。
     ```objc
     //  MyViewController.h
 
