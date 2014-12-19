@@ -19,7 +19,6 @@
 
 2. プロジェクトにファイルを追加します。  
 Xcodeのプロジェクトエクスプローラーのプロジェクトアイコンを右クリックし、［Add Files to.. ］より、`GenieeAdsSDK` フォルダを追加します。  
-("Copy items if needed"のチェックを入れる)  
 ![image](images/add-sdk.png)
 
 3. 必要なフレームワークを追加します。  
