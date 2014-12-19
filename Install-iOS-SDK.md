@@ -37,7 +37,6 @@ Xcodeのプロジェクトエクスプローラーのプロジェクトアイコ
     - `QuartzCore.framework`
     - `MessageUI.framework`
     - `Foundation.framework`
-    - `iAd.framework`
 
 4. ネット接続確認ライブラリReachabilityを追加します。
     1. Reachabilityが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。
