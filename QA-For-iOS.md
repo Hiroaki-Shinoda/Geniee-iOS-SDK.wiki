@@ -22,7 +22,7 @@ A: 引数の種類について、[広告のサイズタイプの設定](https://
 
 Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
 
-A: SDK の実装ソースに`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定してください。
+A: SDK の実装ソースの`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定してください。
 
 ---
 
