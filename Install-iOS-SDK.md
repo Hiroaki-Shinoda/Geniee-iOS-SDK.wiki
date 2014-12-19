@@ -11,7 +11,7 @@
 
 以下の URL から Geniee iOS SDK をダウンロードします。
 
-- --[Geniee iOS SDK.zip](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)--
+- **[Geniee iOS SDK.zip](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
 ## Geniee SDK を Xcode プロジェクトに追加する
 
