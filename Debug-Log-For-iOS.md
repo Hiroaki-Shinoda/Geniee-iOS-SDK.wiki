@@ -17,18 +17,3 @@ SDK 導入トラブルの解析には、Debugログ出力することで、原�
     GNLogPriorityInfo | 全てのログを出力
     GNLogPriorityWarn | WRANとERRORを出力
     GNLogPriorityNone | ログを出力しない
-<<<<<<< HEAD
-=======
-
-## ログのレベルに応じた出力メッセージ
-
-- ログレベル：ERROR
-
-    | コード | 出力条件 | 出力メッセージ |
-    |-------|--------|-------------|
-    | E001 | GNAdView初期化時に引数adSizeにnullを指定 | Please set adSizeType argument. |
-
-- ログレベル：WARN
-
-- ログレベル：INFO
->>>>>>> FETCH_HEAD
