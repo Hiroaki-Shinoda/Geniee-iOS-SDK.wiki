@@ -126,7 +126,8 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
         NSLog(@"Received ad successfully");
     }
 
-    - (void)adView:(GADBannerView *)view didFailToReceiveAdWithError:(GADRequestError *)error {
+    - (void)adView:(GADBannerView *)view
+ didFailToReceiveAdWithError:(GADRequestError *)error {
         NSLog(@"Failed to receive ad with error: %@", [error localizedFailureReason]);
     }
 
