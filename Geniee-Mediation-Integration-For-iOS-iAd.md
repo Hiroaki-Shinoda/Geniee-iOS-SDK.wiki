@@ -28,7 +28,7 @@ iAd Adapter 導入に必要な SDK の導入は次の通りです。
 
 3. `GNAdMediationIAdAdapter`ライブラリの追加
 
-    ライブラリファイル `libGNAdMediationIAdAdapter.a` をプロジェクトに追加します。  
+    libAdsMediation/GNAdMediation/iAd下の `libGNAdMediationIAdAdapter.a` をプロジェクトに追加します。  
     追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
 
 4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
