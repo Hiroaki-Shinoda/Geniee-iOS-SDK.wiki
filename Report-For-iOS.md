@@ -10,8 +10,8 @@
  - OSバージョン
  - ログ
  - スクリーンショット
- - App ID (Genieeから取得したID)
+ - App ID [App IDの取得](Get-AppID)
 
 ### メールお問い合わせ先
 
-SDKサポートお問い合わせ（k.koh@geniee.co.jp）
+SDKサポートお問い合わせ（tech-delivery@geniee.co.jp）
