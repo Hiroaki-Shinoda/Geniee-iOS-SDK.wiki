@@ -10,7 +10,7 @@
  - OSバージョン
  - ログ
  - スクリーンショット
- - App ID [App IDの取得](Get-AppID)
+ - App ID ( [App IDの取得](Get-AppID) を参考)
 
 ### メールお問い合わせ先
 
