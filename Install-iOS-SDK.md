@@ -4,16 +4,16 @@
 
 インストール手順:
 
-1. Geniee SDK をダウンロードします。
-2. Geniee SDK を Xcode プロジェクトに追加します。
+1. Geniee SDK をダウンロード
+2. Geniee SDK を Xcode プロジェクトに追加
 
-## Geniee SDK をダウンロードする
+## Geniee SDK をダウンロード
 
 以下の URL から Geniee iOS SDK をダウンロードします。
 
 - **[Geniee-iOS-SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
-## Geniee SDK を Xcode プロジェクトに追加する
+## Geniee SDK を Xcode プロジェクトに追加
 
 1. Geniee iOS SDK を解凍します。
 
