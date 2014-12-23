@@ -8,7 +8,7 @@ App ID の取得手順:
 2. 「Zone一覧」画面に遷移する
 3. 「広告タグについて」をクリックする
 
-## Geniee 管理画面にログインする
+## 管理画面にログインする
 
 ![image](images/admin-login.png)
 
