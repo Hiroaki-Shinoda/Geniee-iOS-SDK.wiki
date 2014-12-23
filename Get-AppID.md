@@ -16,7 +16,8 @@ App ID の取得手順:
 
 ![image](images/admin-zonelist.png)
 
-## 広告タグについて」をクリックする
+## 「広告タグについて」をクリックする
 
-ポップアップした画面の`Your App ID`は、SDKに設定する
+広告を配信するゾーンの「広告タグについて」ボタンをクリックする
+ポップアップしたウィンドウの`Your App ID` を SDK に設定する
 ![image](images/admin-appid.png)
