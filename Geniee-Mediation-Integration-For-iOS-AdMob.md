@@ -1,8 +1,8 @@
 ## Geniee SDK 経由 Admob 広告の配信
 
-AdMob Adapterを使用することで、Geniee SDK から AdMob 広告を配信することができます。
+AdMob Adapter For Geniee Mediationを使用することで、Geniee SDK から AdMob 広告を配信することができます。
 
-AdMob Adapter 導入に必要な SDK の導入は次の通りです。
+AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通りです。
 
 1. Geniee SDK の導入  
   [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
