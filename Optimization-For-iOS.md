@@ -1,4 +1,6 @@
-## 広告SDKの最適化
+## 広告配信の最適化
+
+広告枠の収益を最大化できるように、IDFA、位置情報等を用いて最適な広告配信を実現します。
 
 ## IDFA (Identification For Advertisers) の利用
 
@@ -17,7 +19,7 @@
     _adView.geoLocationEnable = YES;
     ```
 
-2. アプリのInfo.plist内に2つキーを追加します。（iOS8では追加必要）
+2. アプリのInfo.plist内に2つキーを追加します。（iOS8は、追加必要）
     - NSLocationWhenInUseUsageDescription
     - NSLocationAlwaysUsageDescription
 ![image](images/geo-plist.png)

@@ -16,8 +16,8 @@
     - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
     - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
 
-### 広告SDKの最適化
-  - [[広告SDKの最適化|Optimization-For-iOS]]
+### 広告配信の最適化
+  - [[広告配信の最適化|Optimization-For-iOS]]
 
 ### 導入サポート
   - [[よくある質問(Ｑ＆Ａ)|QA-For-iOS]]
