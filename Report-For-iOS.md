@@ -14,4 +14,4 @@
 
 ### メールお問い合わせ先
 
-SDKサポートお問い合わせ（tech-delivery@geniee.co.jp）
+SDKに関するお問い合わせは媒体営業担当までお問い合わせ下さい。（media@geniee.co.jp）
