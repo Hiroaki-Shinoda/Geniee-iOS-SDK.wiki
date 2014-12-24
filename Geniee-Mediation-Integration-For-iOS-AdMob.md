@@ -1,6 +1,6 @@
-## Geniee メディエーションの AdMob Adapter
+## Geniee SDK 経由 Admob 広告の配信
 
-Geniee メディエーションの AdMob Adapterは、Geniee SDK 広告メディエーションで AdMob SDK から広告を配信するためのライブラリです。
+AdMob Adapterを使用することで、Geniee SDK から AdMob 広告を配信することができます。
 
 AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
@@ -13,13 +13,13 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 3. AdMob SDK の導入  
   [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
 
-## Geniee メディエーションへの実装
+## Geniee SDK 経由 Admob 広告配信の実装
 
 1. Geniee のAd Source の作成
 
-    Geniee管理画面より、AdMob 広告配信用の `Ad Source` を作成します。  
-    `Ad Source` に `Tag` の情報を設定します。  
-    `Tag` 欄の入力内容：
+    Geniee管理画面より、AdMob 広告配信用の Ad Source を作成します。  
+    Ad Source に Tag の情報を設定します。  
+    Tag 欄の入力内容：
     ```html
     <!--geniee_sdk_tagtype_mediation
     {
@@ -33,14 +33,14 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
     - class : `GNAdMediationAdmobAdapter`
     - parameter : Admob SDK広告リクエストの情報になります、Admobの広告ユニットIDになります
 
-3. `GNAdMediationAdmobAdapter`ライブラリの追加
+3. GNAdMediationAdmobAdapterライブラリの追加
 
     libAdsMediation/GNAdMediation/Admob下の `libGNAdMediationAdmobAdapter.a` をプロジェクトに追加します。  
     追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
 
-4. ビルド設定の `Other Linker Flags` に `-ObjC` の指定
+4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
 
-    アプリのターゲットのビルド設定にある [Other Linker Flags] に `-ObjC` を追加します。
+    アプリのターゲットのビルド設定にある「Other Linker Flags」に `-ObjC` を追加します。
 
 ## テスト広告を受け取る端末の指定（オプション）
 
