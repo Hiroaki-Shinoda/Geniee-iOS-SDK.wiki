@@ -112,7 +112,6 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     |------------------------|--------------------------|
     GNAdSizeTypeSmall | 320x50
     GNAdSizeTypeTall | 300x250
-    GNAdSizeTypeLarge | 728x90
     GNAdSizeTypeW468H60 | 468x60
     GNAdSizeTypeW120H600 | 120x600
     GNAdSizeTypeW160H600 | 160x600
