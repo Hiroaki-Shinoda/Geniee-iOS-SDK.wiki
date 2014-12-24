@@ -110,7 +110,6 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
     |  adSizeTypeの定義       |  定義の意味               |
     |------------------------|--------------------------|
-    GNAdSizeTypeXSmall | 320x48
     GNAdSizeTypeSmall | 320x50
     GNAdSizeTypeTall | 300x250
     GNAdSizeTypeLarge | 728x90
@@ -120,9 +119,6 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     GNAdSizeTypeW320H100 | 320x100
     GNAdSizeTypeW57H57 | 57x57
     GNAdSizeTypeW76H76 | 76x76
-    GNAdSizeTypeW480H32 | 480x32
-    GNAdSizeTypeW768H66 | 768x66
-    GNAdSizeTypeW1024H66 | 1024x66
 
 ## バナーローテーション(リフレッシュ)
 
