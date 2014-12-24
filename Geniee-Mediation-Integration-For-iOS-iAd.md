@@ -13,7 +13,7 @@ iAd Adapter 導入に必要な SDK の導入は次の通りです。
   [Geniee SDK バナー広告の実装](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
 
 3. `iAd.framework`の導入  
-  Xcode プロジェクトに `iAd.framework` を追加
+  Xcode プロジェクトに `iAd.framework` の追加
 
 ## iAd広告配信の実装
 
