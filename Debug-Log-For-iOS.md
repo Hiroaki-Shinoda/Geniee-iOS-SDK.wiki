@@ -1,7 +1,7 @@
 ## Debugログ出力
 
 SDK 導入トラブルの解析には、Debugログ出力することで、原因を特定することができます。  
-ただし、アプリリリース時にはログを出力しないようご注意下さい。
+ただし、アプリリリース時にはログを出力しないようお願いします。
 
 ## Debugログ出力の設定
 
@@ -14,6 +14,6 @@ SDK 導入トラブルの解析には、Debugログ出力することで、原�
 
     |  ログ出力フラグ   |  出力レベル  |
     |---------------- |------------|
-    GNLogPriorityInfo | 全てのログを出力
-    GNLogPriorityWarn | WRANとERRORを出力
-    GNLogPriorityNone | ログを出力しない
+    GNLogPriorityInfo | 全てログを出力します
+    GNLogPriorityWarn | WRANとERRORを出力します
+    GNLogPriorityNone | ログを出力しません
