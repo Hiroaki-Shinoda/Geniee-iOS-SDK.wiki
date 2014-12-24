@@ -40,7 +40,7 @@ Xcodeのプロジェクトエクスプローラーのプロジェクトアイコ
 
 4. ネット接続確認ライブラリReachabilityを追加します。
     1. Reachabilityが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。
-    2. Reachability未利用した場合は、libs下のReachabilityの「Reachability.h」と「Reachability.m」をプロジェクトに追加します。
+    2. Reachability未利用した場合は、libs下のReachabilityの「`Reachability.h`」と「`Reachability.m`」をプロジェクトに追加します。
 
 5. XML解析ライブラリKissXMLをプロジェクトに追加します。
     1. KissXMLが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。

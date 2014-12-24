@@ -16,7 +16,7 @@ iOS バナー広告配信には、下記クラスを使用します。
 ## バナー広告の取得と表示
 
 1. `GNAdView.h`ををインポートします。
-    ```objc
+    ```objc:MyViewController.h
     #import "GNAdView.h"
     ```
 
