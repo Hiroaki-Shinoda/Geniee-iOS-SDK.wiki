@@ -9,7 +9,7 @@
   - [[動画広告|Video-Ads-Integration-For-iOS]]
   - [[ネイティブ広告|Native-Ads-Integration-For-iOS]]
 
-**第三者広告SDKの広告配信**
+**第三者SDKの広告配信**
   - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
   - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
     - [[AdMobメディエーションのAdapter|Admob-Adapter-Integration-For-iOS]]
