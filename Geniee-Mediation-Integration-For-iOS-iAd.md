@@ -1,6 +1,6 @@
-## Geniee メディエーションの iAd Adapter
+## iAd広告の配信
 
-Geniee メディエーションの iAd Adapterは、Geniee SDK 広告メディエーションで iAd から広告を配信するためのライブラリです。
+iAd Adapterを使用することで、Geniee SDK から iAd 広告を配信することができます。
 
 ## 実装準備
 
@@ -15,7 +15,7 @@ iAd Adapter 導入に必要な SDK の導入は次の通りです。
 3. `iAd.framework`の導入  
   Xcode プロジェクトに `iAd.framework` を追加
 
-## Geniee メディエーションへの実装
+## iAd広告配信の実装
 
 1. Geniee のAd Source の作成
 
