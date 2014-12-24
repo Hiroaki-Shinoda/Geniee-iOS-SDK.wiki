@@ -11,9 +11,9 @@
 
 **第三者SDKの広告配信**
   - [[iAd広告の配信|Geniee-Mediation-Integration-For-iOS-iAd]]
-  - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
+  - [[AdMob広告の配信|Geniee-Mediation-Integration-For-iOS]]
     - [[AdMob SDK 経由 Geniee 広告の配信|Admob-Adapter-Integration-For-iOS]]
-    - [[Geniee SDK 経由 Admob 広告の配信|Geniee-Mediation-Integration-For-iOS]]
+    - [[Geniee SDK 経由 Admob 広告の配信|Geniee-Mediation-Integration-For-iOS-AdMob]]
 
 **広告配信の最適化**
   - [[広告配信の最適化|Optimization-For-iOS]]
