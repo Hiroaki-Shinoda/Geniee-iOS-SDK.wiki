@@ -55,7 +55,7 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
     - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
     - Class Name : `GNAdMediationAdapter`
-    - Parameter : GenieeのアプリID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
+    - Parameter : GenieeのAppID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
 
 3. GNAdMediationAdapterライブラリの追加
 
