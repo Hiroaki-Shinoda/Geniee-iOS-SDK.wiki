@@ -123,11 +123,11 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     title | feed広告のタイトル
     description | 広告説明
     cta | call to actionの文言
-    icon_aspectRatio | icon画像のXXX
+    icon_aspectRatio | icon画像の横縦比
     icon_url | icon画像のURL
     icon_height | icon画像の高さ
     icon_width | icon画像の幅
-    screenshots_aspectRatio | screenshot画像のXXX
+    screenshots_aspectRatio | screenshot画像の横縦比
     screenshots_url | screenshot画像のURL
     screenshots_height | screenshot画像の高さ
     screenshots_width | screenshot画像の幅
