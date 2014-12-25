@@ -170,7 +170,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
                     if (error) return;
                     cell.icon.image = image;
                 }];
-                [nativeAd trackingImpression];
+                [nativeAd trackingImpressionWithView:cell];
             }
         }　else {
             // GNNativeAd以外セルの表示処理
@@ -186,7 +186,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 - 新しい広告表示には、ネイティブ広告を再取得必要です。
 
     ```objc
-    [nativeAd trackingImpression];
+    [nativeAd trackingImpressionWithView:cell];
     ```
 
 ## ネイティブ広告のクリックトラッキング
