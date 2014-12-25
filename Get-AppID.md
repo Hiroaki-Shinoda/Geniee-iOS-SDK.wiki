@@ -9,7 +9,7 @@
 － Zone（広告枠）登録済み
 未登録場合、「媒体社様向けマニュアル」に従って、広告枠を登録お願いします。
 
-App ID の取得手順:
+## App ID の取得手順
 
 1. 管理画面にログイン
 2. 「Zone一覧」画面に遷移
@@ -19,14 +19,18 @@ App ID の取得手順:
 
 ![image](images/admin-login.png)
 
-## 「Zone一覧」画面に遷移
+## Zone一覧画面に遷移
 
-- Inventoryタブから、Media一覧の「サイト名•アプリ名」リンクをクリックします。
+Inventoryタブから、Media一覧の「サイト名•アプリ名」リンクをクリックします。
+
 ![image](images/admin-medialist.png)
 
-## 「広告タグ」ウィンドウの起動
+## 広告タグウィンドウの起動
 
-- Zone一覧の「広告タグについて」ボタンをクリックします。
-- ポップアップしたウィンドウの`Your App ID` は SDK 配信用 App ID になります。
+Zone一覧の「広告タグについて」ボタンをクリックします。
+
 ![image](images/admin-zonelist.png)
+
+ポップアップしたウィンドウの`Your App ID` は SDK 配信用 App ID になります。
+
 ![image](images/admin-appid.png)
