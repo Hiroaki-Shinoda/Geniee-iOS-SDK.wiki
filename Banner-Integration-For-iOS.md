@@ -105,8 +105,8 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 ## 広告のサイズタイプの設定
 
 広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
+- バナー型広告 : GNAdSizeTypeSmall, GNAdSizeTypeTall、GNAdSizeTypeW320H100
 - アイコン型広告 : GNAdSizeTypeW57H57, GNAdSizeTypeW76H76
-- インライン型広告 : GNAdSizeTypeTall
 
     |  adSizeTypeの定義       |  定義の意味               |
     |------------------------|--------------------------|
