@@ -233,10 +233,6 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-## 審査完了前の稼働確認について
-
-審査完了前に広告の掲載イメージを確認する場合、App ID に `` を設定します。
-
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
@@ -248,3 +244,6 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
     ````
+- ファイル名をプロジェクトの「Build Settings」に設定します。  
+設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+![image](images/swift-bridging.png)
