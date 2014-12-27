@@ -175,3 +175,28 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
 ![image](images/swift-bridging.png)
 
+- ViewController.swiftの実装例：
+    ```objc
+import UIKit
+
+class ViewController: UIViewController, GNAdViewDelegate {
+    
+    var _adView : GNAdView = GNAdView(frame: CGRectMake(0, 20, 320, 50),
+                                 adSizeType:GNAdSizeTypeSmall,
+                                      appID:"YOUR_SSP_APP_ID")
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        _adView.delegate = self
+        _adView.rootViewController = self
+        //_adView.bgColor = YES
+        //_adView.geoLocationEnable = YES
+        //_adView.GNAdlogPriority = GNLogPriorityInfo
+        self.view.addSubview(_adView)
+        _adView.startAdLoop()
+    }
+}
+
+    ```
+
