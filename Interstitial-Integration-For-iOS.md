@@ -119,8 +119,8 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告の背景透過
-
-背景透過度を設定しでもうまく透過できない場合、広告表示前に以下コードを追加します。
+- 管理画面より、広告の背景透過度を設定します。
+- 背景透過度を設定しでも透過しない場合、広告表示前に以下コードを追加します。
     ```objc
     UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
     rootViewController.modalPresentationStyle = UIModalPresentationCurrentContext;
