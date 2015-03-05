@@ -60,8 +60,8 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 受信したネイティブ広告`GNNativeAd`は、配列の`nativeAds`引数で渡されます。  
 複数ネイティブ広告の振り分け処理には、`GNNativeAd`の`zoneID`情報で行います。  
 配列`nativeAds`の要素数：
-    - 1個　管理画面に複数広告を同時に取得する機能を利用していない場合
-    - 複数個　管理画面に複数広告を同時に取得する機能を利用した場合 (サーバ側実装予定)
+    - 1個　`GNNativeAdRequest` 初期化時、APP_IDを１つ指定した場合
+    - 複数個　`GNNativeAdRequest` 初期化時、APP_IDを複数指定した場合
 
 8. `GNNativeAdRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
     ```objc
@@ -108,6 +108,15 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     {
         NSLog(@"TableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
     }
+    ```
+
+## 複数枠の広告の同時取得
+
+- 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
+- 最大１０枠の広告を同時取得できます。
+
+    ```objc
+    _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
 ## ネイティブ広告のレンダリング
