@@ -114,6 +114,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 - 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
 - 最大１０枠の広告を同時取得できます。
+- 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
 
     ```objc
     _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
