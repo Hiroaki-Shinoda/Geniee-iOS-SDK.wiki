@@ -189,7 +189,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     }
     ```
 
- ## UITableViewControllerの実装例のイメージ
+- UITableViewController実装例のイメージ
 
 ![image](images/native-ads-sample.png)
 
