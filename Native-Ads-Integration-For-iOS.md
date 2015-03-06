@@ -110,6 +110,10 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     }
     ```
 
+ ## UITableViewControllerの実装例のイメージ
+
+![image](images/native-ads-sample.png)
+
 ## 複数枠の広告の同時取得
 
 - 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
