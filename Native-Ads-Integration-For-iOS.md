@@ -124,28 +124,29 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。  
 - 情報データの型は、`GNNativeAd.h`クラスの定義を参照します。  
-- 情報データの値が未設定場合、`nil`となります。
+- 情報データ（NSString型）の値が未設定場合、`nil`となります。
+- 情報データ（int、double型）の値が未設定場合、`0`となります。
 
-    |  情報の名前             |  情報の内容               |
-    |------------------------|--------------------------|
-    zoneID | Geniee内での枠の管理ID
-    advertiser | 広告主の名前
-    title | feed広告のタイトル
-    description | 広告説明
-    cta | call to actionの文言
-    icon_aspectRatio | icon画像の横縦比
-    icon_url | icon画像のURL
-    icon_height | icon画像の高さ
-    icon_width | icon画像の幅
-    screenshots_aspectRatio | screenshot画像の横縦比
-    screenshots_url | screenshot画像のURL
-    screenshots_height | screenshot画像の高さ
-    screenshots_width | screenshot画像の幅
-    app_appName | アプリの名前
-    app_appid | アプリのID(ios:数値、Android:パッケージ)
-    app_rating | アプリの評価
-    app_storeURL | アプリのストアのURL
-    app_targetAge | アプリの対象年齢、ios-appでいうとrating
+    |  情報の名前       |   型   |  情報の内容               |
+    |-----------------|-------|--------------------------|
+    zoneID | NSString | Geniee内での枠の管理ID
+    advertiser | NSString | 広告主の名前
+    title | NSString | feed広告のタイトル
+    description | NSString | 広告説明
+    cta | NSString | call to actionの文言
+    icon_aspectRatio | double | icon画像の横縦比
+    icon_url | NSString | icon画像のURL
+    icon_height | int | icon画像の高さ
+    icon_width | int | icon画像の幅
+    screenshots_aspectRatio | double | screenshot画像の横縦比
+    screenshots_url | NSString | screenshot画像のURL
+    screenshots_height | int | screenshot画像の高さ
+    screenshots_width | int | screenshot画像の幅
+    app_appName | NSString | アプリの名前
+    app_appid | NSString | アプリのID(ios:数値、Android:パッケージ)
+    app_rating | double | アプリの評価
+    app_storeURL | NSString | アプリのストアのURL
+    app_targetAge | NSString | アプリの対象年齢、ios-appでいうとrating
 
 - UITableViewControllerの実装例：  
 管理画面に下記ネイティブ広告の情報を設定した場合
