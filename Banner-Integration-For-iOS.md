@@ -300,3 +300,42 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
         _adViewRequest.delegate = nil;
     }
     ```
+
+- UITableViewControllerの実装例：
+    ```objc
+    #import "GNAdViewRequest.h"
+    #import "GNAdView.h"
+
+    @interface TableViewController () <GNAdViewRequestDelegate>
+    {
+        GNAdViewRequest *_adViewRequest;
+    }
+    @property (nonatomic, strong) NSMutableArray *cellDataList;
+    @end
+
+    @implementation TableViewController
+
+    - (void)viewDidLoad {
+        [super viewDidLoad];
+
+        _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _adViewRequest.delegate = self;
+        [_adViewRequest loadAds];
+    }
+
+    - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews
+    {
+        for (GNAdView *adView in gnAdViews) {
+            // You can identify the GNAdView by using the appID field of GNAdView.
+            //if ([nativeAd.appID isEqualToString:@"YOUR_SSP_APP_ID"]) {
+            //    [_cellDataList addObject:adView];
+            //}
+            [_cellDataList addObject:adView];
+        }
+    }
+
+    - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error
+    {
+        NSLog(@"TableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
+    }
+    ```
