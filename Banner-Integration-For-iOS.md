@@ -236,3 +236,9 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
+
+## クラスとプロトコル
+iOS 複数枠の広告同時取得には、下記クラスを使用します。
+- GNAdViewRequest 非同期で複数枠の広告を取得用クラス
+- GNAdView 表示する広告クラス
+- GNAdViewRequestDelegate 広告のロード結果を受け取る用プロトコル
