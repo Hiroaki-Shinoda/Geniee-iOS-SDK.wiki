@@ -147,6 +147,9 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)adView:(GNAdView *)adView didFailReceiveAdWithError:(NSError *)error;
 
     /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
+    - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
+
+    /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
     - (void)adViewWillShowInDefaultBrowser:(GNAdView *)adView;
 
     /// 広告がタップされ、アプリ内ブラウザが起動する直前に送られます。
@@ -159,6 +162,26 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)adViewWillTerminateInternalBrowser:(GNAdView *)adView;
 
     @end
+    ```
+
+## ランディングページの画面遷移の制御
+
+広告のランディングページは、デフォルトで外部ブラウザで起動します。  
+`GNAdViewDelegate`のコールバック関数実装し、  
+ランディングページのURLを使ってアプリ内ブラウザで起動することは可能です。  
+また、関数の戻り値によって、外部ブラウザを起動しないことを制御します。  
+- YES 外部ブラウザを起動します。
+- NO 外部ブラウザを起動しません。
+
+    ```objc
+    /**
+     * Sent before ad begins open landingURL in External Browser.
+     *
+     * @param adView The GNAdView Ad.
+     * @param landingURL The URL of the landing page.
+     * @return BOOL YES if the ad should begin start External Browser; otherwise, NO .
+     */
+    - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
     ```
 
 ## SwiftからiOS SDK の利用について
@@ -196,6 +219,10 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
             self.view.addSubview(_adView)
             _adView.startAdLoop()
         }
+
+        func shouldStartExternalBrowserWithClick(nativeAd: GNAdView, landingURL: NSString) -> Bool {
+            NSLog("ViewController: shouldStartExternalBrowserWithClick : %@.", landingURL);
+            return true;
+        }
     }
     ```
-
