@@ -228,6 +228,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     ```
 
 # 複数枠の広告の同時取得
+複数広告の同時取得は、以下で説明します。
 
 - 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
 - 最大１０枠の広告を同時取得できます。
@@ -337,5 +338,55 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error
     {
         NSLog(@"TableViewController: didFailToReceiveAdsWithError : %@.", [error localizedDescription]);
+    }
+    ```
+
+### 広告のレンダリング
+
+取得した複数広告のレンダリング
+-広告レンダリングは、表示領域サイズ、広告サイズを指定して行います。
+
+    ```objc
+    - (void)showBannerWithFrame:(CGRect)frame adSize:(CGSize)adSize;
+    ```
+- frame 表示領域サイズ、アプリで広告を表示する領域サイズ
+- adSize 広告サイズ、管理画面で枠登録際に指定した広告サイズ
+
+レンダリング実装例
+- UITableViewControllerの実装例：
+    ```objc
+    - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
+    {
+        return 1;
+    }
+
+    - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+    {
+        return _cellDataList.count;
+    }
+
+    - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+    {
+        static NSString *CellIdentifier = @"SampleDataCell";
+        TableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:CellIdentifier forIndexPath:indexPath];
+        
+        if ([[_cellDataList objectAtIndex:indexPath.row] isKindOfClass:[GNAdView class]]) {
+            GNAdView *adView = (GNAdView *)[_cellDataList objectAtIndex:indexPath.row];
+            if (adView != nil) {
+                // remove old adview from cell
+                ...
+                // add adView to cell
+                [cell addSubview:adView];
+                // show adView with frame and adsize
+                [adView showBannerWithFrame:CGRectMake(0, 0, 320, 50)
+                                     adSize:CGSizeMake(320, 50)];
+                // start auto-refreshing
+                [adView startAdLoop];
+                ...
+            }
+        }　else {
+            // GNNativeAd以外セルの表示処理
+        }
+        return cell;
     }
     ```
