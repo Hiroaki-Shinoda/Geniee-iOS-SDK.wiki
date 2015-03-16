@@ -390,3 +390,66 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
         return cell;
     }
     ```
+
+### 広告のインプレッション報告
+
+インプレッションの発生タイミング
+- 広告のレンダリング共に、自動的にインプレッションが発生して報告されます。
+- インプレッション報告済みの広告に対して、再度報告ができません。
+- 新しい広告表示には、広告を再取得（或いは、リフレッシュ）必要です。
+
+### 広告のクリックトラッキング
+
+- 広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
+- 広告クリックされた回数を自動的にカウントされます。
+
+### ランディングページの画面遷移の制御
+
+広告のランディングページは、デフォルトで外部ブラウザで起動します。  
+`GNAdViewRequestDelegate`のコールバック関数実装し、  
+ランディングページのURLを使ってアプリ内ブラウザで起動することは可能です。  
+また、関数の戻り値によって、外部ブラウザを起動しないことを制御します。  
+- YES 外部ブラウザを起動します。
+- NO 外部ブラウザを起動しません。
+
+    ```objc
+    - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)gnAdView landingURL:(NSString *)landingURL;
+    ```
+
+### 複数広告の同時再取得
+
+- 新しい広告表示には、広告を再取得必要です。
+
+    ```objc
+    [_adViewRequest loadAds];
+    ```
+
+- UITableViewControllerの実装例：
+    ```objc
+    - (void)scrollViewDidScroll:(UIScrollView *)scrollView
+    {
+        [_adViewRequest loadAds];
+    }
+    ```
+
+- `GNAdViewRequestDelegate`のコールバック関数で取得結果を受け取ります。
+
+    ```objc
+    - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
+    - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
+    ```
+
+### SwiftからiOS SDK の利用について
+
+SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
+ヘッダファイルのインポート文を書くことで可能です。
+- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
+- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+
+    ```objc
+    #import "GNAdViewRequest.h"
+    #import "GNAdView.h"
+    ````
+- ファイル名をプロジェクトの「Build Settings」に設定します。  
+設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+![image](images/swift-bridging.png)
