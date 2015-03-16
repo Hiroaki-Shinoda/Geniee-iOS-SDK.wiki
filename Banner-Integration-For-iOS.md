@@ -1,19 +1,19 @@
-## iOS バナー広告の実装
+### iOS バナー広告の実装
 
 バナー広告は、アプリ画面の下部、上部に配置する広告です。  
 広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
 
-## 実装準備
+### 実装準備
 バナー広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## クラスとプロトコル
+### クラスとプロトコル
 iOS バナー広告配信には、下記クラスを使用します。
 - GNAdView 非同期でバナー広告を取得、表示用クラス
 - GNAdViewDelegate バナー広告サイクルイベント処理用プロトコル
 
-## バナー広告の取得と表示
+### バナー広告の取得と表示
 
 1. `GNAdView.h`ををインポートします。
     ```objc
@@ -102,7 +102,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     }
     ```
 
-## 広告のサイズタイプの設定
+### 広告のサイズタイプの設定
 
 広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
 - バナー型広告 : GNAdSizeTypeSmall、GNAdSizeTypeTall、GNAdSizeTypeW320H100
@@ -116,7 +116,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     GNAdSizeTypeW57H57 | 57x57
     GNAdSizeTypeW76H76 | 76x76
 
-## バナーローテーション(リフレッシュ)
+### バナーローテーション(リフレッシュ)
 
 管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
 設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
@@ -131,7 +131,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     }
     ```
 
-## `GNAdViewDelegate`プロトコル
+### `GNAdViewDelegate`プロトコル
 
 - `GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
@@ -164,7 +164,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     @end
     ```
 
-## ランディングページの画面遷移の制御
+### ランディングページの画面遷移の制御
 
 広告のランディングページは、デフォルトで外部ブラウザで起動します。  
 `GNAdViewDelegate`のコールバック関数実装し、  
@@ -184,7 +184,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
     ```
 
-## SwiftからiOS SDK の利用について
+### SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
 ヘッダファイルのインポート文を書くことで可能です。
@@ -237,8 +237,66 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
-## クラスとプロトコル
+### クラスとプロトコル
 iOS 複数枠の広告同時取得には、下記クラスを使用します。
 - GNAdViewRequest 非同期で複数枠の広告を取得用クラス
 - GNAdView 表示する広告クラス
 - GNAdViewRequestDelegate 広告のロード結果を受け取る用プロトコル
+
+### 複数枠の広告の取得
+
+1. `GNAdViewRequest.h`と`GNAdView.h`ををインポートします。
+    ```objc
+    #import "GNAdViewRequest.h"
+    #import "GNAdView.h"
+    ```
+
+2. `GNAdViewRequestDelegate`プロトコルを採用します。
+    ```objc
+    @interface TableViewController () <GNAdViewRequestDelegate>
+    {
+    }
+    ```
+
+3. `GNNativeAdRequest`の変数を宣言します。
+    ```objc
+    GNAdViewRequest *_adViewRequest;
+    ```
+
+4. `GNNativeAdRequest` のインスタンスを初期化します。
+    ```objc
+    _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    ```
+
+5. `GNAdViewRequestDelegate`のdelegateを設定します。  
+複数広告ロードイベントの結果は、delegate経由で通知されます。  
+`GNAdViewRequestDelegate`プロトコルを実装したインスタンス変数を設定します。
+    ```objc
+    _adViewRequest.delegate = self;
+    ```
+
+6. 複数広告の取得をロードします。
+    ```objc
+    [_adViewRequest loadAds];
+    ```
+
+7. `GNAdViewRequestDelegate`プロトコルの実装  
+`GNAdViewRequestDelegate`のコールバック関数実装し、  
+ネイティブ広告のロードイベントの結果を受け取ります。  
+    ```objc
+    - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
+    - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
+    ```
+受信した広告`GNAdView`は、配列の`gnAdViews`引数で渡されます。  
+複数広告の振り分け処理には、`GNAdView`の`appID`情報で行います。  
+配列`gnAdViews`の要素数：
+    - 1個　`GNAdViewRequest` 初期化時、APP_IDを１つ指定した場合
+    - 複数個　`GNAdViewRequest` 初期化時、APP_IDを複数指定した場合
+
+8. `GNAdViewRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+    ```objc
+    - (void)dealloc
+    {
+        _adViewRequest.delegate = nil;
+    }
+    ```
