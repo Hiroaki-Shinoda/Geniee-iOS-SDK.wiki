@@ -237,6 +237,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
+- 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
 
 ### クラスとプロトコル
 iOS 複数枠の広告同時取得には、下記クラスを使用します。
