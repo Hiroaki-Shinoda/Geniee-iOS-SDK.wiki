@@ -331,7 +331,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
     {
         for (GNAdView *adView in gnAdViews) {
             // You can identify the GNAdView by using the appID field of GNAdView.
-            //if ([nativeAd.appID isEqualToString:@"YOUR_SSP_APP_ID"]) {
+            //if ([adView.zoneID isEqualToString:@"YOUR_SSP_APP_ID"]) {
             //    [_cellDataList addObject:adView];
             //}
             [_cellDataList addObject:adView];
