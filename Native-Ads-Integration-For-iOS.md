@@ -220,17 +220,17 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
         if (cell.nativeAd != nil) {
             [cell.nativeAd trackingClick];
         } else {
-            // GNNativeAd以外セルのクリック処理
+            // GNNativeAd以外のセルのクリック処理
         }
     }
     ```
 
 ## ランディングページの画面遷移の制御
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNNativeAdRequestDelegate`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することは可能です。  
-また、関数の戻り値によって、外部ブラウザを起動しないことを制御します。  
+広告のランディングページは、デフォルトで外部ブラウザで起動しますが、  
+`GNNativeAdRequestDelegate`のコールバック関数を実装し、  
+ランディングページのURLを使ってアプリ内ブラウザで起動することが可能です。  
+また、関数の戻り値によって、外部ブラウザの起動を制御します。  
 - YES 外部ブラウザを起動します。
 - NO 外部ブラウザを起動しません。
 
@@ -240,7 +240,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 ## ネイティブ広告の再取得
 
-- 新しい広告表示には、ネイティブ広告を再取得必要です。
+- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
     ```objc
     [_nativeAdRequest loadAds];
@@ -264,7 +264,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 ## SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
+ヘッダファイルのインポート文を書く必要があります。
 - `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
@@ -273,5 +273,5 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     #import "GNNativeAd.h"
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
 ![image](images/swift-bridging.png)
