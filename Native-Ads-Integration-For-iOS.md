@@ -1,27 +1,27 @@
 ## iOS ネイティブ広告の実装
-ネイティブ広告は、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
-広告インプレッション、広告クリックのトラキングは、広告SDKで処理します。
+ネイティブ広告では、完成した広告レイアウトを提供するのではなく、広告コンテンツ(部品)を提供することにより、オリジナルデザインで広告を配信する事ができます。タイトルや説明テキスト、アイコンなど、好きなデザインで配信する事が可能です。
+広告インプレッション、広告クリックのトラッキングは、広告SDKで処理します。
 
 ## 実装準備
-ネイティブ広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
+ネイティブ広告の実装準備は、下記スタートガイドから行ってください。  
+Geniee SDK をプロジェクトにインストールする必要があります。  
 [スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## クラスとプロトコル
 iOS ネイティブ広告配信には、下記クラスを使用します。
-- GNNativeAdRequest 非同期でネイティブ広告を取得用クラス
-- GNNativeAd ネイティブ広告の情報を提供用クラス
-- GNNativeAdRequestDelegate ネイティブ広告のロード結果を受け取る用プロトコル
+- GNNativeAdRequest 非同期でネイティブ広告を取得するためのクラス
+- GNNativeAd ネイティブ広告の情報を提供するためのクラス
+- GNNativeAdRequestDelegate ネイティブ広告のロード結果を受け取るためのプロトコル
 
 ## ネイティブ広告の取得
 
-1. `GNNativeAdRequest.h`と`GNNativeAd.h`ををインポートします。
+1. `GNNativeAdRequest.h`と`GNNativeAd.h`をインポートします。
     ```objc
     #import "GNNativeAdRequest.h"
     #import "GNNativeAd.h"
     ```
 
-2. `GNNativeAdRequestDelegate`プロトコルを採用します。
+2. `GNNativeAdRequestDelegate`プロトコルを利用します。
     ```objc
     @interface TableViewController () <GNNativeAdRequestDelegate>
     {
@@ -51,7 +51,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     ```
 
 7. `GNNativeAdRequestDelegate`プロトコルの実装  
-`GNNativeAdRequestDelegate`のコールバック関数実装し、  
+`GNNativeAdRequestDelegate`のコールバック関数を実装し、  
 ネイティブ広告のロードイベントの結果を受け取ります。  
     ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
@@ -112,7 +112,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 ## 複数枠の広告の同時取得
 
-- 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
+- 複数枠の広告を同時に取得するためには、複数枠の APPID を指定してインスタンスを初期化する必要があります。
 - 最大１０枠の広告を同時取得できます。
 - 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
 
@@ -122,10 +122,10 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 ## ネイティブ広告のレンダリング
 
-受信したネイティブ広告の情報を基づいて、ネイティブ広告をレンダリングします。  
+受信したネイティブ広告の情報に基づいて、ネイティブ広告をレンダリングします。  
 - 情報データの型は、`GNNativeAd.h`クラスの定義を参照します。  
-- 情報データ（NSString型）の値が未設定場合、`nil`となります。
-- 情報データ（int、double型）の値が未設定場合、`0`となります。
+- 情報データ（NSString型）の値が未設定の場合、`nil`となります。
+- 情報データ（int、double型）の値が未設定の場合、`0`となります。
 
     |  情報の名前       |   型   |  情報の内容               |
     |-----------------|-------|--------------------------|
@@ -184,7 +184,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
                 [nativeAd trackingImpressionWithView:cell];
             }
         }　else {
-            // GNNativeAd以外セルの表示処理
+            // GNNativeAd以外のセルの表示処理
         }
         return cell;
     }
@@ -198,7 +198,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 - ネイティブ広告がレンダリングされた時、広告のインプレッションを報告します。
 - インプレッション報告済みのネイティブ広告に対して、再度報告ができません。
-- 新しい広告表示には、ネイティブ広告を再取得必要です。
+- 新しい広告表示には、ネイティブ広告を再取得する必要があります。
 
     ```objc
     [nativeAd trackingImpressionWithView:cell];
