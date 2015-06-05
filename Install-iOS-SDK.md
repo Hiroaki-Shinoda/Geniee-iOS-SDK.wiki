@@ -17,7 +17,7 @@
 
 1. Geniee iOS SDK を解凍します。
 
-2. プロジェクトにSDKフレームワークを追加します。  
+2. 広告SDKフレームワークを追加します。  
 Xcodeのプロジェクトエクスプローラーのプロジェクトアイコンを右クリックし、［Add Files to.. ］より、`GNAdSDK.framework` を追加します。  
 ![image](images/add-sdk.png)
 
