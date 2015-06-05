@@ -111,7 +111,7 @@ GNInterstitial は、表示前にプリロードし、広告の準備が完了�
 ## インタースティシャル広告の表示
 
 インタースティシャルを表示する準備ができたら、表示する前に準備できているかどうかを確認します。  
-次の例では、画面遷移時にインタースティシャルを表示します。
+- 次の例では、画面遷移時にインタースティシャルを表示します。
 
     ```objc
     - (void)showEventFunc
@@ -121,6 +121,7 @@ GNInterstitial は、表示前にプリロードし、広告の準備が完了�
         }
     }
     ```
+
     - パラメータ`self`：カレント画面のViewControllerの変数
 
 ## インタースティシャル広告の背景透過
@@ -130,7 +131,7 @@ GNInterstitial は、表示前にプリロードし、広告の準備が完了�
     UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
     rootViewController.modalPresentationStyle = UIModalPresentationCurrentContext;
     
-    BOOL is_show = [_interstitial show:self];
+    [_interstitial show:self];
     ```
 
 ## インタースティシャル広告の更新
