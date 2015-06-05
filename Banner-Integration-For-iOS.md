@@ -19,7 +19,7 @@ iOS バナー広告配信には、下記クラスを使用します。
 
 1. `GNAdView.h`ををインポートします。
     ```objc
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdView.h>
     ```
 
 2. `GNAdViewDelegate`プロトコルを採用します。
@@ -76,7 +76,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 - MyViewControllerの実装例：
     ```objc
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdView.h>
 
     @interface MyViewController : UIViewController<GNAdViewDelegate>
     {
@@ -94,6 +94,8 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
         _adView.delegate = self;
         _adView.rootViewController = self;
         [self.view addSubview:_adView];
+
+        _adView.center = CGPointMake(self.view.center.x, _adView.center.y);
         [_adView startAdLoop];
     }
 
@@ -130,6 +132,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (void)dealloc
     {
         [_adView stopAdLoop];
+        _adView.delegate = nil;
     }
     ```
 
@@ -194,7 +197,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdView.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
@@ -218,11 +221,13 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
             //_adView.bgColor = YES
             //_adView.geoLocationEnable = YES
             //_adView.GNAdlogPriority = GNLogPriorityInfo
+            _adView.center = CGPointMake(self.view.center.x, _adView.center.y);
+            
             self.view.addSubview(_adView)
             _adView.startAdLoop()
         }
 
-        func shouldStartExternalBrowserWithClick(nativeAd: GNAdView, landingURL: NSString) -> Bool {
+        func shouldStartExternalBrowserWithClick(nativeAd: GNAdView, landingURL: String) -> Bool {
             NSLog("ViewController: shouldStartExternalBrowserWithClick : %@.", landingURL);
             return true;
         }
@@ -251,8 +256,8 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
 
 1. `GNAdViewRequest.h`と`GNAdView.h`ををインポートします。
     ```objc
-    #import "GNAdViewRequest.h"
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdViewRequest.h>
+    #import <GNAdSDK/GNAdView.h>
     ```
 
 2. `GNAdViewRequestDelegate`プロトコルを採用します。
@@ -269,7 +274,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
 
 4. `GNNativeAdRequest` のインスタンスを初期化します。
     ```objc
-    _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+    _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
 5. `GNAdViewRequestDelegate`のdelegateを設定します。  
@@ -307,8 +312,8 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
 
 - UITableViewControllerの実装例：
     ```objc
-    #import "GNAdViewRequest.h"
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdViewRequest.h>
+    #import <GNAdSDK/GNAdView.h>
 
     @interface TableViewController () <GNAdViewRequestDelegate>
     {
@@ -322,7 +327,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
     - (void)viewDidLoad {
         [super viewDidLoad];
 
-        _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
+        _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
         _adViewRequest.delegate = self;
         [_adViewRequest loadAds];
     }
@@ -450,8 +455,8 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNAdViewRequest.h"
-    #import "GNAdView.h"
+    #import <GNAdSDK/GNAdViewRequest.h>
+    #import <GNAdSDK/GNAdView.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
