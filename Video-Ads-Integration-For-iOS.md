@@ -92,10 +92,10 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## 動画広告のロード
 
-動画広告表示用タグを Ad サーバから取得します。  
+動画広告表示用タグを Ad サーバからロードします。  
 GNAdVideo は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
-- 取得成功場合、delegateの`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、delegateの`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
+- ロード成功場合、delegateの`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
+- ロード失敗場合、delegateの`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
 
     ```objc
     [_videoAd load];
