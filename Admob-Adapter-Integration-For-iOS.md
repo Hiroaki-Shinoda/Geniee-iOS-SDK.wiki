@@ -93,8 +93,8 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
         
         // Create a view of the standard size at the top of the screen.
         _bannerView = [[GADBannerView alloc] initWithFrame:CGRectMake(0.0,20.0,
-                                                                  GAD_SIZE_320x50.width,
-                                                                  GAD_SIZE_320x50.height)];
+                                                         GAD_SIZE_320x50.width,
+                                                         GAD_SIZE_320x50.height)];
     
         // Change the ad unit ID to AdMob_Mediation_ID.
         _bannerView.adUnitID = @"YOUR_ADMOB_BANNER_UNIT_ID";
