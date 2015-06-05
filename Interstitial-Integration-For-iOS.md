@@ -13,6 +13,7 @@ iOS インタースティシャル広告配信には、下記クラスを使用�
 - GNInterstitialDelegate インタースティシャルサイクルイベント処理用プロトコル
 
 ## インタースティシャル広告の初期化
+
 0. `GNAdSDK.framework`をプロジェクトに追加します。
 
 1. `GNInterstitial.h`をインポートします。
