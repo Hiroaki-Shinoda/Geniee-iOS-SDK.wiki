@@ -16,7 +16,7 @@ iOS インタースティシャル広告配信には、下記クラスを使用�
 
 1. `GNInterstitial.h`ををインポートします。
     ```objc
-    #import "GNInterstitial.h"
+    #import <GNAdSDK/GNInterstitial.h>
     ```
 
 2. `GNInterstitialDelegate`プロトコルを採用します。
@@ -61,7 +61,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     ```objc
     // MyViewController.h
 
-    #import "GNInterstitial.h"
+    #import <GNAdSDK/GNInterstitial.h>
 
     @interface MyViewController : UIViewController<GNInterstitialDelegate>
     {
@@ -168,7 +168,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNInterstitial.h"
+    #import <GNAdSDK/GNInterstitial.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
