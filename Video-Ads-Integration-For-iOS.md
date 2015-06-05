@@ -14,7 +14,9 @@ iOS 動画広告配信には、下記クラスを使用します。
 
 ## 動画広告の初期化
 
-1. `GNAdVideo.h`ををインポートします。
+0. `GNAdSDK.framework`をプロジェクトに追加します。
+
+1. `GNAdVideo.h`をインポートします。
     ```objc
     #import <GNAdSDK/GNAdVideo.h>
     ```
