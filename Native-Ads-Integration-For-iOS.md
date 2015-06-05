@@ -15,6 +15,8 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 ## ネイティブ広告の取得
 
+0. `GNAdSDK.framework`をプロジェクトに追加します。
+
 1. `GNNativeAdRequest.h`と`GNNativeAd.h`をインポートします。
     ```objc
     #import <GNAdSDK/GNNativeAdRequest.h>
