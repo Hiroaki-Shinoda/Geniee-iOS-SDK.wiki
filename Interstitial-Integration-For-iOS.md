@@ -97,7 +97,8 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## インタースティシャル広告のロード
 
-インタースティシャル広告表示用タグを Ad サーバから取得します。
+インタースティシャル広告表示用タグを Ad サーバから取得します。  
+GNInterstitial は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
 - 取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
 - 取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
 
@@ -107,16 +108,20 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## インタースティシャル広告の表示
 
-取得した広告タグをUIViewController画面で表示します。
+インタースティシャルを表示する準備ができたら、表示する前に準備できているかどうかを確認します。  
+次の例では、ゲームオーバー時にインタースティシャルを表示します。
 - 広告タグ取得が成功した場合、インタースティシャル広告を表示します。
 - 広告タグ取得が失敗した場合、インタースティシャル広告を表示しません。
 
     ```objc
-    BOOL is_show = [_interstitial show:self];
+    - (void)showEventFunc
+    {
+        if (_interstitial.isReady) {
+            [_interstitial show:self];
+        }
+    }
     ```
-
     - パラメータ`self`：カレント画面のViewControllerの変数
-    - 戻り値`is_show`：インタースティシャル広告を表示したかしないかのフラグ
 
 ## インタースティシャル広告の背景透過
 - 管理画面より、広告の背景透過度を設定します。
