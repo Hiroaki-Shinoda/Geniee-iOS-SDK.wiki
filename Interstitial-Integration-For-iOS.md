@@ -97,10 +97,10 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
 
 ## インタースティシャル広告のロード
 
-インタースティシャル広告表示用タグを Ad サーバから取得します。  
+インタースティシャル広告表示用タグを Ad サーバからロードします。  
 GNInterstitial は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
-- 取得成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
-- 取得失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
+- ロード成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
+- ロード失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
 
     ```objc
     [_interstitial load];
