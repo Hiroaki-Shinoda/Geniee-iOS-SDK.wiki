@@ -70,8 +70,8 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
     //  MyViewController.h
 
     #import <UIKit/UIKit.h>
-    #import "GADBannerView.h"
-    #import "GADBannerViewDelegate.h"
+    @class GADBannerView;
+    @class GADBannerViewDelegate;
 
     @interface ViewController : UIViewController <GADBannerViewDelegate> {
         GADBannerView *bannerView_;
@@ -81,6 +81,7 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
 
     ```objc
     //  MyViewController.m
+    @import GoogleMobileAds;
 
     #import "ViewController.h"
 
@@ -91,23 +92,19 @@ AdMob Adapter 導入に必要な SDK の導入は次の通りです。
         [super viewDidLoad];
         
         // Create a view of the standard size at the top of the screen.
-        bannerView_ = [[GADBannerView alloc] initWithFrame:CGRectMake(0.0,20.0,
-                                                GAD_SIZE_320x50.width,
-                                                GAD_SIZE_320x50.height)];
-        
+        _bannerView = [[GADBannerView alloc] initWithFrame:CGRectMake(0.0,20.0,
+                                                                  GAD_SIZE_320x50.width,
+                                                                  GAD_SIZE_320x50.height)];
+    
         // Change the ad unit ID to AdMob_Mediation_ID.
-        bannerView_.adUnitID = @"YOUR_ADMOB_BANNER_UNIT_ID";
-        
-        // Set reference to the current root view controller.
-        // and then add to view layer
-        bannerView_.delegate = self;
-        bannerView_.rootViewController = self;
-        [self.view addSubview:bannerView_];
-        
-        bannerView_.center =
-        CGPointMake(self.view.center.x, bannerView_.center.y);
+        _bannerView.adUnitID = @"YOUR_ADMOB_BANNER_UNIT_ID";
+        _bannerView.delegate = self;
+        _bannerView.rootViewController = self;
+        [self.view addSubview:_bannerView];
+    
+        _bannerView.center = CGPointMake(self.view.center.x, _bannerView.center.y);
         // Load the ads with a general ad request.
-        [bannerView_ loadRequest:[GADRequest request]];
+        [_bannerView loadRequest:[GADRequest request]];
     }
 
     #pragma mark GADBannerViewDelegate impl
