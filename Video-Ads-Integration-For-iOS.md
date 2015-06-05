@@ -16,7 +16,7 @@ iOS 動画広告配信には、下記クラスを使用します。
 
 1. `GNAdVideo.h`ををインポートします。
     ```objc
-    #import "GNAdVideo.h"
+    #import <GNAdSDK/GNAdVideo.h>
     ```
 
 2. `GNAdVideoDelegate`プロトコルを採用します。
@@ -61,7 +61,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     ```objc
     // MyViewController.h
 
-    #import "GNAdVideo.h"
+    #import <GNAdSDK/GNAdVideo.h>
 
     @interface MyViewController : UIViewController<GNAdVideoDelegate>
     {
@@ -162,7 +162,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNAdVideo.h"
+    #import <GNAdSDK/GNAdVideo.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
