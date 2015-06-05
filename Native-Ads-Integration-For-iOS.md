@@ -17,8 +17,8 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 1. `GNNativeAdRequest.h`と`GNNativeAd.h`をインポートします。
     ```objc
-    #import "GNNativeAdRequest.h"
-    #import "GNNativeAd.h"
+    #import <GNAdSDK/GNNativeAdRequest.h>
+    #import <GNAdSDK/GNNativeAd.h>
     ```
 
 2. `GNNativeAdRequestDelegate`プロトコルを利用します。
@@ -73,8 +73,8 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 
 - UITableViewControllerの実装例：
     ```objc
-    #import "GNNativeAdRequest.h"
-    #import "GNNativeAd.h"
+    #import <GNAdSDK/GNNativeAdRequest.h>
+    #import <GNAdSDK/GNNativeAd.h>
 
     @interface TableViewController () <GNNativeAdRequestDelegate>
     {
@@ -269,8 +269,8 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
     ```objc
-    #import "GNNativeAdRequest.h"
-    #import "GNNativeAd.h"
+    #import <GNAdSDK/GNNativeAdRequest.h>
+    #import <GNAdSDK/GNNativeAd.h>
     ````
 - ファイル名をプロジェクトの「Build Settings」に設定します。  
 プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
