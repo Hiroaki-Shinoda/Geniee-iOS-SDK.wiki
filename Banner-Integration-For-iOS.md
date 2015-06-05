@@ -17,7 +17,9 @@ iOS バナー広告配信には、下記クラスを使用します。
 
 ### バナー広告の取得と表示
 
-1. `GNAdView.h`ををインポートします。
+0. `GNAdSDK.framework`フレームワークをプロジェクトに追加します。
+
+1. `GNAdView.h`をインポートします。
     ```objc
     #import <GNAdSDK/GNAdView.h>
     ```
