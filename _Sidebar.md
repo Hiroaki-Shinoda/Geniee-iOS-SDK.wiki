@@ -1,4 +1,4 @@
-**[[目次|Home]]**  
+**[[日本語|Home]]**  
 **スタートガイド**
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-iOS-SDK]]
