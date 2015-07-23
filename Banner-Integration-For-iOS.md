@@ -202,6 +202,7 @@ iPhone6等の端末で広告の表示領域を拡大、縮小することがで�
         _adView.delegate = self;
         _adView.rootViewController = self;
         [self.view addSubview:_adView];
+        // 320x50の広告を拡大
         // frame:表示領域 adSize:管理画面で設定した広告サイズ
         [_adView showBannerWithFrame:CGRectMake(0, 20, 375, 58)
                                      adSize:CGSizeMake(320, 50)];
