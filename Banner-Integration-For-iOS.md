@@ -191,6 +191,23 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
     ```
 
+### 広告表示領域の拡大と縮小
+
+iPhone6等端末で広告の表示領域を拡大、縮小することができます。
+- 表示領域の変更
+
+    ```objc
+        _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
+                                       adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
+        _adView.delegate = self;
+        _adView.rootViewController = self;
+        [self.view addSubview:_adView];
+        // frame:表示領域 adSize:管理画面で設定した広告サイズ
+        [_adView showBannerWithFrame:CGRectMake(0, 20, 375, 58)
+                                     adSize:CGSizeMake(320, 50)];
+        [_adView startAdLoop];
+    ```
+
 ### SwiftからiOS SDK の利用について
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
