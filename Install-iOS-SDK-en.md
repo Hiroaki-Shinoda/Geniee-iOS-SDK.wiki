@@ -40,7 +40,7 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
     - `Foundation.framework`
 
 4. Adding network library (Reachability)
-    1. Do not add, if Reachability is already included in project or another library.
+    1. Do not need to add, if Reachability is already included in project or another library.
     2. Add `Reachability.h`, `Reachability.m` under libs if Reachability is not used.
 
 5. Adding XML analyze library (KissXML)
