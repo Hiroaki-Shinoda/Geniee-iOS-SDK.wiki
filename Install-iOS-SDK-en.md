@@ -21,7 +21,7 @@ Download Geniee iOS SDK form the ULR below:
 Right-click the project-icon in project explore in Xcode and add `GNAdSDK.framework` from [Add Files to.. ]
 ![image](images/add-sdk.png)
 
-3. Adding Frameworks
+3. Adding Frameworks  
 You will need to add some optional and mandatory frameworks to your Xcode project for the SDK to work correctly.
 Open the project setting and choose [Build Phases]->[Link Binary With Libraries] and add frameworks below:
     - `UIkit.framework`
