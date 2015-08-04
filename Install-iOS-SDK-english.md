@@ -9,7 +9,7 @@ Installation:
 
 ## Download Geniee Ads SDK
 
-Download Geniee iOS SDK form the ULR below:
+Download Geniee iOS SDK form the URL below:
 
 - **[Geniee-iOS-SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
