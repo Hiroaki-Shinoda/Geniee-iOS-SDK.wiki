@@ -41,7 +41,7 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
 
 4. Adding network library (Reachability)
     1. Do not need to add, if Reachability is already included in project or another library.
-    2. Add `Reachability.h`, `Reachability.m` under libs if Reachability is not used.
+    2. Add Reachability.h, Reachability.m under libs if Reachability is not used.
 
 5. Adding XML analyze library (KissXML)
     1. Do not need to add, if KissXML is already installed or in another library.
