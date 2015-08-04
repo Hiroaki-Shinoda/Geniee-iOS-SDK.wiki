@@ -4,7 +4,7 @@
 - Ads SDK processes Ad impressions , Ad clicks of tracking.
 
 ## Preparation
-Regarding preparation of native-ad, please look at "Start guide" below.
+Preparation Integration for Native Ads, please look at [Install iOS SDK] below.
 [Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
