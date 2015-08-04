@@ -24,7 +24,6 @@
 
 **[[English|Home]]**  
 **Getting Started**
-  - [[Get App ID|Get-AppID-english]]
   - [[Install iOS SDK|Install-iOS-SDK-english]]
 
 **Ads SDK Integration**
