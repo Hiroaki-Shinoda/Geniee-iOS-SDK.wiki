@@ -16,7 +16,8 @@ Class for iOS Native Ad
 
 ## Request Native Ad
 
-0. Add `GNAdSDK.framework` to your project.[Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
+0. Add `GNAdSDK.framework` to your project.  
+[Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNNativeAdRequest.h`, `GNNativeAd.h`
     ```objc
