@@ -1,4 +1,4 @@
-**[[日本語|Home]]**  
+**[[日本語|Home]]**
 **スタートガイド**
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-iOS-SDK]]
@@ -22,4 +22,10 @@
   - [[Debugログ出力|Debug-Log-For-iOS]]
   - [[バグ報告と改善要望|Report-For-iOS]]
 
-**[[English|Home-en]]**  
+**[[English|Home-en]]**
+**Start Guide**
+  - [[Get App ID|Get-AppID-en]]
+  - [[Install iOS SDK|Install-iOS-SDK-en]]
+
+**Ads SDKのIntegration**
+  - [[Native Ads|Native-Ads-Integration-For-iOS]]
