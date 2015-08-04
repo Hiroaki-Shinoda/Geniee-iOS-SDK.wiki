@@ -17,7 +17,7 @@ Download Geniee iOS SDK form the ULR below:
 
 1. Unzipping Geniee iOS SDK
 
-2. Adding Ads SDK framework
+2. Adding Ads SDK framework  
 Right-click the project-icon in project explore in Xcode and add `GNAdSDK.framework` from [Add Files to.. ]
 ![image](images/add-sdk.png)
 
