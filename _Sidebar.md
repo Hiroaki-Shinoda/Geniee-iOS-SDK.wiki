@@ -28,4 +28,4 @@
   - [[Install iOS SDK|Install-iOS-SDK-en]]
 
 **Ads SDKのIntegration**
-  - [[Native Ads|Native-Ads-Integration-For-iOS]]
+  - [[Native Ads|Native-Ads-Integration-For-iOS-en]]
