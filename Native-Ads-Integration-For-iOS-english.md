@@ -63,7 +63,7 @@ Implement callback function of `GNNativeAdRequestDelegate` to receive the result
 Received native ads is return by an array of `GNNativeAd` arguments.
 You can use the `zoneID` field of `GNNativeAd` to determine which ad has been received.
 The number of elements in the array `GNNativeAd` :
-    - 1 : Set up 1 APP_ID when Initialize `GNNativeAdRequest`
+    - one : Set up one APP_ID when Initialize `GNNativeAdRequest`
     - Multiple : Set up Multiple APP_ID when Initialize `GNNativeAdRequest`
 
 8. Set up delegate to nil, when instance of `GNNativeAdRequest` is released.
