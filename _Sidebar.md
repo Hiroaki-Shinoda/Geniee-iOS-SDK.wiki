@@ -22,10 +22,10 @@
   - [[Debugログ出力|Debug-Log-For-iOS]]
   - [[バグ報告と改善要望|Report-For-iOS]]
 
-**[[English|Home-en]]**  
-**Start Guide**
+**[[English|Home]]**  
+**Getting Started**
   - [[Get App ID|Get-AppID-en]]
   - [[Install iOS SDK|Install-iOS-SDK-en]]
 
-**Ads SDKのIntegration**
+**Ads SDK Integration**
   - [[Native Ads|Native-Ads-Integration-For-iOS-en]]
