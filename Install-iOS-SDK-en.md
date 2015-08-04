@@ -48,7 +48,7 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
     2. Import .h and .m files of KissXML in libs to project.
     3. Add libxml2.dylib framework to project
     4. Add `-lxml2` to [Build Settings]->[Other Linker Flags].
-    5. Add [${SDKROOT}/usr/include/libxml2] to [Build Settings]->[Header Search Paths].
+    5. Add `${SDKROOT}/usr/include/libxml2` to [Build Settings]->[Header Search Paths].
 
 6. Using ARC（Automatic Reference Countint）
     1. Enable the ARC option if project that not use ARC.
