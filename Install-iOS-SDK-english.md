@@ -2,7 +2,7 @@
 
 This guide is explained that the way to install Geniee Ads SDK to ios application.
 
-Installation:
+Installation :
 
 1. Download Geniee Ads SDK
 2. Adding the SDK to your Project
