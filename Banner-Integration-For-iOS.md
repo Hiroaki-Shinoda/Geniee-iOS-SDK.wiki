@@ -274,7 +274,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
 
 ### 複数枠の広告の取得
 
-1. `GNAdViewRequest.h`と`GNAdView.h`ををインポートします。
+1. `GNAdViewRequest.h`と`GNAdView.h`をインポートします。
     ```objc
     #import <GNAdSDK/GNAdViewRequest.h>
     #import <GNAdSDK/GNAdView.h>
