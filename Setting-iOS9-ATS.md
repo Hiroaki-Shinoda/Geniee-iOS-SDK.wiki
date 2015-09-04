@@ -8,11 +8,10 @@
 「ATS」を無効にしていただければ、Xcode7で作成したアプリに関しても従来通り広告配信が可能となります。
 
 ## ATSの設定手順
-Info.plist にキーと値を追加することで ATS を無効にします。
-1. アプリの Info.plist ファイルのトップレベルに下記キーを追加します。
+1. アプリの Info.plist ファイルのトップレベルに下記キーを追加します。  
 NSAppTransportSecurity (Dictionary)
 
-2. NSAppTransportSecurityレベル下に下記キーを追加してYESに設定します。
+2. NSAppTransportSecurityレベル下に下記キーを追加してYESに設定します。  
 NSAllowsArbitraryLoads (Boolean)
 
 ![image](images/info_plist_ats.png)
