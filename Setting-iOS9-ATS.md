@@ -9,10 +9,10 @@
 
 ## ATSの設定手順
 1. アプリの Info.plist ファイルのトップレベルに下記キーを追加します。  
-NSAppTransportSecurity (Dictionary)
+`NSAppTransportSecurity` (Dictionary)
 
 2. NSAppTransportSecurityレベル下に下記キーを追加してYESに変更します。  
-NSAllowsArbitraryLoads (Boolean)
+`NSAllowsArbitraryLoads` (Boolean)
 
 ![image](images/info_plist_ats.png)
 
