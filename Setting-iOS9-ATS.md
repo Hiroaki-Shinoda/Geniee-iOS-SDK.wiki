@@ -11,7 +11,7 @@
 1. アプリの Info.plist ファイルのトップレベルに下記キーを追加します。  
 NSAppTransportSecurity (Dictionary)
 
-2. NSAppTransportSecurityレベル下に下記キーを追加してYESに設定します。  
+2. NSAppTransportSecurityレベル下に下記キーを追加してYESに変更します。  
 NSAllowsArbitraryLoads (Boolean)
 
 ![image](images/info_plist_ats.png)
