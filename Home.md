@@ -3,6 +3,7 @@
 #### スタートガイド
   - [[App IDの取得|Get-AppID]]
   - [[広告SDKの導入|Install-iOS-SDK]]
+  - [[iOS9のATS設定|Setting-iOS9-ATS]]
 
 #### 広告SDKの実装
   - [[バナー広告|Banner-Integration-For-iOS]]
