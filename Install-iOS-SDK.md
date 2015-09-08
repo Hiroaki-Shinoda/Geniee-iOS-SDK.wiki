@@ -52,3 +52,8 @@ Xcodeのプロジェクトエクスプローラーのプロジェクトアイコ
 6. SDKはARC（Automatic Reference Countint）を使用しています。
     1. ARCを使用しないプロジェクトにSDKを追加する場合は、ARCを有効にするためのオプションを適切に設定します。
     2. 設定には、プロジェクトルートでターゲットを選択し、「Build Settings」→「Linking」→「Other Linker Flags」に"-fobjc-arc"を追加します。
+
+7. Bitcode を無効に変更します。
+    1. V.2.1.3 以降のバージョンの広告SDKを使用する場合、、無効に変更必要ない。
+    2. V.2.1.3 未満のバージョンの広告SDKを使用する場合、Xcode7でプロジェクトの「Enable Bitcode」を無効に変更します。
+    3. 変更には、プロジェクトルートでターゲットを選択し、「Build Settings」→「Build Options」→「Enable Bitcode」に"No"を設定します。
