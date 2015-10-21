@@ -45,9 +45,8 @@ Xcodeのプロジェクトエクスプローラーのプロジェクトアイコ
 5. XML解析ライブラリKissXMLをプロジェクトに追加します。
     1. KissXMLが既にプロジェクト、他ライブラリに含まれている場合、追加必要ない。追加するとコンパイル競合が発生します。
     2. libs下のKissXMLの.hと.mファイルをプロジェクトにインポートします。
-    3. libxml2.dylibフレームワークをプロジェクトに追加します。
-    4. プロジェクトの「Build Settings」の「Other Linker Flags」に「-lxml2」を追加します。
-    5. プロジェクトの「Build Settings」の「Header Search Paths」に「${SDKROOT}/usr/include/libxml2」を追加します。
+    3. プロジェクトの「Build Settings」の「Other Linker Flags」に「-lxml2」を追加します。
+    4. プロジェクトの「Build Settings」の「Header Search Paths」に「${SDKROOT}/usr/include/libxml2」を追加します。
 
 6. SDKはARC（Automatic Reference Countint）を使用しています。
     1. ARCを使用しないプロジェクトにSDKを追加する場合は、ARCを有効にするためのオプションを適切に設定します。
