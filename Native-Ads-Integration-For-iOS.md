@@ -220,7 +220,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
     {
         TableViewCell *cell = (TableViewCell*)[tableView cellForRowAtIndexPath:indexPath];
         if (cell.nativeAd != nil) {
-            [cell.nativeAd trackingClick];
+            [cell.nativeAd trackingClick:cell];
         } else {
             // GNNativeAd以外のセルのクリック処理
         }
