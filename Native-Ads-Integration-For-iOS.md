@@ -211,7 +211,7 @@ iOS ネイティブ広告配信には、下記クラスを使用します。
 - ネイティブ広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
 
     ```objc
-    [nativeAd trackingClick];
+    [nativeAd trackingClick:cell];
     ```
 
 - UITableViewControllerの実装例：
