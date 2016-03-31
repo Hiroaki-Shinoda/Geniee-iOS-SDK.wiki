@@ -13,6 +13,14 @@ Xcodeプロジェクトに以下のファイルを取り込む。
  - GNAdWebviewJavascript.m
  - gnjssdk.js
 
+### 署名の変更
+
+GNAdWebviewJavascript.m の冒頭に記載されている以下の定数の値を変更する。ここで指定した文字列が、広告のURLに付加される。プログラムからはこの文字列のあるURLを広告と判定し、タップ時に外部ブラウザで開くと判定するために使用される。
+
+```
+static const NSString *kGNJsSdkSign = @"opensafari";
+```
+
 ### HTMLファイルの編集
 
 広告を表示するページのHTMLの`<head>`タグ内に以下を記載する。
@@ -24,7 +32,7 @@ Xcodeプロジェクトに以下のファイルを取り込む。
 ### Objective-Cコードの編集
 
 WebViewを表示する画面のViewControllerに以下の対応をする。
-GNAdWebviewJavascriptを生成し、初期化時にwebViewを渡す。
+GNAdWebviewJavascriptの初期化時にwebViewを渡す。
 
 ```
 // 例
@@ -75,15 +83,20 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載す�
 ### Objective-Cコードの編集
 
 WKWebViewを表示する画面のViewControllerに以下のコードを実装する。
+
+定数kGNJsSdkSignの値を変更する。ここで指定した文字列が、広告のURLに付加される。プログラムからはこの文字列のあるURLを広告と判定し、タップ時に外部ブラウザで開くと判定するために使用される。
+
 下記コードでは、WKWebViewでのHTMLページのロード開始前に、Objective-Cのコードで取得したIDFAとLATをjavascriptのコードの形でWKWebViewに渡している。
 
 ```
+static const NSString *kGNJsSdkSign = @"opensafari";
+//略
 - (void)viewDidLoad {
 // 略
     NSString *setParams =
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
-                                   @"geparams.lat = %@; geparams.idfa = '%@';",
-                                   [self canTracking] ? @(1) : @(0), [self idfa]];
+                                   @"geparams.lat = %@; geparams.idfa = '%@'; geparams.sign = '%@';",
+                                   ![self canTracking] ? @(true) : @(false), [self idfa], kGNJsSdkSign];
 
     WKUserScript *userScript = [[WKUserScript alloc]
           initWithSource:setParams
