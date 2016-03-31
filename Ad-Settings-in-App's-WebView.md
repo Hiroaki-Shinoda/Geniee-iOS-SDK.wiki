@@ -1,29 +1,30 @@
 # アプリ内のWebViewに広告を表示させる
 
 WebViewを用いてアプリケーションを構築する場合に、SDKを用いずに広告を表示する方法を説明します。
-- UIWebView
-- WKWebView
+* UIWebView の場合
+* WKWebViewの場合
 
-## ログ出力
-WebViewで読み込むHTMLページの<head>タグ内に、以下を記載する。
+## UIWebView の場合
 
-```
-    <script type='text/javascript'>geparams.debuglog = 1;</script>
-```
+### ソースの取り込み
 
-## UIWebView
+Xcodeプロジェクトに以下のファイルを取り込む。
+ - GNAdWebviewJavascript.h
+ - GNAdWebviewJavascript.m
+ - gnjssdk.js
 
-広告を表示するページのHTMLの<head>タグ内に以下を記載する。
+### HTMLファイルの編集
+
+広告を表示するページのHTMLの`<head>`タグ内に以下を記載する。
 
 ```
 <script type='text/javascript' src='gnjssdk.js'></script>
 ```
 
-Xcodeプロジェクトに以下のファイルを取り込む。
- - GNAdWebviewJavascript.h
- - GNAdWebviewJavascript.m
+### Objective-Cコードの編集
 
 WebViewを表示する画面のViewControllerに以下の対応をする。
+GNAdWebviewJavascriptを生成し、初期化時にwebViewを渡す。
 
 ```
 // 例
@@ -41,7 +42,16 @@ WebViewを表示する画面のViewControllerに以下の対応をする。
 }
 ```
 
-## WKWebView
+### ログ出力
+WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載する。trueでログ出力し、falseでログ出力しない。
+
+```
+<script type='text/javascript'>geparams.debuglog = true;</script>
+```
+
+## WKWebView の場合
+
+### IDFAとLATの取得処理を実装する
 
 ```
 // 例
@@ -62,7 +72,14 @@ WebViewを表示する画面のViewControllerに以下の対応をする。
 }
 ```
 
+### Objective-Cコードの編集
+
+WKWebViewを表示する画面のViewControllerに以下のコードを実装する。
+下記コードでは、WKWebViewでのHTMLページのロード開始前に、Objective-Cのコードで取得したIDFAとLATをjavascriptのコードの形でWKWebViewに渡している。
+
 ```
+- (void)viewDidLoad {
+// 略
     NSString *setParams =
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
                                    @"geparams.lat = %@; geparams.idfa = '%@';",
@@ -78,9 +95,12 @@ WebViewを表示する画面のViewControllerに以下の対応をする。
 
     WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
     configuration.userContentController = userContentController;
+// 略
 ```
 
-広告表示後に、広告をタップするとリンク先を外部ブラウザで開くための対応を行う。opensafari=1 という文字列が含まれたURLを外部ブラウザで開く。WKNavigationDelegateを実装する。
+広告表示後に、広告をタップするとリンク先を外部ブラウザで開くための対応を行う。
+WKNavigationDelegateを実装し、decidePolicyForNavigationAction内で opensafari=1 という文字列があるURLを読み込む際に外部ブラウザで開くようにする。以下のコードを参照。
+
 ```
 // 例
 - (void)webView:(WKWebView *)webView
@@ -95,4 +115,11 @@ WebViewを表示する画面のViewControllerに以下の対応をする。
     }
     decisionHandler(WKNavigationActionPolicyAllow);
 }
+```
+
+### ログ出力
+WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載する。trueでログ出力し、falseでログ出力しない。
+
+```
+<script type='text/javascript'>geparams.debuglog = true;</script>
 ```
