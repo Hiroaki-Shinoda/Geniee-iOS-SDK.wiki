@@ -8,22 +8,24 @@ WebViewを用いてアプリケーションを構築する場合に、SDKを用�
 
 ### ソースの取り込み
 
-Xcodeプロジェクトに以下のファイルを取り込む。
+提供されている以下のファイルをXcodeプロジェクトに取り込みます。
  - GNAdWebviewJavascript.h
  - GNAdWebviewJavascript.m
  - gnjssdk.js
 
 ### 署名の変更
 
-GNAdWebviewJavascript.m の冒頭に記載されている以下の定数の値を変更する。ここで指定した文字列が、広告のURLに付加される。プログラムからはこの文字列のあるURLを広告と判定し、タップ時に外部ブラウザで開くと判定するために使用される。
+GNAdWebviewJavascript.m の冒頭に記載されている以下の定数の値を変更します。
 
 ```
 static const NSString *kGNJsSdkSign = @"opensafari";
 ```
 
+ここで指定した文字列は、広告のURLにパラメータとして付加されます。GNAdWebviewJavascript.m内ではこの文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように実装されています。
+
 ### HTMLファイルの編集
 
-広告を表示するページのHTMLの`<head>`タグ内に以下を記載する。
+広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。
 
 ```
 <script type='text/javascript' src='gnjssdk.js'></script>
@@ -31,8 +33,8 @@ static const NSString *kGNJsSdkSign = @"opensafari";
 
 ### Objective-Cコードの編集
 
-WebViewを表示する画面のViewControllerに以下の対応をする。
-GNAdWebviewJavascriptの初期化時にwebViewを渡す。
+WebViewを表示する画面のViewControllerに以下の対応をしてください。
+GNAdWebviewJavascriptを初期化し、初期化時にwebViewを渡します。
 
 ```
 // 例
@@ -51,7 +53,7 @@ GNAdWebviewJavascriptの初期化時にwebViewを渡す。
 ```
 
 ### ログ出力
-WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載する。trueでログ出力し、falseでログ出力しない。
+WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載しtrueを指定すると、ログ出力されます。IDFAやLATの値が正しいか確認する際に使用してください。記載がないか、falseの場合は出力されません。
 
 ```
 <script type='text/javascript'>geparams.debuglog = true;</script>
@@ -59,7 +61,10 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載す�
 
 ## WKWebView の場合
 
-### IDFAとLATの取得処理を実装する
+### Objective-Cコードの編集
+
+#### IDFAとLATの取得コード
+IDFAとLATの値を取得するために以下のコードを実装します。
 
 ```
 // 例
@@ -80,17 +85,22 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載す�
 }
 ```
 
-### Objective-Cコードの編集
+WKWebViewを表示する画面のViewControllerに以下のコードを実装します。
 
-WKWebViewを表示する画面のViewControllerに以下のコードを実装する。
-
-定数kGNJsSdkSignの値を変更する。ここで指定した文字列が、広告のURLに付加される。プログラムからはこの文字列のあるURLを広告と判定し、タップ時に外部ブラウザで開くと判定するために使用される。
-
-下記コードでは、WKWebViewでのHTMLページのロード開始前に、Objective-Cのコードで取得したIDFAとLATをjavascriptのコードの形でWKWebViewに渡している。
+#### kGNJsSdkSignの設定
+定数kGNJsSdkSignの値を変更する。
 
 ```
 static const NSString *kGNJsSdkSign = @"opensafari";
-//略
+```
+
+ここで指定した文字列は、広告のURLにパラメータとして付加されます。後述しますが、この文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように別途実装します。
+
+#### viewDidLoadの実装
+
+viewDidLoad内に、下記に示すコードを実装します。WKWebViewでのHTMLページのロードが開始される前に、IDFAとLATとkGNJsSdkSignの値をjavascriptコードの形でWKWebViewに渡しています。WKWebViewはページロード前に渡されたJavaScriptコードを実行します。
+
+```
 - (void)viewDidLoad {
 // 略
     NSString *setParams =
@@ -111,8 +121,10 @@ static const NSString *kGNJsSdkSign = @"opensafari";
 // 略
 ```
 
-広告表示後に、広告をタップするとリンク先を外部ブラウザで開くための対応を行う。
-WKNavigationDelegateを実装し、decidePolicyForNavigationAction内で opensafari=1 という文字列があるURLを読み込む際に外部ブラウザで開くようにする。以下のコードを参照。
+#### 広告タップ時の対応
+
+広告表示後に、広告をタップするとリンク先を外部ブラウザで開くための対応をします。
+ViewControllerにWKNavigationDelegateを実装し、decidePolicyForNavigationActionメソッド内で kGNJsSdkSign=1 という文字列があるURLを読み込む際に外部ブラウザで開くようにします。以下のコードを参照してください。
 
 ```
 // 例
@@ -121,7 +133,8 @@ WKNavigationDelegateを実装し、decidePolicyForNavigationAction内で opensaf
                     decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     NSURL *url = navigationAction.request.URL;
     NSString *urlString = [url absoluteString];
-    if ([urlString rangeOfString:@"opensafari=1"].location != NSNotFound) {
+    NSString *sign = [NSString stringWithFormat:@"%@=1", kGNJsSdkSign];
+    if ([urlString rangeOfString:sign].location != NSNotFound) {
         [[UIApplication sharedApplication] openURL:url];
         decisionHandler(WKNavigationActionPolicyCancel);
         return;
@@ -131,7 +144,7 @@ WKNavigationDelegateを実装し、decidePolicyForNavigationAction内で opensaf
 ```
 
 ### ログ出力
-WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載する。trueでログ出力し、falseでログ出力しない。
+WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載しtrueを指定すると、ログ出力されます。IDFAやLATの値が正しいか確認する際に使用してください。記載がないか、falseの場合は出力されません。
 
 ```
 <script type='text/javascript'>geparams.debuglog = true;</script>
