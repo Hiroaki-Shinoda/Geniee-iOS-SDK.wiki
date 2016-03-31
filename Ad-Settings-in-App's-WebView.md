@@ -2,7 +2,7 @@
 
 WebViewを用いてアプリケーションを構築する場合に、SDKを用いずに広告を表示する方法を説明します。
 * UIWebView の場合
-* WKWebViewの場合
+* WKWebView の場合
 
 ## UIWebView の場合
 
