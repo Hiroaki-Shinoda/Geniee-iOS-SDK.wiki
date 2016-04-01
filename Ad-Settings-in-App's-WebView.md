@@ -36,8 +36,8 @@ GNAdWebviewJavascriptを初期化し、初期化時にwebViewと外部ブラウ�
 
 - (void)viewDidLoad {
 // 略
-    NSArray *signs = @[@"opensafari"];
-    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView signs:signs];
+    NSArray *keywords = @[@"opensafari"];
+    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView keywords:keywords];
 
     NSURL *url = [[NSBundle mainBundle] URLForResource:@"test" withExtension:@"html"];
     [webView loadRequest:[NSURLRequest requestWithURL:url]];
