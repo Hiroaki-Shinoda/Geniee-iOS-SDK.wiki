@@ -13,16 +13,6 @@ WebViewを用いてアプリケーションを構築する場合に、SDKを用�
  - GNAdWebviewJavascript.m
  - gnjssdk.js
 
-### 署名の変更
-
-GNAdWebviewJavascript.m の冒頭に記載されている以下の定数の値を変更します。
-
-```
-static const NSString *kGNJsSdkSign = @"opensafari";
-```
-
-ここで指定した文字列は、広告のURLにパラメータとして付加されます。GNAdWebviewJavascript.m内ではこの文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように実装されています。
-
 ### HTMLファイルの編集
 
 広告を表示するページのHTMLの`<head>`タグ内に以下を記載します。
@@ -34,7 +24,8 @@ static const NSString *kGNJsSdkSign = @"opensafari";
 ### Objective-Cコードの編集
 
 WebViewを表示する画面のViewControllerに以下の対応をしてください。
-GNAdWebviewJavascriptを初期化し、初期化時にwebViewを渡します。
+GNAdWebviewJavascriptを初期化し、初期化時にwebViewと署名文字列の配列を渡します。
+署名文字列は、あらかじめ管理画面でゾーンID毎に登録している文字列です。
 
 ```
 // 例
@@ -45,7 +36,8 @@ GNAdWebviewJavascriptを初期化し、初期化時にwebViewを渡します。
 
 - (void)viewDidLoad {
 // 略
-    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView];
+    NSArray *signs = @[@"opensafari"];
+    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView signs:signs];
 
     NSURL *url = [[NSBundle mainBundle] URLForResource:@"test" withExtension:@"html"];
     [webView loadRequest:[NSURLRequest requestWithURL:url]];
@@ -87,14 +79,23 @@ IDFAとLATの値を取得するために以下のコードを実装します。
 
 WKWebViewを表示する画面のViewControllerに以下のコードを実装します。
 
-#### kGNJsSdkSignの設定
-定数kGNJsSdkSignの値を変更する。
+#### 署名文字列の設定
+管理画面で登録済みの署名文字列をアプリ側にも設定する。
 
 ```
-static const NSString *kGNJsSdkSign = @"opensafari";
+// 例
+@implementation ViewController {
+    NSArray *signs;
+}
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+    signs = @[@"opensafari"];
 ```
 
-ここで指定した文字列は、広告のURLにパラメータとして付加されます。後述しますが、この文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように別途実装します。
+管理画面で設定済みの署名文字列は、広告のURLにパラメータとして付加されます。後述しますが、この文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように別途実装します。
+一つの画面内で複数の広告を表示し、それぞれに別の文字列を指定している場合を想定しNSArrayで確保しています。
 
 #### viewDidLoadの実装
 
@@ -105,8 +106,8 @@ viewDidLoad内に、下記に示すコードを実装します。WKWebViewでの
 // 略
     NSString *setParams =
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
-                                   @"geparams.lat = %@; geparams.idfa = '%@'; geparams.sign = '%@';",
-                                   ![self canTracking] ? @(true) : @(false), [self idfa], kGNJsSdkSign];
+                                   @"geparams.lat = %@; geparams.idfa = '%@';",
+                                   ![self canTracking] ? @(true) : @(false), [self idfa]];
 
     WKUserScript *userScript = [[WKUserScript alloc]
           initWithSource:setParams
@@ -124,7 +125,7 @@ viewDidLoad内に、下記に示すコードを実装します。WKWebViewでの
 #### 広告タップ時の対応
 
 広告表示後に、広告をタップするとリンク先を外部ブラウザで開くための対応をします。
-ViewControllerにWKNavigationDelegateを実装し、decidePolicyForNavigationActionメソッド内で kGNJsSdkSign=1 という文字列があるURLを読み込む際に外部ブラウザで開くようにします。以下のコードを参照してください。
+ViewControllerにWKNavigationDelegateを実装し、decidePolicyForNavigationActionメソッド内で、管理画面で登録した署名文字列があるURLを読み込む際に外部ブラウザで開くようにします。以下のコードを参照してください。
 
 ```
 // 例
@@ -133,11 +134,12 @@ ViewControllerにWKNavigationDelegateを実装し、decidePolicyForNavigationAct
                     decisionHandler:(void (^)(WKNavigationActionPolicy))decisionHandler {
     NSURL *url = navigationAction.request.URL;
     NSString *urlString = [url absoluteString];
-    NSString *sign = [NSString stringWithFormat:@"%@=1", kGNJsSdkSign];
-    if ([urlString rangeOfString:sign].location != NSNotFound) {
-        [[UIApplication sharedApplication] openURL:url];
-        decisionHandler(WKNavigationActionPolicyCancel);
-        return;
+    for (NSString *sign in signs) {
+        if ([urlString rangeOfString:sign].location != NSNotFound) {
+            [[UIApplication sharedApplication] openURL:url];
+            decisionHandler(WKNavigationActionPolicyCancel);
+            return;
+        }
     }
     decisionHandler(WKNavigationActionPolicyAllow);
 }
