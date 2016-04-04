@@ -61,6 +61,10 @@ IDFAとLATの値を取得するために以下のコードを実装します。
 ```
 // 例
 
+- (NSString *)bundleId {
+    return [[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleIdentifier"];
+}
+
 - (BOOL)canTracking {
     if (NSClassFromString(@"ASIdentifierManager")) {
         return [[ASIdentifierManager sharedManager] isAdvertisingTrackingEnabled];
@@ -106,8 +110,8 @@ viewDidLoad内に、下記に示すコードを実装します。WKWebViewでの
 // 略
     NSString *setParams =
         [NSString stringWithFormat:@"var geparams = window.geparams || {}; "
-                                   @"geparams.lat = %@; geparams.idfa = '%@';",
-                                   ![self canTracking] ? @(true) : @(false), [self idfa]];
+                                   @"geparams.lat = %@; geparams.idfa = '%@'; geparams.bundle = '%@';",
+                                   ![self canTracking] ? @(true) : @(false), [self idfa], [self bundleId]];
 
     WKUserScript *userScript = [[WKUserScript alloc]
           initWithSource:setParams
