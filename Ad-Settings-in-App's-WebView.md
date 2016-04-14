@@ -19,6 +19,14 @@ App Transport Security を無効に設定します。アプリの Info.plist に
 </dict>
 ```
 
+### 広告タグを貼る
+
+対象のWebページのHTMLの広告を表示したい箇所に広告タグを貼ります。
+
+```
+<script type="text/javascript" src="http://(広告).js"></script>
+```
+
 ## <a name="section_uiwebview">UIWebView の場合
 
 ### ソースの取り込み
