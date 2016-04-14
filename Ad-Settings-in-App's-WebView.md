@@ -1,11 +1,11 @@
 # アプリ内のWebViewに広告を表示させる
 
 WebViewを用いてアプリケーションを構築する場合に、SDKを用いずに広告を表示する方法を説明します。
-* 共通の設定
-* UIWebView の場合
-* WKWebView の場合
+* [共通の設定](#section_common)
+* [UIWebView の場合](#section_uiwebview)
+* [WKWebView の場合](#section_wkwebview)
 
-## 共通の設定
+## <a name="section_common">共通の設定
 
 ### App Transport Security の設定
 
@@ -19,7 +19,7 @@ App Transport Security を無効に設定します。アプリの Info.plist に
 </dict>
 ```
 
-## UIWebView の場合
+## <a name="section_uiwebview">UIWebView の場合
 
 ### ソースの取り込み
 
@@ -66,7 +66,7 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載しt
 <script type='text/javascript'>geparams.debuglog = true;</script>
 ```
 
-## WKWebView の場合
+## <a name="section_wkwebview">WKWebView の場合
 
 ### Objective-Cコードの編集
 
