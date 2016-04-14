@@ -23,7 +23,7 @@ App Transport Security を無効に設定します。アプリの Info.plist に
 
 ### ソースの取り込み
 
-提供されている以下のファイルをXcodeプロジェクトに取り込みます。
+[ここ](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp)で提供されている以下のファイルをXcodeプロジェクトに取り込みます。
  - GNAdWebviewJavascript.h
  - GNAdWebviewJavascript.m
  - gnjssdk.js
