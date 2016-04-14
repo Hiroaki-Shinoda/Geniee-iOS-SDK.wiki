@@ -1,8 +1,23 @@
 # アプリ内のWebViewに広告を表示させる
 
 WebViewを用いてアプリケーションを構築する場合に、SDKを用いずに広告を表示する方法を説明します。
+* 共通の設定
 * UIWebView の場合
 * WKWebView の場合
+
+## 共通の設定
+
+### App Transport Security の設定
+
+App Transport Security を無効に設定します。アプリの Info.plist に以下の記述を追記してください。
+
+```
+<key>NSAppTransportSecurity</key>
+<dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+</dict>
+```
 
 ## UIWebView の場合
 
