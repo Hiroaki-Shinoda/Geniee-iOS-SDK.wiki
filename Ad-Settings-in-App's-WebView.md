@@ -27,11 +27,23 @@ App Transport Security を無効に設定します。アプリの Info.plist に
 <script type="text/javascript" src="http://(広告).js"></script>
 ```
 
+#### 外部ブラウザ起動用キーワードの設定
+管理画面で登録済みの外部ブラウザ起動用キーワード文字列をアプリ側にも設定します。アプリで読み込むHTMLファイルのheaderタグ内で最初に、以下のように設定します。管理画面で設定したキーワード文字列を配列で指定してください(キーワードが一つの場合でも同様です)。
+
+```
+<script>
+    var clickkeywords = window.clickkeywords || {};
+    clickkeywords = ["opensafari", "browser_open"];
+</script>
+```
+
+管理画面で設定済みの外部ブラウザ起動用キーワード文字列は、広告のURLにパラメータとして付加されます。後述しますが、この文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように別途実装します。
+
 ## <a name="section_uiwebview">UIWebView の場合
 
 ### ソースの取り込み
 
-[ここ](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp)で提供されている以下のファイルをXcodeプロジェクトに取り込みます。
+[こちら](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp)で提供されている以下のファイルをXcodeプロジェクトに取り込みます。
  - GNAdWebviewJavascript.h
  - GNAdWebviewJavascript.m
  - gnjssdk.js
@@ -58,9 +70,8 @@ GNAdWebviewJavascriptを初期化し、初期化時にwebViewと外部ブラウ�
 }
 
 - (void)viewDidLoad {
-// 略
-    NSArray *keywords = @[@"opensafari"];
-    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView keywords:keywords];
+// 略¥
+    webViewJsAd = [[GNAdWebviewJavascript alloc] initWithWebView:webView];
 
     NSURL *url = [[NSBundle mainBundle] URLForResource:@"test" withExtension:@"html"];
     [webView loadRequest:[NSURLRequest requestWithURL:url]];
@@ -106,27 +117,20 @@ IDFAとLATの値を取得するために以下のコードを実装します。
 
 WKWebViewを表示する画面のViewControllerに以下のコードを実装します。
 
-#### 外部ブラウザ起動用キーワードの設定
-管理画面で登録済みの外部ブラウザ起動用キーワード文字列をアプリ側にも設定する。
-
-```
-// 例
-@implementation ViewController {
-    NSArray *keywords;
-}
-
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    
-    keywords = @[@"opensafari"];
-```
-
-管理画面で設定済みの外部ブラウザ起動用キーワード文字列は、広告のURLにパラメータとして付加されます。後述しますが、この文字列を含むURLを広告と判定し、広告をタップした際に外部ブラウザで開くように別途実装します。
-一つの画面内で複数の広告を表示し、それぞれに別の文字列を指定している場合を想定しNSArrayで確保しています。
-
 #### viewDidLoadの実装
 
 viewDidLoad内に、下記に示すコードを実装します。WKWebViewでのHTMLページのロードが開始される前に、IDFAとLATの値をjavascriptコードの形でWKWebViewに渡しています。WKWebViewはページロード前に渡されたJavaScriptコードを実行します。
+
+```
+@interface ViewController () <WKNavigationDelegate, WKScriptMessageHandler>
+
+@end
+
+@implementation ViewController {
+    WKWebView *webView;
+    NSArray *keywords;
+}
+```
 
 ```
 - (void)viewDidLoad {
@@ -136,17 +140,34 @@ viewDidLoad内に、下記に示すコードを実装します。WKWebViewでの
                                    @"geparams.lat = %@; geparams.idfa = '%@'; geparams.bundle = '%@';",
                                    ![self canTracking] ? @(true) : @(false), [self idfa], [self bundleId]];
 
-    WKUserScript *userScript = [[WKUserScript alloc]
+    WKUserScript *userScriptSetParams = [[WKUserScript alloc]
           initWithSource:setParams
            injectionTime:WKUserScriptInjectionTimeAtDocumentStart
         forMainFrameOnly:YES];
 
-    WKUserContentController *userContentController = [[WKUserContentController alloc] init];
-    [userContentController addUserScript:userScript];
+    NSString *getKeywords =
+        [NSString stringWithFormat:@"window.webkit.messageHandlers.bridgeKeywords.postMessage(clickkeywords);"];
+    WKUserScript *userScriptKeywords = [[WKUserScript alloc]
+          initWithSource:getKeywords
+           injectionTime:WKUserScriptInjectionTimeAtDocumentEnd
+        forMainFrameOnly:YES];
 
-    WKWebViewConfiguration *configuration = [[WKWebViewConfiguration alloc] init];
-    configuration.userContentController = userContentController;
+    WKUserContentController *userContentController =
+        [[WKUserContentController alloc] init];
+    [userContentController addUserScript:userScriptSetParams];
+    [userContentController addUserScript:userScriptKeywords];
+    [userContentController addScriptMessageHandler:self name:@"bridgeKeywords"];
 // 略
+}
+
+- (void)userContentController:(WKUserContentController *)userContentController
+      didReceiveScriptMessage:(WKScriptMessage *)message {
+    if ([message.name isEqualToString:@"bridgeKeywords"]) {
+        if ([message.body isKindOfClass:[NSArray class]]) {
+            keywords = [NSArray arrayWithArray:message.body];
+        }
+    }
+}
 ```
 
 #### 広告タップ時の対応
