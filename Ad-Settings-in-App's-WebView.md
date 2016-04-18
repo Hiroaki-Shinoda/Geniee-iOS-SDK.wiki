@@ -41,6 +41,10 @@ App Transport Security を無効に設定します。アプリの Info.plist に
 
 ## <a name="section_uiwebview">UIWebView の場合
 
+### サンプル
+
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp/SDKlessUIWebView.zip)からダウンロードできます。
+
 ### ソースの取り込み
 
 [こちら](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp)で提供されている以下のファイルをXcodeプロジェクトに取り込みます。
@@ -86,6 +90,10 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載しt
 ```
 
 ## <a name="section_wkwebview">WKWebView の場合
+
+### サンプル
+
+サンプルは[こちら](https://github.com/geniee-ssp/Geniee-iOS-SDK/tree/master/forWebViewApp/SDKlessWKWebView.zip)からダウンロードできます。
 
 ### Objective-Cコードの編集
 
