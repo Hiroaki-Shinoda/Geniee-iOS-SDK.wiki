@@ -93,6 +93,10 @@ WebViewで読み込むHTMLページの`<head>`タグ内に、以下を記載しt
 IDFAとLATの値を取得するために以下のコードを実装します。
 
 ```
+@import AdSupport;
+```
+
+```
 // 例
 
 - (NSString *)bundleId {
