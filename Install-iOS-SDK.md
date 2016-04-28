@@ -28,7 +28,7 @@ Xcodeのプロジェクトエクスプローラーのプロジェクトアイコ
     - `CoreGraphics.framework`
     - `CoreLocation.framework`
     - `CoreTelephony.framework`
-    - `libxml2.dylib`
+    - `libxml.2.2.tbd`
     - `SystemConfiguration.framework`
     - `AVFoundation.framework`
     - `AudioToolbox.framework`
