@@ -1,12 +1,13 @@
-# App IDの取得
+# Get AppID
 
-このガイドでは、管理画面から SDK 配信用 App ID の取得手順を説明します。
+Explain how to get AppID for SDK distribution on ManagementScreen in this Guide.
 
-## 前提条件
+## Prerequisite
 
-アプリに配信する広告枠が登録されていることを前提とした手順となります。
-- Media（媒体）登録済み
-- Zone（広告枠）登録済み
+It becomes procedure based on the assumption that it is registered AdsZone application have.
+
+- Media Registered
+- Zone  Registered
 
 未登録場合、「媒体社様向けマニュアル」に従って、広告枠を登録お願いします。
 
