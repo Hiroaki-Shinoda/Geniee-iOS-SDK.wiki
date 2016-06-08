@@ -9,30 +9,30 @@ It becomes procedure based on the assumption that it is registered AdsZone appli
 - Media Registered
 - Zone  Registered
 
-未登録場合、「媒体社様向けマニュアル」に従って、広告枠を登録お願いします。
+If it is not registered,please register AdsZone according to the "Manual for Media Company".
 
-## App ID の取得手順
+## Operation to Get AppID
 
-1. 管理画面にログイン
-2. Zone一覧画面に遷移
-3. 広告タグウィンドウの起動
+1. Login ManagementScreen
+2. Go to Zone List Screen
+3. Set up Ads-TagWindows
 
-## 管理画面にログイン
+## Login ManagementScreen
 
 ![image](images/admin-login.png)
 
-## Zone一覧画面に遷移
+## Go to Zone List Screen
 
-Inventoryタブから、Media一覧の「サイト名•アプリ名」リンクをクリックします。
+Click URL link of "WebSiteNames or AppNames" in MediaList from Inventory.
 
 ![image](images/admin-medialist.png)
 
-## 広告タグウィンドウの起動
+## Set up Ads-TagWindows
 
-Zone一覧の「広告タグについて」ボタンをクリックします。
+Click "About AdsTag" bottan in ZoneList.
 
 ![image](images/admin-zonelist.png)
 
-ポップアップしたウィンドウの`Your App ID` は SDK 配信用 App ID になります。
+Appear "Your App ID" in popup window is AppID for SDK distribution.
 
 ![image](images/admin-appid.png)
