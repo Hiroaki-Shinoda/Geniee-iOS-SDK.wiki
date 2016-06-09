@@ -9,8 +9,7 @@ ATS permit only https connection, it may result in trouble AdsDelivery.
 But ATS is disabled, user has no trouble in case of App made by Xcode7.
 
 ## Setting Manual for ATS
-1. Add top position following Key in App's Info.plist File.
-
+1. Add top position following Key in App's Info.plist File.   
 `NSAppTransportSecurity` (Dictionary)
 
 2. Add under "NSAppTransportSecurity" following Key, and change "yes".
