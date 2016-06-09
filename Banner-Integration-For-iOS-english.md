@@ -1,30 +1,35 @@
-# 通常バナー広告の実装
+# Implementation of normal Banner Ads
 
-### iOS バナー広告の実装
+### Implementation of iOS Banner Ads
 
-バナー広告は、アプリ画面の下部、上部に配置する広告です。  
-広告枠のサイズ設定より、アイコン型広告、インライン型広告として配置可能です。
+Banner Ads deploy top or under position on App Screen.
+Than the size setting of the placement, it can be deployed as an in-line advertising or icon-based advertising.
 
-### 実装準備
+### Ready for implementation
+
+
 バナー広告の実装準備は、下記スタートガイドより、  
 Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-### クラスとプロトコル
-iOS バナー広告配信には、下記クラスを使用します。
-- GNAdView 非同期でバナー広告を取得、表示用クラス
-- GNAdViewDelegate バナー広告サイクルイベント処理用プロトコル
+Implementation preparation of banner ads, you need to install Geniee SDK to the project, following Start Guide.
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-### バナー広告の取得と表示
+### Class and protocol
 
-0. `GNAdSDK.framework`をプロジェクトに追加します。[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+iOS banner ad delivery, use the following class.
+- GNAdView ---Asynchronous get a banner ad, the class for display
+- GNAdViewDelegate ---Banner advertising cycle event processing protocol
 
-1. `GNAdView.h`をインポートします。
+### Acquisition and display of banner ads
+
+0. Add project to `GNAdSDK.framework`[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+
+1. Import `GNAdView.h`
     ```objc
     #import <GNAdSDK/GNAdView.h>
     ```
 
-2. `GNAdViewDelegate`プロトコルを採用します。
+2. Select protocol `GNAdViewDelegate`
     ```objc
     @interface MyViewController : UIViewController<GNAdViewDelegate>
     {
@@ -36,7 +41,7 @@ iOS バナー広告配信には、下記クラスを使用します。
     GNAdView *_adView;
     ```
 
-4. `GNAdView` のインスタンスを初期化します。
+4. It initializes an instance of `GNAdView`
     ```objc
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
