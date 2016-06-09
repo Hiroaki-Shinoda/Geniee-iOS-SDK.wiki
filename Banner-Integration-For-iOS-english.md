@@ -32,7 +32,7 @@ iOS banner ad delivery, use the following class.
     }
     ```
 
-3. `GNAdView`の変数を宣言します。
+3. Declare `GNAdView` variable
     ```objc
     GNAdView *_adView;
     ```
@@ -42,18 +42,19 @@ iOS banner ad delivery, use the following class.
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
     ```
-initWithFrameパラメータは、広告の画面配置領域を設定します。  
-adSizeTypeパラメータは、広告のサイズタイプを設定します。  
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+initWithFrame parameter set Advertising screen arrangement region.
+adSizeType parameter set Advertising size type.
+"YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone in Geniee.
 
-5. `GNAdView`のdelegateを設定します。  
-バナー広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNAdViewDelegate`プロトコルを採用したインスタンス変数を設定します。
+5. Set delegate of `GNAdView`
+
+The banner advertisement processing cycle event will be notified via the delegate.
+Set the instance variable adopted `GNAdViewDelegate` protocol.
     ```objc
     _adView.delegate = self;
     ```
 
-6. `GNAdView`のrootViewControllerを設定します。  
+6. Set rootViewController of `GNAdView`
     ```objc
     _adView.rootViewController = self;
     ```
