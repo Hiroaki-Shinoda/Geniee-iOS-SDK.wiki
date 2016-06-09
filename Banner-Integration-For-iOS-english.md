@@ -253,75 +253,74 @@ Select target from ProjectRoot, and set `<ProjectName>-Bridging-Header.h` to 「
     }
     ```
 
-# 複数枠広告の同時取得の実装
-複数広告の同時取得は、以下の実装方法で実装します。
+# Implementation of the simultaneous acquisition of multiple frame advertising
+Simultaneous acquisition of multiple ads, and implemented in the following method.
 
-- 複数枠の広告を同時に取得には、複数枠の APPID を指定してインスタンスを初期化します。
-- 最大１０枠の広告を同時取得できます。
-- 各 APPID をカンマで区切り、APPID の間はスペースを入れないでください。
+- In the same time you get the number frame of the ad, and initializes the instance by specifying the AppID of multiple frames.
+- You can simultaneously acquire up to 10 frame of the ad.
+- Separate each AppID by a comma, please do not put a space between the AppID.
 
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
-- 複数枠同時取得の広告重複除外には、管理画面で各枠の「バナーローテーションを使用するか」のチェックを外してください。
+- Of advertising to deduplication multiple frames simultaneous acquisition, please uncheck the "whether to use banner rotation" of each frame in the management screen.
 
-### クラスとプロトコル
-iOS 複数枠の広告同時取得には、下記クラスを使用します。
-- GNAdViewRequest 非同期で複数枠の広告を取得用クラス
-- GNAdView 表示する広告クラス
-- GNAdViewRequestDelegate 広告のロード結果を受け取る用プロトコル
+### Class and protocol
+Ad simultaneous acquisition iOS multiple frames, use the following class.
+- GNAdViewRequest → Acquisition class multiple frame of the ads in an asynchronous
+- GNAdView → Advertising class displays
+- GNAdViewRequestDelegate → Use protocol to receive the advertising load the results
 
-### 複数枠の広告の取得
+### Get Multiple frame of Ads
 
-1. `GNAdViewRequest.h`と`GNAdView.h`をインポートします。
+1. Import `GNAdViewRequest.h` and `GNAdView.h`
     ```objc
     #import <GNAdSDK/GNAdViewRequest.h>
     #import <GNAdSDK/GNAdView.h>
     ```
 
-2. `GNAdViewRequestDelegate`プロトコルを採用します。
+2. Use `GNAdViewRequestDelegate` protocol
     ```objc
     @interface TableViewController () <GNAdViewRequestDelegate>
     {
     }
     ```
 
-3. `GNNativeAdRequest`の変数を宣言します。
+3. Declare `GNNativeAdRequest`'s variable
     ```objc
     GNAdViewRequest *_adViewRequest;
     ```
 
-4. `GNNativeAdRequest` のインスタンスを初期化します。
+4. Initializes `GNNativeAdRequest`'s instance
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
-5. `GNAdViewRequestDelegate`のdelegateを設定します。  
-複数広告ロードイベントの結果は、delegate経由で通知されます。  
-`GNAdViewRequestDelegate`プロトコルを実装したインスタンス変数を設定します。
+5. Set the delegate of `GNAdViewRequestDelegate`
+The results of the multiple ad load event, you will be notified via the delegate.  
+Set the instance variable implements `GNAdViewRequestDelegate` protocol.
     ```objc
     _adViewRequest.delegate = self;
     ```
 
-6. 複数広告の取得をロードします。
+6. Load the acquisition of multiple ad.
     ```objc
     [_adViewRequest loadAds];
     ```
 
-7. `GNAdViewRequestDelegate`プロトコルの実装  
-`GNAdViewRequestDelegate`のコールバック関数実装し、  
-ネイティブ広告のロードイベントの結果を受け取ります。  
+7. Implementation `GNAdViewRequestDelegate` protocol
+Implement call back function of `GNAdViewRequestDelegate`, you will receive the results of the native ad load event.  
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-受信した広告`GNAdView`は、配列の`gnAdViews`引数で渡されます。  
-複数広告の振り分け処理には、`GNAdView`の`appID`情報で行います。  
-配列`gnAdViews`の要素数：
-    - 1個　`GNAdViewRequest` 初期化時、APP_IDを１つ指定した場合
-    - 複数個　`GNAdViewRequest` 初期化時、APP_IDを複数指定した場合
+Received Advertisement `GNAdView` is passed in `gnAdViews` argument of the array.
+The distribution processing of multiple Ads, done in `GNAdView` of `AppID` information. 
+The number of elements in the array `gridView`：
+    - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID
+    - In case of multi `GNAdViewRequest`,when you initialize, specify multi App_ID
 
-8. `GNAdViewRequest` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+8. When you release the instance of `GNAdViewRequest`, and set the delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -329,7 +328,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
     }
     ```
 
-- UITableViewControllerの実装例：
+- Example implementation of UITableViewController：
     ```objc
     #import <GNAdSDK/GNAdViewRequest.h>
     #import <GNAdSDK/GNAdView.h>
@@ -368,7 +367,7 @@ iOS 複数枠の広告同時取得には、下記クラスを使用します。
     }
     ```
 
-### 広告のレンダリング
+### Reder Ads
 
 取得した複数広告のレンダリング
 - 広告のレンダリングは、表示領域サイズ、広告サイズを指定して行います。
