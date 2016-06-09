@@ -1,13 +1,12 @@
-## インタースティシャル広告の実装
+## Implementation of interstitial ads
 
-インタースティシャル広告は、リッチ HTML5 等の全画面型広告、アプリの起動、動画のプレロール、ゲームのレベル読み込みなど、アプリの画面切り替え時に表示されます。
+Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll, such as the level reading of the game, will be displayed at the time of screen switching apps.
 
-## 実装準備
-インタースティシャル広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+## Ready for Implementation
+Implementation preparation of interstitial ads, from the following Start Guide, you will need to install the Geniee SDK to the project.
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## クラスとプロトコル
+## Class and protocol
 iOS インタースティシャル広告配信には、下記クラスを使用します。
 - GNInterstitial 非同期でインタースティシャル広告を取得、表示用クラス
 - GNInterstitialDelegate インタースティシャルサイクルイベント処理用プロトコル
