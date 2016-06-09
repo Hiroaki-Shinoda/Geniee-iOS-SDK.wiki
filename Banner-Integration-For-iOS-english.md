@@ -37,7 +37,7 @@ iOS banner ad delivery, use the following class.
     GNAdView *_adView;
     ```
 
-4. It initializes an instance of `GNAdView`
+4. Initializes an instance of `GNAdView`
     ```objc
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
@@ -47,7 +47,6 @@ adSizeType parameter set Advertising size type.
 "YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone in Geniee.
 
 5. Set delegate of `GNAdView`
-
 The banner advertisement processing cycle event will be notified via the delegate.
 Set the instance variable adopted `GNAdViewDelegate` protocol.
     ```objc
@@ -59,17 +58,17 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     _adView.rootViewController = self;
     ```
 
-7. 広告を画面に追加します。
+7. Add Advertising on the screen.
     ```objc
     [self.view addSubview:_adView];
     ```
 
-8. 広告をロード、表示します。
+8. load Advertising, and display it.
     ```objc
     [_adView startAdLoop];
     ```
 
-9. `GNAdView` のインスタンスをリリースする際に、リフレッシュ停止とdelegateを`nil`に設定します。
+9. When you release the instance of `GNAdView`, it set refresh stop and delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -78,7 +77,7 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     }
     ```
 
-- MyViewControllerの実装例：
+- Example MyViewController's implementation：
     ```objc
     #import <GNAdSDK/GNAdView.h>
 
@@ -110,13 +109,13 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     }
     ```
 
-### 広告のサイズタイプの設定
+### Setting of Advertising size type
 
-広告枠のサイズタイプ設定より、アイコン型広告、インライン型広告として配置可能です。
-- バナー型広告 : GNAdSizeTypeSmall、GNAdSizeTypeTall、GNAdSizeTypeW320H100
-- アイコン型広告 : GNAdSizeTypeW57H57、GNAdSizeTypeW76H76
+It can deploy as Icon-based advertising and in-line advertising from AdvertisingZone size type setting.
+- Banner-based advertising : GNAdSizeTypeSmall、GNAdSizeTypeTall、GNAdSizeTypeW320H100
+- Icon-based advertising   : GNAdSizeTypeW57H57、GNAdSizeTypeW76H76
 
-    |  adSizeTypeの定義       |  定義の意味               |
+    |  The definition of adSizeType  |  The meaning of the definition  |
     |------------------------|--------------------------|
     GNAdSizeTypeSmall | 320x50
     GNAdSizeTypeTall | 300x250
@@ -124,13 +123,14 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     GNAdSizeTypeW57H57 | 57x57
     GNAdSizeTypeW76H76 | 76x76
 
-### バナーローテーション(リフレッシュ)
+### Banner Rotation (refresh)
 
-管理画面より、バナーローテーション(リフレッシュ)を設定できます。  
-設定した場合、広告が指定した間隔秒数(30 ~ 120)で自動的にリフレッシュします。  
-リフレッシュを停止する場合、下記のいずれか方法で可能です。
-- 管理画面より、「Enable banner rotation」を無効に設定します。
-- `stopAdLoop`関数を呼び出します。
+
+From the management screen, you can set the banner rotation (refresh).
+If you set, automatically refreshed with ads interval specified number of seconds (30 to 120).
+If you want to stop the refresh, it is possible with either the following methods.
+- From the management screen, and disable the "Enable banner rotation".
+- Call the `stopAdLoop` function.
 
     ```objc
     - (void)dealloc
@@ -140,47 +140,45 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     }
     ```
 
-### `GNAdViewDelegate`プロトコル
+### `GNAdViewDelegate` protocol
 
-- `GNAdViewDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
-
+- Call back function implementation of `GNAdViewDelegate`, you will receive the advertisement processing cycle events.
     ```objc
     @protocol GNAdViewDelegate <NSObject>
 
     @optional
 
-    /// 広告データの読み込みが完了した時に送られます。
+    /// It will be sent when the reading of the advertising data has been completed.
     - (void)adViewDidReceiveAd:(GNAdView *)adView;
 
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+    /// It will be sent to when that failed to read the ad in the cause such as a network error.
     - (void)adView:(GNAdView *)adView didFailReceiveAdWithError:(NSError *)error;
 
-    /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
+    /// It will be sent immediately before the terminal of the browser by advertising of touch is started.
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
 
-    /// 広告のタッチにより端末のブラウザが起動する直前に送られます。
+    /// Will be sent immediately before the terminal of the browser by advertising of touch is started.
     - (void)adViewWillShowInDefaultBrowser:(GNAdView *)adView;
 
-    /// 広告がタップされ、アプリ内ブラウザが起動する直前に送られます。
+    /// Ad is tapped, will be sent immediately before the in-app browser is started.
     - (void)adViewWillShowInInternalBrowser:(GNAdView *)adView;
 
-    /// アプリ内ブラウザでの操作により端末のブラウザが起動する直前に送られます。
+    /// It will be sent immediately before the terminal of the browser is started up by the operation of the in-app browser.
     - (void)adViewWillShiftToDefaultBrowser:(GNAdView *)adView;
 
-    /// アプリ内ブラウザが閉じられる直前に送られます。
+    /// It will be sent immediately before the application within the browser is closed.
     - (void)adViewWillTerminateInternalBrowser:(GNAdView *)adView;
 
     @end
     ```
 
-### ランディングページの画面遷移の制御
+### Control of screen transition of the landing page
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdViewDelegate`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することは可能です。  
-また、関数の戻り値によって、外部ブラウザを起動しないことを制御します。  
-- YES 外部ブラウザを起動します。
-- NO 外部ブラウザを起動しません。
+Landing page of the ad, to start an external browser by default.
+Call back function implementation of `GNAdViewDelegate`, it is possible to start in-app browser with the URL of the landing page.
+In addition, by the return value of the function, and control that you do not launch an external browser.  
+- YES → Start the external browser.
+- NO  → Don't start the external browser.
 
     ```objc
     /**
@@ -193,10 +191,10 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)adView landingURL:(NSString *)landingURL;
     ```
 
-### 広告表示領域の拡大と縮小
+### Expansion and contraction of the advertising display area
 
-iPhone6等の端末で広告の表示領域を拡大、縮小することができます。
-- 表示領域の変更
+Expansion and contraction of the advertising display area.
+- Change of the display area
 
     ```objc
         _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
@@ -211,21 +209,20 @@ iPhone6等の端末で広告の表示領域を拡大、縮小することがで�
         [_adView startAdLoop];
     ```
 
-### SwiftからiOS SDK の利用について
+### For use of the iOS SDK from Swift
 
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+To take advantage of the iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of the header files in a file called Objective-C bridging header.
+- Add `<ProjectName>-Bridging-Header.h` file to the project.
+- Describes the import statement in `<ProjectName>-Bridging-Header.h` file.
 
     ```objc
     #import <GNAdSDK/GNAdView.h>
     ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+- Set the file name in the "Build Settings" in the project. 
+Select target from ProjectRoot, and set `<ProjectName>-Bridging-Header.h` to 「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」
 ![image](images/swift-bridging.png)
 
-- MyViewController.swiftの実装例：
+- Example implementation of MyViewController.swift：
     ```swift
     import UIKit
 
