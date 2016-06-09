@@ -10,7 +10,8 @@ But ATS is disabled, user has no trouble in case of App made by Xcode7.
 
 ## Setting Manual for ATS
 1. Add top position following Key in App's Info.plist File.
- `NSAppTransportSecurity` (Dictionary)
+
+`NSAppTransportSecurity` (Dictionary)
 
 2. Add under "NSAppTransportSecurity" following Key, and change "yes".
 `NSAllowsArbitraryLoads` (Boolean)
