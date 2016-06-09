@@ -367,19 +367,18 @@ The number of elements in the array `gridView`：
     }
     ```
 
-### Reder Ads
+### Reder Advertisements
 
-取得した複数広告のレンダリング
-- 広告のレンダリングは、表示領域サイズ、広告サイズを指定して行います。
-
+Render acquired multiple ads
+- In order to Ad Rendering, it must be specifying display area size and ad size.
     ```objc
     - (void)showBannerWithFrame:(CGRect)frame adSize:(CGSize)adSize;
     ```
-- frame 表示領域サイズ、アプリで広告を表示する領域サイズ
-- adSize 広告サイズ、管理画面で枠登録際に指定した広告サイズ
+- frame  → Display area size, area size to display ads in App
+- adSize → Ad size, ad size that you specified when frame registered in the management screen
 
-レンダリング実装例
-- UITableViewControllerの実装例：
+Example Rendering implementation
+- Example implementation of UITableViewController：
     ```objc
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
     {
@@ -411,46 +410,44 @@ The number of elements in the array `gridView`：
                 ...
             }
         }　else {
-            // GNNativeAd以外セルの表示処理
+            // Display processing of the cell than GNNativeAd
         }
         return cell;
     }
     ```
 
-### 広告のインプレッション報告
+### Ad impressions report
 
-インプレッションの発生タイミング
-- 広告のレンダリング共に、自動的にインプレッションが発生して報告されます。
-- インプレッション報告済みの広告に対して、再度報告ができません。
-- 新しい広告表示には、広告を再取得（或いは、リフレッシュ）必要です。
+Impression of generation timing
+- Advertising of rendering both, will be reported automatically impression is generated.
+- For impressions already been reported of advertising, it can not be reported again.
+- New advertising display, re-acquire the advertisement (or refresh) is required.
 
-### 広告のクリックトラッキング
+### Ad click tracking
 
-- 広告がクリックされた時、広告のランディングページを外部ブラウザで起動します。
-- 広告クリックされた回数を自動的にカウントされます。
+- When Ads is clicked, to start the landing page of advertising in an external browser.
+- Automatically counts the number of times the ad click.。
 
-### ランディングページの画面遷移の制御
+### Control of screen transition of the landing page
 
-広告のランディングページは、デフォルトで外部ブラウザで起動します。  
-`GNAdViewRequestDelegate`のコールバック関数実装し、  
-ランディングページのURLを使ってアプリ内ブラウザで起動することは可能です。  
-また、関数の戻り値によって、外部ブラウザを起動しないことを制御します。  
-- YES 外部ブラウザを起動します。
-- NO 外部ブラウザを起動しません。
+Landing page of the ad, start an external browser by default.
+Call back function implementation of `GNAdViewRequestDelegate`, it is possible to start in-app browser with the URL of the landing page.
+In addition, by the return value of the function, and control that you do not launch an external browser.
+- YES → Start the external browser
+- NO  → Don't start the external browser
 
     ```objc
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)gnAdView landingURL:(NSString *)landingURL;
     ```
 
-### 複数広告の同時再取得
+### Simultaneous re-acquisition of multiple ad 
 
-- 新しい広告表示には、広告を再取得必要です。
-
+- New ad, you need to re-acquisition of advertising.
     ```objc
     [_adViewRequest loadAds];
     ```
 
-- UITableViewControllerの実装例：
+- Example implementation of UITableViewController：
     ```objc
     - (void)scrollViewDidScroll:(UIScrollView *)scrollView
     {
@@ -458,17 +455,15 @@ The number of elements in the array `gridView`：
     }
     ```
 
-- `GNAdViewRequestDelegate`のコールバック関数で取得結果を受け取ります。
-
+- Receive acquisition result in the callback function of `GNAdViewRequestDelegate`.
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-### SwiftからiOS SDK の利用について
+### For use of the iOS SDK from Swift
 
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
+To take advantage of the iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of the header files in a file called Objective-C bridging header.
 - `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
 - `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
 
@@ -476,6 +471,7 @@ SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C br
     #import <GNAdSDK/GNAdViewRequest.h>
     #import <GNAdSDK/GNAdView.h>
     ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+- Set the file name in the "Build Settings" in the project. 
+In settings, select a target in the project root,
+「Build Settings」->「Swift Compiler - Code Generattion」-> Set `<ProjectName>-Bridging-Header.h` at 「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
