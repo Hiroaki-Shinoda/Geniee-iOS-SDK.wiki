@@ -7,10 +7,6 @@ Than the size setting of the placement, it can be deployed as an in-line adverti
 
 ### Ready for implementation
 
-
-バナー広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
-
 Implementation preparation of banner ads, you need to install Geniee SDK to the project, following Start Guide.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
