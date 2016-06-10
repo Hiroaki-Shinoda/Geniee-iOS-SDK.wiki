@@ -1,10 +1,10 @@
-## iAd広告の配信
+## iAd Ad Delivery
 
-iAd Adapterを使用することで、Geniee SDK から iAd 広告を配信することができます。
+By using the iAd Adapter, you can deliver the iAd advertising from Geniee SDK.
 
-## 実装準備
+## Set-up to Install (実装準備???)
 
-iAd Adapter 導入に必要な SDK の導入は次の通りです。
+iAd Adapter introduction of SDK required for the introduction is as follows.
 
 1. Geniee SDK の導入  
   [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
