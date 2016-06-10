@@ -21,7 +21,7 @@ iOS interstitial ad delivery use the following class.
     #import <GNAdSDK/GNInterstitial.h>
     ```
 
-2. Adopt `GNInterstitialDelegate` protocol.
+2. Apply `GNInterstitialDelegate` protocol.
     ```objc
     @interface MyViewController : UIViewController<GNInterstitialDelegate>
     {
