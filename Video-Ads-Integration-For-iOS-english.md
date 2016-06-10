@@ -1,57 +1,57 @@
-## 動画広告の実装
+### Implementation of Video Ads
 
-動画広告は、インタースティシャル広告と同様、全画面型広告、アプリの起動、動画のプレロール、ゲームのレベル読み込みなど、アプリの画面切り替え時に表示されます。
+Video ads are as well as interstitial ads, full-screen advertising, start-up of the application, video of pre-roll, such as level reading of the game, will be displayed at the time of screen switching apps.
 
-## 実装準備
-動画広告の実装準備は、下記スタートガイドより、  
-Geniee SDK をプロジェクトにインストール必要です。  
-[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+## Ready for Implementation
+Implementation preparation of video ads following Start guide,
+it is necessary to install a Geniee SDK to the project. 
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## クラスとプロトコル
-iOS 動画広告配信には、下記クラスを使用します。
-- GNAdVideo 非同期で動画広告を取得、表示用クラス
-- GNAdVideoDelegate インタースティシャルサイクルイベント処理用プロトコル
+## Class and protocol
+iOS video ad delivery use this following class.
+- GNAdVideo   Asynchronous retrieve the video ads, the class for display
+- GNAdVideoDelegate   Interstitial cycle event processing protocol
 
-## 動画広告の初期化
+## Initialization of video ads
 
-0. `GNAdSDK.framework`をプロジェクトに追加します。[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-1. `GNAdVideo.h`をインポートします。
+1. Import `GNAdVideo.h`.
     ```objc
     #import <GNAdSDK/GNAdVideo.h>
     ```
 
-2. `GNAdVideoDelegate`プロトコルを採用します。
+2. Apply `GNAdVideoDelegate` protocol.
     ```objc
     @interface MyViewController : UIViewController<GNAdVideoDelegate>
     {
     }
     ```
 
-3. `GNAdVideo`の変数を宣言します。
+3. Declare a variable of `GNAdVideo`.
     ```objc
     GNAdVideo *_videoAd;
     ```
 
-4. `GNAdVideo` のインスタンスを初期化します。
+4. Initializes an instance of `GNAdVideo`.
     ```objc
     _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
     ```
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
-5. `GNAdVideo`のdelegateを設定します。  
-動画広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNAdVideoDelegate`プロトコルを採用したインスタンス変数を設定します。
+5. Set the delegate of `GNAdVideo`. 
+Video ad processing cycle events will be notified via delegate.
+Set `GNAdVideoDelegate` the instance variable adopted protocol.
     ```objc
     _videoAd.delegate = self;
     ```
 
-6. `GNAdVideo`のrootViewControllerを設定します。
+6. Set the rootViewController of `GNAdVideo`.
     ```objc
     _videoAd.rootViewController = self;
     ```
 
-7. `GNAdVideo` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+7. When you release the instance of `GNAdVideo`, and set the delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -59,7 +59,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     }
     ```
 
-- MyViewControllerの実装例：
+- Example Implementation of MyViewController：
     ```objc
     // MyViewController.h
 
@@ -92,21 +92,21 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     @end
     ```
 
-## 動画広告のロード
+## Video ads load
 
-動画広告表示用タグを Ad サーバからロードします。  
-GNAdVideo は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
-- ロード成功場合、delegateの`onGNAdVideoReceiveSetting`コールバック関数で通知されます。
-- ロード失敗場合、delegateの`onGNAdVideoFailedToReceiveSetting`コールバック関数で通知されます。
+Load the video ad display for the tag from Ad server.
+GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.
+- If it success to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.
+- If it fail to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.
 
     ```objc
     [_videoAd load];
     ```
 
-## 動画広告の表示
+## Display of video ads
 
-動画広告を表示する準備ができたら、表示する前に準備できているかどうかを確認します。  
-- 次の例では、画面遷移時に動画広告を表示します。
+When you are ready to display video ads, you must see if you are ready before displaying.
+- In the following example, to display the video ads at the time of the screen transition.
 
     ```objc
     - (void)showEventFunc
@@ -117,22 +117,22 @@ GNAdVideo は、表示前にプリロードし、広告の準備が完了した�
     }
     ```
 
-    - パラメータ`self`：カレント画面のViewControllerの変数
+    - Parameter `self`：Variable of ViewController of the current screen
 
-## 動画広告の更新
+## Update of video ads
 
-新しい動画広告の表示には、広告を再度ロードしてから表示する必要があります。
+Display of new video ad, you will need to display to re-load the ad.
 
-## 代替インタースティシャル広告の設定
+## Set of alternative interstitial ads
 
-- 動画広告の在庫がない、取得失敗時、代替インタースティシャル広告を表示できます。  
-- 代替インタースティシャル広告の設定には、インタースティシャル広告枠の管理IDを設定します。
+- Video ad when there is no stock or acquisition failure, you can display an alternative interstitial ads.
+- Setting of alternative interstitial ads, set management ID of interstitial placements.
 
     ```objc
     [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
     ```
 
-## GNAdVideoDelegateプロトコル
+## GNAdVideoDelegate protocol
 
 - `GNAdVideoDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
 
