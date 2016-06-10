@@ -471,7 +471,7 @@ You can take advantage of iOS SDK (Objective-C) class from the Swift, is availab
     #import <GNAdSDK/GNAdViewRequest.h>
     #import <GNAdSDK/GNAdView.h>
     ````
-- Set the file name in the "Build Settings" in the project. 
-In settings, select a target in the project root,
-「Build Settings」->「Swift Compiler - Code Generattion」-> Set `<ProjectName>-Bridging-Header.h` at 「Objective-C bridging header」.
+- Set file name in the "Build Settings" in project.
+In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
+「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
