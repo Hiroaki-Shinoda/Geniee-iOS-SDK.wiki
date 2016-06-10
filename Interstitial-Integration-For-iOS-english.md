@@ -1,4 +1,4 @@
-## Implementation of interstitial ads
+## Implementation of Interstitial Ads
 
 Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll, such as the level reading of the game, will be displayed at the time of screen switching apps.
 
@@ -7,50 +7,51 @@ Implementation preparation of interstitial ads, from the following Start Guide, 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## Class and protocol
-iOS インタースティシャル広告配信には、下記クラスを使用します。
-- GNInterstitial 非同期でインタースティシャル広告を取得、表示用クラス
-- GNInterstitialDelegate インタースティシャルサイクルイベント処理用プロトコル
+iOS interstitial ad delivery use the following class.
 
-## インタースティシャル広告の初期化
+- GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display
+- GNInterstitialDelegate   Interstitial cycle event processing protocol
 
-0. `GNAdSDK.framework`をプロジェクトに追加します。[スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+## Initialize Interstitial Ads
 
-1. `GNInterstitial.h`をインポートします。
+0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+
+1. Import `GNInterstitial.h`.
     ```objc
     #import <GNAdSDK/GNInterstitial.h>
     ```
 
-2. `GNInterstitialDelegate`プロトコルを採用します。
+2. Adopt `GNInterstitialDelegate` protocol.
     ```objc
     @interface MyViewController : UIViewController<GNInterstitialDelegate>
     {
     }
     ```
 
-3. `GNInterstitial`の変数を宣言します。
+3. Declare a variable of `GNInterstitial`.
     ```objc
     GNInterstitial *_interstitial;
     ```
 
-4. `GNInterstitial` のインスタンスを初期化します。
+4. Initializes an instance of `GNInterstitial`.
     ```objc
     _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
-YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
+YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
-5. `GNInterstitial`のdelegateを設定します。  
-インタースティシャル広告処理サイクルイベントのは、delegate経由で通知されます。  
-`GNInterstitialDelegate`プロトコルを採用したインスタンス変数を設定します。
+5. Set delegate of `GNInterstitial`.
+Interstitial ads processing cycle event, it will be notified via the delegate. 
+You sets instance variables employing `GNInterstitialDelegate` protocol.
     ```objc
     _interstitial.delegate = self;
     ```
 
-6. `GNInterstitial`のrootViewControllerを設定します。
+6. Set rootViewController of `GNInterstitial`.
     ```objc
     _interstitial.rootViewController = self;
     ```
 
-7. `GNInterstitial` のインスタンスをリリースする際に、delegateを`nil`に設定します。
+7. When you release instance of `GNInterstitial`, and set delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -58,7 +59,7 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     }
     ```
 
-- MyViewControllerの実装例：
+- Example Implementation of MyViewController：
     ```objc
     // MyViewController.h
 
@@ -91,26 +92,26 @@ YOUR_SSP_APP_IDは、Geniee内での枠の管理IDを設定します。
     @end
     ```
 
-## インタースティシャル広告のサイズ
+## Size of the interstitial ads
 
-300x250 の広告サイズを対応しています。
+It enable to use AdSize of 300x250.
 
 
-## インタースティシャル広告のロード
+## Interstitial ads load
 
-インタースティシャル広告表示用タグを Ad サーバからロードします。  
-GNInterstitial は、表示前にプリロードし、広告の準備が完了した適切なタイミングで使用することをおすすめします。
-- ロード成功場合、delegateの`onReceiveSetting`コールバック関数で通知されます。
-- ロード失敗場合、delegateの`onFailedToReceiveSetting`コールバック関数で通知されます。
+Load interstitial ad display tags from Ad server.
+`GNInterstitial` is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.
+- If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.
+- If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.
 
     ```objc
     [_interstitial load];
     ```
 
-## インタースティシャル広告の表示
+## Display of interstitial ads
 
-インタースティシャルを表示する準備ができたら、表示する前に準備できているかどうかを確認します。  
-- 次の例では、画面遷移時にインタースティシャルを表示します。
+When you are ready to display interstitial ads, you must check whether the ready before displaying.
+- In the following example, explain how to display interstitial at the time of the screen transition.
 
     ```objc
     - (void)showEventFunc
@@ -121,11 +122,11 @@ GNInterstitial は、表示前にプリロードし、広告の準備が完了�
     }
     ```
 
-    - パラメータ`self`：カレント画面のViewControllerの変数
+    - Parameter `self`：Variable of the current screen ViewController
 
-## インタースティシャル広告の背景透過
-- 管理画面より、広告の背景透過度を設定します。
-- 背景透過度を設定しでも透過しない場合、広告表示前に以下コードを追加します。
+## Background transparency of interstitial ads
+- From the management screen, and set the background transparency of the advertisement.
+- If you do not become transparent even to set the background transparency, add following code before ad display.
     ```objc
     UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
     rootViewController.modalPresentationStyle = UIModalPresentationCurrentContext;
@@ -133,39 +134,39 @@ GNInterstitial は、表示前にプリロードし、広告の準備が完了�
     [_interstitial show:self];
     ```
 
-## インタースティシャル広告の更新
+## Update of interstitial ads
 
-新しいインタースティシャル広告の表示には、広告を再度ロードしてから表示する必要があります。
+Display of new interstitial ad, you will need to display after re-loading ad.
 
-## GNInterstitialDelegateプロトコル
+## GNInterstitialDelegate Protocol
 
-- `GNInterstitialDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- Call back function implementation of `GNInterstitialDelegate`, it will receive advertisement processing cycle events.
 
     ```objc
     @protocol GNInterstitialDelegate <NSObject>
 
     @required
 
-    /// 広告データの読み込みが完了した時に送られます。
+    /// It will be sent when reading of advertising data has been completed.
     - (void)onReceiveSetting;
 
     @optional
 
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+    /// It will be sent to when failed to read ad in the cause such as a network error.
     - (void)onFailedToReceiveSetting;
 
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
+    /// It will be sent immediately after interstitial ad screen is closed.
     - (void)onClose;
 
-    /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// インタースティシャル広告画面が閉じられる直後に送られます。
-    /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+    /// From management screen, buttons that were installed in the advertising screen will be tapped.
+    /// It will be sent immediately after the interstitial ad screen is closed.
+    /// Number of buttons have been tapped, you will be notified by `nButtonIndex` parameters.
     - (void)onButtonClick:(NSUInteger)nButtonIndex;
 
     @end
     ```
 
-## SwiftからiOS SDK の利用について
+## About using of iOS SDK from Swift
 
 SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
 ヘッダファイルのインポート文を書くことで可能です。
