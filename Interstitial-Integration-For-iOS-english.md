@@ -1,4 +1,4 @@
-## Implementation of Interstitial Ads
+# Implementation of Interstitial Ads
 
 Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll, such as the level reading of the game, will be displayed at the time of screen switching apps.
 
