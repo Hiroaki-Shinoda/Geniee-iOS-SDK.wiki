@@ -166,7 +166,7 @@ Display of new interstitial ad, you will need to display after re-loading ad.
     @end
     ```
 
-## About using of iOS SDK from Swift
+## About using iOS SDK from Swift
 
 You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to project.
