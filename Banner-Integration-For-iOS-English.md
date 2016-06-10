@@ -1,4 +1,4 @@
-# Implementation of normal Banner Ads
+# Implementation of Normal Banner Ads
 
 ### Implementation of iOS Banner Ads
 
