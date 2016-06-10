@@ -168,14 +168,14 @@ Display of new interstitial ad, you will need to display after re-loading ad.
 
 ## About using of iOS SDK from Swift
 
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
+- Add `<ProjectName>-Bridging-Header.h` file to project.
+- Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
     ```objc
     #import <GNAdSDK/GNInterstitial.h>
     ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+- Set file name in the "Build Settings" in project.
+In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
+「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
