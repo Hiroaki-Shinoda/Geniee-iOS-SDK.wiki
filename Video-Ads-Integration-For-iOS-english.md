@@ -134,42 +134,42 @@ Display of new video ad, you will need to display to re-load the ad.
 
 ## GNAdVideoDelegate protocol
 
-- `GNAdVideoDelegate`のコールバック関数実装し、広告処理サイクルイベントを受け取ります。
+- Call back function implementation of `GNAdVideoDelegate`, you will receive the advertisement processing cycle events.
 
     ```objc
     @protocol GNAdVideoDelegate <NSObject>
 
     @required
 
-    /// 広告データの読み込みが完了した時に送られます。
+    /// It will be sent when the reading of the advertising data has been completed.
     - (void)onGNAdVideoReceiveSetting;
 
     @optional
 
-    /// ネットワークエラー等の原因で広告の読み込みに失敗した時に送られます。
+    /// It will be sent to when that failed to read the ad in the cause such as a network error.
     - (void)onGNAdVideoFailedToReceiveSetting;
 
-    /// 動画広告画面が閉じられる直後に送られます。
+    /// Video ad screen will be sent immediately after that is closed.
     - (void)onGNAdVideoClose;
 
-    /// 管理画面より、広告画面に設置したボタンがタップされ、
-    /// 代替インタースティシャル広告画面が閉じられる直後に送られます。
-    /// タップされたボタンの番号は、`nButtonIndex`パラメータで通知されます。
+    /// From the management screen, buttons were installed in advertising screen will be tapped.
+    /// Alternate interstitial advertising screen will be sent immediately after that is closed.
+    /// Number of buttons have been tapped, you will be notified by `nButtonIndex` parameters.
     - (void)onGNAdVideoButtonClick:(NSUInteger)nButtonIndex;
 
     @end
     ```
 
-## SwiftからiOS SDK の利用について
+## About using iOS SDK from Swift
 
-SwiftからiOS SDK (Objective-C) クラスを利用するには、Objective-C bridging headerと呼ばれるファイルに
-ヘッダファイルのインポート文を書くことで可能です。
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
+- Add `<ProjectName>-Bridging-Header.h` file to project.
+- Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
     ```objc
     #import <GNAdSDK/GNAdVideo.h>
     ````
-- ファイル名をプロジェクトの「Build Settings」に設定します。  
-設定には、プロジェクトルートでターゲットを選択し、「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」に　`<プロジェクト名>-Bridging-Header.h`を設定します。  
+- Set file name in the "Build Settings" in project.  
+In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
+「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.  
 ![image](images/swift-bridging.png)
