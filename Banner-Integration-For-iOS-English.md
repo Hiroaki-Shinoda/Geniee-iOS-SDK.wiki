@@ -461,11 +461,11 @@ In addition, by the return value of the function, and control that you do not la
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-### For use of the iOS SDK from Swift
+## About using of iOS SDK from Swift
 
-To take advantage of the iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of the header files in a file called Objective-C bridging header.
-- `<プロジェクト名>-Bridging-Header.h`ファイルをプロジェクトに追加します。
-- `<プロジェクト名>-Bridging-Header.h`ファイルにインポート文を記述します。
+You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
+- Add `<ProjectName>-Bridging-Header.h` file to project.
+- Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
     ```objc
     #import <GNAdSDK/GNAdViewRequest.h>
