@@ -1,16 +1,16 @@
-## AdMob SDK 経由 Geniee 広告の配信
+## Delivery AdMob SDK via Geniee Ads
 
-AdMobメディエーションAdapterを使用することで、AdMob SDK から Geniee 広告を配信することができます。
+You can deliver Geniee Ads from AdMob SDK, use AdMob-Mediation-Adapter.
 
-以下の機能を備えています。
-- AdMob広告メディエーションに Geniee 広告ネットワークの追加
-- AdMob SDK で Geniee アドサーバから配信した広告の表示
-- AdMob管理画面で Geniee App ID の設定
-- AdMobレポート画面で Geniee から配信した広告の表示回数、クリック回数の表示
+It have following function.
+- Add Geniee AdNetwork to AdMob Advertising mediation  
+- Display delivered Ads from Geniee-AdServers in the AdMob SDK  
+- Setting Geniee App ID in AdMob ManagementScreen  
+- Display ClickCounts, Ads delivered from Geniee in AdMob-ReportScreen.
 
-## AdMobメディエーションAdapterの仕様
+## AdMob-Mediation-Adapter specifications
 
-- バナー広告のサイズ  
+- Size Banner Ads  
   320×50  
   320x100  
   300x250  
