@@ -28,8 +28,8 @@ iAd Adapter introduction of SDK required for the introduction is as follows.
 
 3. Add GNAdMediationIAdAdapter Library
 
-    Add project to `libGNAdMediationIAdAdapter.a` under libAdsMediation/GNAdMediation/iAd.
-    Add link to project in accordance with this,「Build Phases」→「Link Binary With Libraries」.
+    Add project to `libGNAdMediationIAdAdapter.a` under libAdsMediation/GNAdMediation/iAd.  
+    Add link to project in accordance with this,「Build Phases」→「Link Binary With Libraries」.  
 
 4. Select `-ObjC` to BuildSetting "Other Linker Flags"  
     Add `-ObjC` to AppTarget's BuildSetting "Other Linker Flags".
