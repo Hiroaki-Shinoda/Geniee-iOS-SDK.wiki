@@ -1,25 +1,25 @@
-## Geniee SDK 経由 Admob 広告の配信
+## Delivery Admob Ads via Geniee SDK
 
-AdMob Adapter For Geniee Mediationを使用することで、Geniee SDK から AdMob 広告を配信することができます。
+It is possible to deliver Admob Ads from Geniee SDK by using AdMob Adapter For Geniee Mediation.
 
-AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通りです。
+To start AdMob Adapter For Geniee Mediation, it is in need of SDK following under.
 
-1. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+1. Start Geniee SDK  
+  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-2. Geniee SDK バナー広告の実装  
-  [Geniee SDK バナー広告の実装](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
+2. Implementation of Geniee SDK Banner Ads  
+  [Implementation of Geniee SDK Banner Ads](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
 
-3. AdMob SDK の導入  
-  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
+3. Start AdMob SDK  
+  [AdMob SDK StartGuide](https://developers.google.com/mobile-ads-sdk/docs/?hl=ja#ios)
 
-## Geniee SDK 経由 Admob 広告配信の実装
+## Implementation of Admob Ads delivery via Geniee SDK
 
-1. Geniee のAd Source の作成
+1. Make Geniee's Ad Source
 
-    Geniee管理画面より、AdMob 広告配信用の Ad Source を作成します。  
-    Ad Source に Tag の情報を設定します。  
-    Tag 欄の入力内容：
+    You make AdSourcers for AdMob AdsDelivery from Geniee Management Screen.  
+    You set Tag Information in Ad Source.  
+    Input the contents of the Tag column：  
     ```html
     <!--geniee_sdk_tagtype_mediation
     {
@@ -29,27 +29,27 @@ AdMob Adapter For Geniee Mediation 導入に必要な SDK の導入は次の通�
     }
     geniee_sdk_tagtype_mediation-->
     ```
-    - label : 広告SDK識別用ラベル、任意設定が可能です。例：GNAd-Mediation-Admob
+    - label : Advertising SDK identification label, it is possible to set up any content. Example：GNAd-Mediation-Admob
     - class : `GNAdMediationAdmobAdapter`
-    - parameter : Admob SDK広告リクエストの情報になります、Admobの広告ユニットIDになります
+    - parameter : This is Information of Admob SDK's ads request, and Admob's ads unit ID.
 
-3. GNAdMediationAdmobAdapterライブラリの追加
+3. Add GNAdMediationAdmobAdapter library
 
-    libAdsMediation/GNAdMediation/Admob下の `libGNAdMediationAdmobAdapter.a` をプロジェクトに追加します。  
-    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
+    Add project to `libGNAdMediationAdmobAdapter.a` under libAdsMediation/GNAdMediation/Admob.  
+    Add link to project "Build Phases" → "Link Binary With Libraries".
 
-4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
+4. Specify `-ObjC` at "Other Linker Flags" in Build-Setting
 
-    アプリのターゲットのビルド設定にある「Other Linker Flags」に `-ObjC` を追加します。
+    Add `-ObjC` to "Other Linker Flags" in App target Build-Setting.
 
-## テスト広告を受け取る端末の指定（オプション）
+## Specify device receive test ads(Option)
 
-テスト広告を受け取る端末を指定できます。  
-無駄な表示回数が発生しないよう、このプロパティは開発段階でのみ使用します。  
-SDK が適切に組み込まれていることを確認するには、テストする端末を追加し、表示されたテスト広告をクリックします。
+It is possible to specify device receive test ads.  
+So that waste impressions does not occur, this property is used only in development stage.  
+To verify SDK has been incorporated into the appropriate, add device to be tested, and then click test ads that are displayed.
 
-1. コンソールログで、次のように端末の識別子を出力します。
-2. 出力した DEVICE_IDENTIFIER を GNAdView.requestExtra の「AdmobTestDevice」キーの値に設定します。  
+1. In console log, and then output the identifier of the device in the following manner.  
+2. Set DEVICE_IDENTIFIER outputted to "AdmobTestDevice" Key Value of GNAdView.requestExtra.  
     ```log
     <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
     ```
