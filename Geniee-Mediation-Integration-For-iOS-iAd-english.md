@@ -19,15 +19,14 @@ iAd Adapter introduction of SDK required for the introduction is as follows.
 
 1. Setting Geniee Ad Source
 
-    Set AdSource to delivery Screen.iAd ads from Geniee Management Screen.
-    Write tag information in Ad Source.
-    Input contents of Tag column：
-    ```html
-    <!--geniee_sdk_tagtype_iad-->
+    Set AdSource to delivery Screen.iAd ads from Geniee Management Screen.  
+    Write tag information in Ad Source.  
+    Input contents of Tag column：  
+    ```html  
+    <!--geniee_sdk_tagtype_iad-->  
     ```
 
 3. Add GNAdMediationIAdAdapter Library
-
     Add project to `libGNAdMediationIAdAdapter.a` under libAdsMediation/GNAdMediation/iAd.  
     Add link to project in accordance with this,「Build Phases」→「Link Binary With Libraries」.  
 
