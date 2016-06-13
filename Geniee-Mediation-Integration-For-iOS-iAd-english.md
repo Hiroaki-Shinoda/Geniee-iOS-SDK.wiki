@@ -6,19 +6,18 @@ By using the iAd Adapter, you can deliver the iAd advertising from Geniee SDK.
 
 iAd Adapter introduction of SDK required for the introduction is as follows.
 
-1. Install Geniee SDK
+1. Install Geniee SDK  
   [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-2. Install Geniee SDK BannerAd
+2. Install Geniee SDK BannerAd  
   [Install Geniee SDK ](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
 
-3. Setup `iAd.framework`
+3. Setup `iAd.framework`  
   Add `iAd.framework` to Xcode
 
 ## Install iAd Ad Delivery
 
-1. Setting Geniee Ad Source
-
+1. Setting Geniee Ad Source  
     Set AdSource to delivery Screen.iAd ads from Geniee Management Screen.  
     Write tag information in Ad Source.  
     Input contents of Tag column：  
