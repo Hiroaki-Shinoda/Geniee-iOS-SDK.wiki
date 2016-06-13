@@ -32,23 +32,23 @@ o AdMob Adapter installation of SDK required for installation is as follows.
   [AdMob SDK StartGuide](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fquick-start%3Fhl%3Dja&edit-text=&authuser=0)
 
 2. Implementation of AdMob SDK banner ads  
-  [Implementation of AdMob SDK banner ads](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/banner?hl=ja)
+  [Implementation of AdMob SDK banner ads](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fbanner%3Fhl%3Dja&edit-text=&authuser=0)
 
 3. Install Geniee SDK
-  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Implementation of Geniee Ads Delivery via AdMob SDK
 
 1. Setting AdMob Mediation
 
-    Set AdMob Mediation from AdMob-ManagementScreen.
-    How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
+    Set AdMob Mediation from AdMob-ManagementScreen.  
+    How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=en&rd=1)
 
 2. Make custom events in AdMob Mediation
 
     You make custom events from AdMob-ManagementScreen.  
     You set Adapter Information to custom events.  
-    Detail operation：[Make custom events](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
+    Detail operation：[Make custom events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091
 
     - Label : Ad network identification name, any setting possible. Example：Geniee
     - Class Name : `GNAdMediationAdapter`
@@ -57,7 +57,7 @@ o AdMob Adapter installation of SDK required for installation is as follows.
 3. Add GNAdMediationAdapter library
 
     Add `libGNAdMediationAdapter-(version_number).a` under libAdsMediation/GNAdAdMobAdapter to project.  
-    Add link to project's 「Build Phases」→「Link Binary With Libraries」  
+    Add link to project's "Build Phases" → "Link Binary With Libraries"  
 
 4. Select `-ObjC` in "Other Linker Flags" of BuildSetting.
 
