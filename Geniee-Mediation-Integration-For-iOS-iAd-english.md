@@ -2,34 +2,34 @@
 
 By using the iAd Adapter, you can deliver the iAd advertising from Geniee SDK.
 
-## Set-up to Install (実装準備???)
+## Setup to Install
 
 iAd Adapter introduction of SDK required for the introduction is as follows.
 
-1. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+1. Install Geniee SDK
+  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-2. Geniee SDK バナー広告の実装  
-  [Geniee SDK バナー広告の実装](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
+2. Install Geniee SDK BannerAd
+  [Install Geniee SDK ](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)
 
-3. `iAd.framework`の導入  
-  Xcode プロジェクトに `iAd.framework` の追加
+3. Setup `iAd.framework`
+  Add `iAd.framework` to Xcode
 
-## iAd広告配信の実装
+## Install iAd Ad Delivery
 
-1. Geniee のAd Source の作成
+1. Setting Geniee Ad Source
 
-    Geniee管理画面より、iAd 広告配信用の Ad Source を作成します。  
-    Ad Source に Tag の情報を設定します。  
-    Tag 欄の入力内容：
+    Set AdSource to delivery Screen.iAd ads from Geniee Management Screen.
+    Write tag information in Ad Source.
+    Input contents of Tag column：
     ```html
     <!--geniee_sdk_tagtype_iad-->
     ```
 
-3. GNAdMediationIAdAdapterライブラリの追加
+3. Add GNAdMediationIAdAdapter Library
 
-    libAdsMediation/GNAdMediation/iAd下の `libGNAdMediationIAdAdapter.a` をプロジェクトに追加します。  
-    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
+    Add project to `libGNAdMediationIAdAdapter.a` under libAdsMediation/GNAdMediation/iAd.
+    Add link to project in accordance with this,「Build Phases」→「Link Binary With Libraries」.
 
 4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
 
