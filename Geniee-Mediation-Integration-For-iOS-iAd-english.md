@@ -26,7 +26,7 @@ iAd Adapter introduction of SDK required for the introduction is as follows.
     <!--geniee_sdk_tagtype_iad-->  
     ```
 
-3. Add GNAdMediationIAdAdapter Library
+3. Add GNAdMediationIAdAdapter Library  
     Add project to `libGNAdMediationIAdAdapter.a` under libAdsMediation/GNAdMediation/iAd.  
     Add link to project in accordance with this,「Build Phases」→「Link Binary With Libraries」.  
 
