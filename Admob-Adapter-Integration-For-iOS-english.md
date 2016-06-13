@@ -28,44 +28,44 @@ It have following function.
 
 o AdMob Adapter installation of SDK required for installation is as follows.
 
-1. Install AdMob SDK
+1. Setup AdMob SDK
   [AdMob SDK StartGuide](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/quick-start?hl=ja)
 
 2. Implementation of AdMob SDK banner ads  
-  [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/banner?hl=ja)
+  [Implementation of AdMob SDK banner ads](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/banner?hl=ja)
 
 3. Install Geniee SDK
   [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## AdMob SDK 経由 Geniee 広告配信の実装
+## Implementation of Geniee Ads Delivery via AdMob SDK
 
-1. AdMob メディエーションの設定
+1. Setting AdMob Mediation
 
-    AdMob管理画面より、AdMob メディエーションを設定します。  
-    詳細手順：[AdMob メディエーションの設定](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
+    Set AdMob Mediation from AdMob-ManagementScreen.
+    How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=ja&rd=1)
 
-2. ADMOB メディエーションにカスタム イベントの作成
+2. Make custom events in AdMob Mediation
 
-    AdMob管理画面より、カスタム イベントを作成します。  
-    カスタム イベントに Adapter の情報を設定します。  
-    詳細手順：[カスタム イベントの作成](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
+    You make custom events from AdMob-ManagementScreen.  
+    You set Adapter Information to custom events.  
+    Detail operation：[Make custom events](https://support.google.com/admob/answer/3083407?hl=ja&ref_topic=3063091)
 
-    - Label : 広告ネットワーク識別名前、任意設定可能。例：Geniee
+    - Label : Ad network identification name, any setting possible. Example：Geniee
     - Class Name : `GNAdMediationAdapter`
-    - Parameter : GenieeのAppID,ログ出力フラグ　（カンマ区切り、「,ログ出力フラグ」の部分が省略可能です）
+    - Parameter : GenieeのAppID,Log output flag　(A comma-separated and part of ",Log output flag" is optional)
 
-3. GNAdMediationAdapterライブラリの追加
+3. Add GNAdMediationAdapter library
 
-    libAdsMediation/GNAdAdMobAdapter下の `libGNAdMediationAdapter-(version_number).a` をプロジェクトに追加します。  
-    追加には、プロジェクトの「Build Phases」→「Link Binary With Libraries」にリンク追加します。
+    Add `libGNAdMediationAdapter-(version_number).a` under libAdsMediation/GNAdAdMobAdapter to project.  
+    Add link to project's 「Build Phases」→「Link Binary With Libraries」  
 
-4. ビルド設定の「Other Linker Flags」に `-ObjC` の指定
+4. Select `-ObjC` in "Other Linker Flags" of BuildSetting.
 
-    アプリのターゲットのビルド設定にある「Other Linker Flags」に `-ObjC` を追加します。
+    Add `-ObjC` to "Other Linker Flags" in App target's build-setting.
 
-## AdMob SDK バナー広告の実装例
+## Example Implementation for AdMob SDK banner ads
 
-- AdMob SDK バナー広告の実装より、メディエーションの広告を配信できます。
+- It is possible to deliver Mediation-Ads by implementation AdMob SDK banner ads.  
     ```objc
     //  MyViewController.h
 
