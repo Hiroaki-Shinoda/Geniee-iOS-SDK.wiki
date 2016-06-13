@@ -48,7 +48,7 @@ o AdMob Adapter installation of SDK required for installation is as follows.
 
     You make custom events from AdMob-ManagementScreen.  
     You set Adapter Information to custom events.  
-    Detail operation：[Make custom events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091
+    Detail operation：[Make custom events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091)
 
     - Label : Ad network identification name, any setting possible. Example：Geniee
     - Class Name : `GNAdMediationAdapter`
