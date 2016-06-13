@@ -15,27 +15,27 @@ It have following function.
   320x100  
   300x250  
 
-- 広告のリフレッシュ  
-  AdMobで設定したリフレッシュ秒数に従って広告がリフレッシュされます。
+- Refresh Ads  
+  Refresh ads according to refresh-seconds setting in AdMob.
 
-- 広告の操作方法  
-  広告をタップすることにより、広告リンク先に遷移します。
+- How to operate Ads  
+  Tapped Ads, move to Ad's link forward.
 
-- 広告のリンク先の起動方法  
-  デフォルトブラウザアプリで起動します。
+- Start how to Ad's link forward.  
+  Start from Default Browser App.
 
-## 実装準備
+## Setup to Install
 
-AdMob Adapter 導入に必要な SDK の導入は次の通りです。
+o AdMob Adapter installation of SDK required for installation is as follows.
 
-1. AdMob SDK の導入  
-  [AdMob SDK スタートガイド](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/quick-start?hl=ja)
+1. Install AdMob SDK
+  [AdMob SDK StartGuide](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/quick-start?hl=ja)
 
-2. AdMob SDK バナー広告の実装  
+2. Implementation of AdMob SDK banner ads  
   [AdMob SDK バナー広告の実装](https://developers.google.com/mobile-ads-sdk/docs/admob/ios/banner?hl=ja)
 
-3. Geniee SDK の導入  
-  [Geniee SDK スタートガイド](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+3. Install Geniee SDK
+  [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## AdMob SDK 経由 Geniee 広告配信の実装
 
