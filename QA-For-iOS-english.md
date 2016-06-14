@@ -20,35 +20,39 @@ A: If you want to know about kind of argument, please see the document [setting 
 
 ---
 
-Q: AdsZone of 320x100 size has been displayed shifted to upper position on Screen. What do I need to do?
+Q: AdsZone of 320x100 size has been displayed shifted to upper position on Screen.  
+   What do I need to do?
 
 A: It is necessary to set `GNAdSizeTypeW320H100` to `adSizeType` parameters that are in SDK implementation source.
 
 ---
 
-Q: `Undefined _OBJC_CLASS_$_ASIdentifierManager`のビルドエラーがあります。
+Q: There is a `Undefined _OBJC_CLASS _ $ _ ASIdentifierManager` build errors.  
+   What I do ?
 
-A: Xcodeプロジェクトに`AdSupport.framework`フレームワークを追加お願いします。
-
----
-
-Q: SDK は、64 bitをサポートできますか。
-
-A: はい、32 bit / 64 bit 両方ををサポートできます。
+A: Please add `AdSupport.framework` framework to Xcode project.
 
 ---
 
-Q: SDK は、swift言語をサポートできますか。
+Q: Does SDK supports the 64 bit?
 
-A: はい、Objective-C bridging headerを使用することで、swift言語をサポートできます。
+A: Yes, SDK support both 32 bit / 64 bit.
 
 ---
 
-Q: 広告が表示されません。
+Q: Does SDK support Swift language?
 
-A: 以下を確認していただくようお願いします。
-  - SDKに配信用`APP_ID`を設定していますか。
-  - `APP_ID`のゾーンにアドソースが登録されていますか。
-  - 登録したアドソースの「配信状況」は、「配信中」になっていますか。
-  - Debugログ出力を設定した上で、ログには、エラーが発生していますか。
-  - 解決できない場合、媒体営業担当までお問い合わせお願いします。（media@geniee.co.jp）
+A: Yes, by using the Objective-C bridging header, SDK can support Swift language.
+
+---
+
+Q: I have a trouble, ads does not display on Screen.
+
+A: I ask you to confirm under following.  
+
+- Do you confirm setting `APP_ID` for ads delivery to SDK?
+- Is it registered AdSource to `APP_ID` zone? 
+- Is Delivery status of AdSource registered "Delivery Now"?
+- You saw debug log outputted, and then do you check error in output logs? 
+
+- If you can not resolve even it on confirmation of the above, please contact our media sales representative.（media@geniee.co.jp）
