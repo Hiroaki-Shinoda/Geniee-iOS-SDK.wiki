@@ -55,4 +55,5 @@ A: I ask you to confirm under following.
 - Is Delivery status of AdSource registered "Delivery Now"?  
 - You saw debug log outputted, and then do you check error in output logs? 
 
-  If you can not resolve even it on confirmation of the above, please contact our media sales representative.   (media@geniee.co.jp)
+If you can not resolve even it on confirmation of the above,  
+please contact our media sales representative. (media@geniee.co.jp)
