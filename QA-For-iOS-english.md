@@ -1,16 +1,16 @@
-## よくある質問(Ｑ＆Ａ)
+## Frequently Asked Questions (Q&A)
 
-Q: 「ARC」を使わないタイプの SDK はありますか。
+Q: Is there a type of SDK that does not use "ARC".
 
-A: 非ARCプロジェクトにARCを有効にすることで、ARCのSDKを正しくリンクできます。
-    [ARC有効の設定手順](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)  
-    また、ARC有効の設定は、他の非ARCのライブラリに影響を及ばすことはありません。
+A: By enabling the ARC to a non-ARC project, you can correctly link SDK of the ARC.  
+     [ARC Enable configuration steps](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)  
+     In addition, ARC enabled setting will never be short of an impact on the library of other non-ARC.
 
 ---
 
-Q: SDKに設定する`APP_ID`は、どのようなIDですか。
+Q: APP_ID to be set in the SDK What kind of ID do.
 
-A: Geniee 側から発行した枠の管理用IDです。
+A: It is management for the ID issued by AdsDeliveryZone from Geniee.
 
 ---
 
