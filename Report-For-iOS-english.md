@@ -13,4 +13,4 @@
  - Capture Screen  
 
 ### Email Contact  
-媒体営業担当までお問い合わせお願いします。（media@geniee.co.jp）
+please contact our media sales representative. (media@geniee.co.jp)
