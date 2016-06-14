@@ -1,17 +1,16 @@
-## バグ報告と改善要望
+## Bug reports and requests for improvement
 
-### バグ報告と改善要望のルール
+### Rule of Bug reports and improvement
 
-- バグ報告について、わかる範囲でご記入願いします。
- - App ID ( [App IDの取得](Get-AppID) を参考)
- - 発生日時
- - トラブル内容
- - SDKバージョン
- - 対象端末
- - OSバージョン
- - ログ
- - スクリーンショット
+- About bug report, please fill out as much as possible.  
+ - App ID (Refer [Get AppID](Get-AppID))  
+ - Date and time when trouble occured  
+ - About trouble  
+ - SDK Verdsion  
+ - Target Devices  
+ - OS Version  
+ - Logs  
+ - Capture Screen  
 
-### メールお問い合わせ先
-
+### Email Contact  
 媒体営業担当までお問い合わせお願いします。（media@geniee.co.jp）
