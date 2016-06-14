@@ -50,9 +50,9 @@ Q: I have a trouble, ads does not display on Screen.
 
 A: I ask you to confirm under following.  
 
-- Do you confirm setting `APP_ID` for ads delivery to SDK?
-- Is it registered AdSource to `APP_ID` zone? 
-- Is Delivery status of AdSource registered "Delivery Now"?
+- Do you confirm setting `APP_ID` for ads delivery to SDK?  
+- Is it registered AdSource to `APP_ID` zone?  
+- Is Delivery status of AdSource registered "Delivery Now"?  
 - You saw debug log outputted, and then do you check error in output logs? 
 
-- If you can not resolve even it on confirmation of the above, please contact our media sales representative.（media@geniee.co.jp）
+  If you can not resolve even it on confirmation of the above, please contact our media sales representative.   (media@geniee.co.jp)
