@@ -19,7 +19,7 @@ If it is not registered,please register AdsZone according to the "Manual for Med
 
 ## Login ManagementScreen
 
-![image](images/admin-login.png)
+![image](images/login_screen.png)
 
 ## Go to Zone List Screen
 
