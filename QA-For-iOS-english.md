@@ -14,15 +14,15 @@ A: It is management for the ID issued by AdsDeliveryZone from Geniee.
 
 ---
 
-Q: SDKに設定する`adSizeType`引数の種類の意味を教えてお願いします。
+Q: Can you tell us the meaning of the type of set to SDK `adSizeType` argument?
 
-A: 引数の種類について、[広告サイズタイプの設定](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Banner-Integration-For-iOS)を参照お願いします。
+A: If you want to know about kind of argument, please see the document [setting of ad size type].
 
 ---
 
-Q: 320x100サイズの広告枠が上方部にずれて掲載されています。
+Q: AdsZone of 320x100 size has been displayed shifted to upper position on Screen. What do I need to do?
 
-A: SDK の実装ソースの`adSizeType`パラメータに`GNAdSizeTypeW320H100`を設定お願いします。
+A: It is necessary to set `GNAdSizeTypeW320H100` to `adSizeType` parameters that are in SDK implementation source.
 
 ---
 
