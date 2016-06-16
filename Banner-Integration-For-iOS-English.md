@@ -367,7 +367,7 @@ The number of elements in the array `gridView`：
     }
     ```
 
-### Reder Advertisements
+### Render Advertisements
 
 Render acquired multiple ads
 - In order to Ad Rendering, it must be specifying display area size and ad size.
