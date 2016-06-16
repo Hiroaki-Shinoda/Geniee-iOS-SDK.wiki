@@ -100,19 +100,20 @@ It enable to use AdSize of 300x250.
 
 ## Interstitial ads load
 
-Load interstitial ad display tags from Ad server.
-`GNInterstitial` is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.
-- If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.
+Load interstitial ad display tags from Ad server.  
+`GNInterstitial` is preloaded before display,  
+it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+- If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.  
 - If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.
 
     ```objc
     [_interstitial load];
     ```
 
-## Display of interstitial ads
+## Display Interstitial Ads
 
-When you are ready to display interstitial ads, you must check whether the ready before displaying.
-- In the following example, explain how to display interstitial at the time of the screen transition.
+When you are ready to display interstitial ads, you must check whether the ready before displaying.  
+- In the following example, explain how to display interstitial at the time of the screen transition.  
 
     ```objc
     - (void)showEventFunc
@@ -125,9 +126,9 @@ When you are ready to display interstitial ads, you must check whether the ready
 
     - Parameter `self`：Variable of the current screen ViewController
 
-## Background transparency of interstitial ads
-- From the management screen, and set the background transparency of the advertisement.
-- If you do not become transparent even to set the background transparency, add following code before ad display.
+## Background transparency of interstitial ads  
+- From the management screen, and set the background transparency of the advertisement.  
+- If you do not become transparent even to set the background transparency, add following code before ad display.  
     ```objc
     UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
     rootViewController.modalPresentationStyle = UIModalPresentationCurrentContext;
@@ -169,14 +170,14 @@ Display of new interstitial ad, you will need to display after re-loading ad.
 
 ## About using iOS SDK from Swift
 
-You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
-- Add `<ProjectName>-Bridging-Header.h` file to project.
-- Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
+You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.  
+- Add `<ProjectName>-Bridging-Header.h` file to project.  
+- Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.  
 
     ```objc
     #import <GNAdSDK/GNInterstitial.h>
     ````
-- Set file name in the "Build Settings" in project.
-In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
+- Set file name in the "Build Settings" in project.  
+In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to  
 「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
