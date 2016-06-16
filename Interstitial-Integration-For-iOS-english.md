@@ -1,15 +1,16 @@
 # Implementation of Interstitial Ads
 
-Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll, such as the level reading of the game, will be displayed at the time of screen switching apps.
+Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll,   such as the level reading of the game, will be displayed at the time of screen switching apps.
 
-## Ready for Implementation
-Implementation preparation of interstitial ads, from the following Start Guide, you will need to install the Geniee SDK to the project.
+## Ready for Implementation  
+Implementation preparation of interstitial ads, from the following Start Guide,  
+you will need to install the Geniee SDK to the project.  
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
 ## Class and protocol
 iOS interstitial ad delivery use the following class.
 
-- GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display
+- GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display  
 - GNInterstitialDelegate   Interstitial cycle event processing protocol
 
 ## Initialize Interstitial Ads
