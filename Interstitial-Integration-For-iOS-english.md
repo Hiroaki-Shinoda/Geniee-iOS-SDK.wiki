@@ -93,7 +93,7 @@ You sets instance variables employing `GNInterstitialDelegate` protocol.
     @end
     ```
 
-## Size of the interstitial ads
+## Size of Interstitial Ads
 
 It enable to use AdSize of 300x250.
 
