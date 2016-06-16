@@ -115,7 +115,7 @@ It can deploy as Icon-based advertising and in-line advertising from Advertising
 - Banner-based advertising : GNAdSizeTypeSmall、GNAdSizeTypeTall、GNAdSizeTypeW320H100
 - Icon-based advertising   : GNAdSizeTypeW57H57、GNAdSizeTypeW76H76
 
-    |  The definition of adSizeType  |  The meaning of the definition  |
+    |  The definition of adSizeType  |  The meaning of definition  |
     |------------------------|--------------------------|
     GNAdSizeTypeSmall | 320x50
     GNAdSizeTypeTall | 300x250
@@ -125,12 +125,11 @@ It can deploy as Icon-based advertising and in-line advertising from Advertising
 
 ### Banner Rotation (refresh)
 
-
-From the management screen, you can set the banner rotation (refresh).
-If you set, automatically refreshed with ads interval specified number of seconds (30 to 120).
-If you want to stop the refresh, it is possible with either the following methods.
-- From the management screen, and disable the "Enable banner rotation".
-- Call the `stopAdLoop` function.
+From the management screen, you can set the banner rotation (refresh).  
+If you set, automatically refreshed with ads interval specified number of seconds (30 to 120).  
+If you want to stop the refresh, it is possible with either the following methods.  
+- From the management screen, and disable "Enable banner rotation".  
+- Call `stopAdLoop` function.  
 
     ```objc
     - (void)dealloc
@@ -142,7 +141,7 @@ If you want to stop the refresh, it is possible with either the following method
 
 ### `GNAdViewDelegate` protocol
 
-- Call back function implementation of `GNAdViewDelegate`, you will receive the advertisement processing cycle events.
+- Implement CallBack function of `GNAdViewDelegate`, you will receive the advertisement processing cycle events.
     ```objc
     @protocol GNAdViewDelegate <NSObject>
 
@@ -174,11 +173,12 @@ If you want to stop the refresh, it is possible with either the following method
 
 ### Control of screen transition of the landing page
 
-Landing page of the ad, to start an external browser by default.
-Call back function implementation of `GNAdViewDelegate`, it is possible to start in-app browser with the URL of the landing page.
-In addition, by the return value of the function, and control that you do not launch an external browser.  
-- YES → Start the external browser.
-- NO  → Don't start the external browser.
+Landing page of the ad, to start an external browser by default.  
+CallBack function implementation of `GNAdViewDelegate`,  
+it is possible to start in-app browser with URL of the landing page.  
+In addition, by the return value of function, and control that you do not launch an external browser.  
+- YES → Start external browser.  
+- NO  → Don't start external browser.
 
     ```objc
     /**
@@ -202,8 +202,8 @@ Expansion and contraction of the advertising display area.
         _adView.delegate = self;
         _adView.rootViewController = self;
         [self.view addSubview:_adView];
-        // 320x50バナー広告の拡大
-        // frame:表示領域 adSize:管理画面で設定した広告サイズ
+        // Expansion of 320x50 banner ad
+        // frame:Display area ,adSize:Set in management screen ad sizes
         [_adView showBannerWithFrame:CGRectMake(0, 20, 375, 58)
                                      adSize:CGSizeMake(320, 50)];
         [_adView startAdLoop];
