@@ -40,8 +40,8 @@ iOS interstitial ad delivery use the following class.
     ```
 YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
-5. Set delegate of `GNInterstitial`.
-Interstitial ads processing cycle event, it will be notified via the delegate. 
+5. Set delegate of `GNInterstitial`.  
+Interstitial ads processing cycle event, it will be notified via the delegate.  
 You sets instance variables employing `GNInterstitialDelegate` protocol.
     ```objc
     _interstitial.delegate = self;
