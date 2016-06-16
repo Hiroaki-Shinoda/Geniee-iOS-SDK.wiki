@@ -29,12 +29,12 @@ iOS interstitial ad delivery use the following class.
     }
     ```
 
-3. Declare a variable of `GNInterstitial`.
+3. Declare the variable of `GNInterstitial`.
     ```objc
     GNInterstitial *_interstitial;
     ```
 
-4. Initializes an instance of `GNInterstitial`.
+4. Initialize the instance of `GNInterstitial`.
     ```objc
     _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
