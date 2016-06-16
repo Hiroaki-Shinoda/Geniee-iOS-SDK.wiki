@@ -263,15 +263,16 @@ Simultaneous acquisition of multiple ads, and implemented in the following metho
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
-- Of advertising to deduplication multiple frames simultaneous acquisition, please uncheck the "whether to use banner rotation" of each frame in the management screen.
+- If you want to exclude ads duplicate when you get multiple AdsZones of advertising at the same time,  
+  please uncheck "whether to use banner rotation" each AdZones in the management screen.
 
-### Class and protocol
-Ad simultaneous acquisition iOS multiple frames, use the following class.
-- GNAdViewRequest → Acquisition class multiple frame of the ads in an asynchronous
-- GNAdView → Advertising class displays
-- GNAdViewRequestDelegate → Use protocol to receive the advertising load the results
+### Class and protocol  
+Ad simultaneous acquisition iOS multiple AdZones, use the following class.  
+- GNAdViewRequest → Acquisition class multiple AdZones of the ads in asynchronous  
+- GNAdView → Advertising class displays  
+- GNAdViewRequestDelegate → Use protocol to receive the advertising load results  
 
-### Get Multiple frame of Ads
+### Get Multiple AdZones of Ads
 
 1. Import `GNAdViewRequest.h` and `GNAdView.h`
     ```objc
@@ -286,38 +287,38 @@ Ad simultaneous acquisition iOS multiple frames, use the following class.
     }
     ```
 
-3. Declare `GNNativeAdRequest`'s variable
+3. Declare the variable of `GNNativeAdRequest`
     ```objc
     GNAdViewRequest *_adViewRequest;
     ```
 
-4. Initializes `GNNativeAdRequest`'s instance
+4. Initializes the instance of `GNNativeAdRequest`
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
 5. Set the delegate of `GNAdViewRequestDelegate`
-The results of the multiple ad load event, you will be notified via the delegate.  
+The results of multiple ads load event, you will be notified via the delegate.  
 Set the instance variable implements `GNAdViewRequestDelegate` protocol.
     ```objc
     _adViewRequest.delegate = self;
     ```
 
-6. Load the acquisition of multiple ad.
+6. Load the acquisition of multiple ads
     ```objc
     [_adViewRequest loadAds];
     ```
 
-7. Implementation `GNAdViewRequestDelegate` protocol
-Implement call back function of `GNAdViewRequestDelegate`, you will receive the results of the native ad load event.  
+7. Implementation of `GNAdViewRequestDelegate` protocol  
+Implement CallBack function of `GNAdViewRequestDelegate`, you will receive the results of native ad load event.  
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-Received Advertisement `GNAdView` is passed in `gnAdViews` argument of the array.
-The distribution processing of multiple Ads, done in `GNAdView` of `AppID` information. 
-The number of elements in the array `gridView`：
-    - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID
+Received Advertisement `GNAdView` is passed in `gnAdViews` argument of the array.  
+The distribution processing of multiple Ads, done in `AppID` information of `GNAdView`.  
+The number of elements in the array `gridView`：  
+    - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID  
     - In case of multi `GNAdViewRequest`,when you initialize, specify multi App_ID
 
 8. When you release the instance of `GNAdViewRequest`, and set the delegate to `nil`.
@@ -369,15 +370,16 @@ The number of elements in the array `gridView`：
 
 ### Render Advertisements
 
-Render acquired multiple ads
+Render acquired multiple ads  
 - In order to Ad Rendering, it must be specifying display area size and ad size.
+
     ```objc
     - (void)showBannerWithFrame:(CGRect)frame adSize:(CGSize)adSize;
     ```
-- frame  → Display area size, area size to display ads in App
-- adSize → Ad size, ad size that you specified when frame registered in the management screen
+- frame  → Display area size, area size to display ads in App  
+- adSize → Ad size, ad size that you specified when AdZone registered in the management screen
 
-Example Rendering implementation
+Example Rendering implementation  
 - Example implementation of UITableViewController：
     ```objc
     - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
@@ -418,22 +420,23 @@ Example Rendering implementation
 
 ### Ad impressions report
 
-Impression of generation timing
-- Advertising of rendering both, will be reported automatically impression is generated.
-- For impressions already been reported of advertising, it can not be reported again.
-- New advertising display, re-acquire the advertisement (or refresh) is required.
+Impression of generation timing  
+- Advertising of rendering both, will be reported automatically impression is generated.  
+- For impressions already been reported of advertising, it can not be reported again.  
+- New advertising display, re-acquire the advertisement (or refresh) is required.  
 
 ### Ad click tracking
 
-- When Ads is clicked, to start the landing page of advertising in an external browser.
-- Automatically counts the number of times the ad click.。
+- When Ads is clicked, to start the landing page of advertising in an external browser.  
+- Automatically counts the number of times the ad click.  
 
 ### Control of screen transition of the landing page
 
-Landing page of the ad, start an external browser by default.
-Call back function implementation of `GNAdViewRequestDelegate`, it is possible to start in-app browser with the URL of the landing page.
-In addition, by the return value of the function, and control that you do not launch an external browser.
-- YES → Start the external browser
+Landing page of the ad, start an external browser by default.  
+CallBack function implementation of `GNAdViewRequestDelegate`,  
+it is possible to start in-app browser with the URL of the landing page.  
+In addition, by the return value of the function, and control that you do not launch an external browser.  
+- YES → Start the external browser  
 - NO  → Don't start the external browser
 
     ```objc
@@ -455,7 +458,7 @@ In addition, by the return value of the function, and control that you do not la
     }
     ```
 
-- Receive acquisition result in the callback function of `GNAdViewRequestDelegate`.
+- Receive acquisition result in CallBack function of `GNAdViewRequestDelegate`.
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
