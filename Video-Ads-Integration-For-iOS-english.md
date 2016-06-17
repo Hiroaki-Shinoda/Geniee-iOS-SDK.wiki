@@ -1,15 +1,17 @@
 ### Implementation of Video Ads
 
-Video ads are as well as interstitial ads, full-screen advertising, start-up of the application, video of pre-roll, such as level reading of the game, will be displayed at the time of screen switching apps.
+Video ads are as well as interstitial ads, full-screen advertising,  
+start-up of the application, video of pre-roll, such as level reading of the game,  
+will be displayed at the time of screen switching apps.
 
-## Ready for Implementation
-Implementation preparation of video ads following Start guide,
-it is necessary to install a Geniee SDK to the project. 
+## Ready for Implementation  
+Implementation preparation of video ads following Start guide,  
+it is necessary to install a Geniee SDK to the project.  
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
 
-## Class and protocol
-iOS video ad delivery use this following class.
-- GNAdVideo   Asynchronous retrieve the video ads, the class for display
+## Class and protocol  
+iOS video ad delivery use this following class.  
+- GNAdVideo   Asynchronous retrieve the video ads, the class for display  
 - GNAdVideoDelegate   Interstitial cycle event processing protocol
 
 ## Initialization of video ads
