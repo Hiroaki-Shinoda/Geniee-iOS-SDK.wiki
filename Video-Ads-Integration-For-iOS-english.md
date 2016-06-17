@@ -12,7 +12,7 @@ it is necessary to install a Geniee SDK to the project.
 ## Class and protocol  
 iOS video ad delivery use this following class.  
 - GNAdVideo   Asynchronous retrieve the video ads, the class for display  
-- GNAdVideoDelegate   Interstitial cycle event processing protocol
+- GNAdVideoDelegate   Interstitial cycle event processing protocol  
 
 ## Initialization of video ads
 
@@ -30,20 +30,20 @@ iOS video ad delivery use this following class.
     }
     ```
 
-3. Declare a variable of `GNAdVideo`.
+3. Declare the variable of `GNAdVideo`.
     ```objc
     GNAdVideo *_videoAd;
     ```
 
-4. Initializes an instance of `GNAdVideo`.
+4. Initializes the instance of `GNAdVideo`.
     ```objc
     _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
     ```
 YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
-5. Set the delegate of `GNAdVideo`. 
-Video ad processing cycle events will be notified via delegate.
-Set `GNAdVideoDelegate` the instance variable adopted protocol.
+5. Set the delegate of `GNAdVideo`.  
+ - Video ad processing cycle events will be notified via delegate.  
+ - Set `GNAdVideoDelegate` the instance variable adopted protocol.  
     ```objc
     _videoAd.delegate = self;
     ```
@@ -94,21 +94,21 @@ Set `GNAdVideoDelegate` the instance variable adopted protocol.
     @end
     ```
 
-## Video ads load
+## Load Video Ads
 
-Load the video ad display for the tag from Ad server.
-GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.
-- If it success to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.
-- If it fail to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.
+Load video ads display for the tag from Ad server.  
+GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+- If it success to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.  
+- If it fail to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.  
 
     ```objc
     [_videoAd load];
     ```
 
-## Display of video ads
+## Display Video Ads
 
-When you are ready to display video ads, you must see if you are ready before displaying.
-- In the following example, to display the video ads at the time of the screen transition.
+When you are ready to display video ads, you must see if you are ready before displaying.  
+- In the following example, to display the video ads at the time of the screen transition.  
 
     ```objc
     - (void)showEventFunc
@@ -119,16 +119,15 @@ When you are ready to display video ads, you must see if you are ready before di
     }
     ```
 
-    - Parameter `self`：Variable of ViewController of the current screen
+    - Parameter`self`：Variable of ViewController of the current screen
 
-## Update of video ads
+## Update Video Ads  
+Display of new video ad, you will need to display to re-load ads.
 
-Display of new video ad, you will need to display to re-load the ad.
+## Set Alternative Interstitial Ads
 
-## Set of alternative interstitial ads
-
-- Video ad when there is no stock or acquisition failure, you can display an alternative interstitial ads.
-- Setting of alternative interstitial ads, set management ID of interstitial placements.
+- Video ad when there is no stock or acquisition failure, you can display alternative interstitial ads.  
+- Setting of alternative interstitial ads, set management ID of interstitial AdZone.  
 
     ```objc
     [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
@@ -136,19 +135,19 @@ Display of new video ad, you will need to display to re-load the ad.
 
 ## GNAdVideoDelegate protocol
 
-- Call back function implementation of `GNAdVideoDelegate`, you will receive the advertisement processing cycle events.
+- Implement CallBack function of `GNAdVideoDelegate`, you will receive advertisement processing cycle events.  
 
     ```objc
     @protocol GNAdVideoDelegate <NSObject>
 
     @required
 
-    /// It will be sent when the reading of the advertising data has been completed.
+    /// It will be sent when the reading of advertising data has been completed.
     - (void)onGNAdVideoReceiveSetting;
 
     @optional
 
-    /// It will be sent to when that failed to read the ad in the cause such as a network error.
+    /// It will be sent to when that failed to read Ad in the cause such as a network error.
     - (void)onGNAdVideoFailedToReceiveSetting;
 
     /// Video ad screen will be sent immediately after that is closed.
