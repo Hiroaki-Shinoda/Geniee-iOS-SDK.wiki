@@ -52,7 +52,7 @@ o AdMob Adapter installation of SDK required for installation is as follows.
 
     - Label : Ad network identification name, any setting possible. Example：Geniee
     - Class Name : `GNAdMediationAdapter`
-    - Parameter : GenieeのAppID,Log output flag　(A comma-separated and part of ",Log output flag" is optional)
+    - Parameter : Geniee AppID,Log output flag (A comma-separated and part of ",Log output flag" is optional)
 
 3. Add GNAdMediationAdapter library
 
