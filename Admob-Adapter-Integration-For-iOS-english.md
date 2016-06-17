@@ -1,4 +1,4 @@
-## Delivery AdMob SDK via Geniee Ads
+## Geniee ad delivery via AdMob SDK
 
 You can deliver Geniee Ads from AdMob SDK, use AdMob-Mediation-Adapter.
 
