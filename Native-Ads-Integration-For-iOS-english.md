@@ -1,9 +1,9 @@
-## Native Ads Integration For iOS
+## Native Ads Integration For iOS  
 - In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
 - Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.  
 - Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
-## Preparation Integration
+## Preparation Integration  
 Preparation Integration for Native Ads, please look at [Install iOS SDK] below :
 
 [Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
@@ -240,9 +240,9 @@ And it is also possible to control the activation of an external browser by the 
     - (BOOL)shouldStartExternalBrowserWithClick:(GNNativeAd *)nativeAd landingURL:(NSString *)landingURL;
     ```
 
-## Re-request Native Ad
+## Re-acquisition Native Ad
 
-- It is neccesary to re-request native ads to display new advertismsent.
+- It is neccesary to re-acquisition native ads to display new advertismsent.
 
     ```objc
     [_nativeAdRequest loadAds];
@@ -265,8 +265,8 @@ And it is also possible to control the activation of an external browser by the 
 
 ## Integration Ads SDK in Swift
 
-It is neccesary to write an import statetment in header files to Objective-C bridging header file,
-when it utilized iOS SDK (Objective-C) class from Swift.
+It is neccesary to write an import statetment in header files to Objective-C bridging header file,  
+when it utilized iOS SDK (Objective-C) class from Swift.  
 - Add `<name of project>-Bridging-Header.h` file to project.
 - Add import in `<name of project>-Bridging-Header.h` file.
 
