@@ -1,23 +1,22 @@
 ## Native Ads Integration For iOS
-- In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.
-- Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.
-- Ads SDK processes Ad impressions , Ad clicks of tracking.
+- In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
+- Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.  
+- Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
-## Preparation
+## Preparation Integration
 Preparation Integration for Native Ads, please look at [Install iOS SDK] below :
 
 [Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
-Class for iOS Native Ad
+Class for iOS Native Ad  
 - GNNativeAdRequest : Class to Request Native Ad with asynchronous
 - GNNativeAd : Class to provide information of Native Ad
 - GNNativeAdRequestDelegate : Protocol to receive loading event of Native Ad
 
-## Request Native Ad
+## Getting Native Ads
 
-0. Add `GNAdSDK.framework` to your project.  
-[Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
+0. Add `GNAdSDK.framework` to your project. [Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNNativeAdRequest.h`, `GNNativeAd.h`
     ```objc
@@ -54,17 +53,17 @@ Set the instance of `GNNativeAdRequestDelegate` to this delegate.
     [_nativeAdRequest loadAds];
     ```
 
-7. Implement `GNNativeAdRequestDelegate` Protocol
-Implement callback function of `GNNativeAdRequestDelegate` to receive the result of native ad loading event.
+7. Implement `GNNativeAdRequestDelegate` Protocol  
+Implement CallBack function of `GNNativeAdRequestDelegate` to receive the result of native ad loading event.  
     ```objc
     - (void)nativeAdRequestDidReceiveAds:(NSArray*)nativeAds;
     - (void)nativeAdRequest:(GNNativeAdRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-Received native ads is return by an array of `GNNativeAd` arguments.
-You can use the `zoneID` field of `GNNativeAd` to determine which ad has been received.
-The number of elements in the array `GNNativeAd` :
-    - one : Set up one APP_ID when Initialize `GNNativeAdRequest`
-    - Multiple : Set up Multiple APP_ID when Initialize `GNNativeAdRequest`
+Received native ads is return by an array of `GNNativeAd` arguments.  
+You can use the `zoneID` field of `GNNativeAd` to determine which ad has been received.  
+The number of elements in the array `GNNativeAd` :  
+    - one : Select one APP_ID when Initialize `GNNativeAdRequest`  
+    - Multiple : Select Multiple APP_ID when Initialize `GNNativeAdRequest`  
 
 8. Set up delegate to nil, when instance of `GNNativeAdRequest` is released.
     ```objc
@@ -113,11 +112,12 @@ The number of elements in the array `GNNativeAd` :
     }
     ```
 
-## Get multiple Ad at the same time
+## Get Ads in multiple AdZones at the same time  
 
-- You can set up multiple APP_ID to get multiple ad at the same time.
-- It is possible to get maximze 10 Ads at the same time.
-- Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.
+- In order to get the multiple AdZones of advertising at the same time,  
+  you need to initialize the instance by specifying APPID of multiple AdZones.
+- It is possible to get maximze 10 Ads at the same time.  
+- Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
 
     ```objc
     _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
@@ -125,18 +125,18 @@ The number of elements in the array `GNNativeAd` :
 
 ## Rendering Native Ad
 
-You need to render Native Ad based on information of received data
-- The type of information data reffer to `GNNativeAd.h` class
+You need to render Native Ad based on information of received data.  
+- The type of information data refers `GNNativeAd.h` class
 - If the information data (NSString type) is not set , it will be `nil`
 - If the information data (int, double type) is not set , it will be `0`
 
-    |  Name       |   Type   |  Data               |
+    |  Name       |   Type   |     Data     |
     |-----------------|-------|--------------------------|
-    zoneID | NSString | ID for zone in Geniee
+    zoneID | NSString | ID for AdZone in Geniee
     advertiser | NSString | Name of client
     title | NSString | Title of feed advertisement
     description | NSString | description of advertisment
-    cta | NSString | text for call to action
+    cta | NSString | text for "call to action"
     icon_aspectRatio | double | Aspect ratio of icon image
     icon_url | NSString | URL of icon image
     icon_height | int | heigh of icon
@@ -145,11 +145,11 @@ You need to render Native Ad based on information of received data
     screenshots_url | NSString | URL of screenshot image
     screenshots_height | int | heigh of screenshot image
     screenshots_width | int | width of screenshot image
-    app_appName | NSString | Name of app
+    app_appName | NSString | Name of App
     app_appid | NSString | App ID(ios:number、Android:package)
     app_rating | double | Evaluation of App
-    app_storeURL | NSString | URL of app store
-    app_targetAge | NSString | Target age of app (e.g:ios App:rating)
+    app_storeURL | NSString | URL of App store
+    app_targetAge | NSString | Target age of App (e.g:ios App:rating)
 
 - e.g.:Implementation of UITableViewController :
 When Setting is information of native ad in dashboard below :
