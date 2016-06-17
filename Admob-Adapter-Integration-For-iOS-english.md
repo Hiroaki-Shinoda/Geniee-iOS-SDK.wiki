@@ -44,9 +44,9 @@ o AdMob Adapter installation of SDK required for installation is as follows.
     Set AdMob Mediation from AdMob-ManagementScreen.  
     How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=en&rd=1)
 
-2. Make custom events in AdMob Mediation
+2. Create custom events in AdMob Mediation
 
-    You make custom events from AdMob-ManagementScreen.  
+    You create custom events from AdMob-ManagementScreen.  
     You set Adapter Information to custom events.  
     How to Operate：[Make custom events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091)
 
