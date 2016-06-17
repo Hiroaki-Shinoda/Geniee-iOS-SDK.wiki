@@ -11,10 +11,10 @@ But, please do not output logs when you release application.
     _adView.GNAdlogPriority = GNLogPriorityInfo;
     ```
 
-- List setting logs output flag
+- Set list of log output flag
 
     |  logs output flag   |  Output level  |
     |---------------- |------------|
     GNLogPriorityInfo | Output All logs
-    GNLogPriorityWarn | Output WRAN and ERROR
+    GNLogPriorityWarn | Output "WRAN" and "ERROR"
     GNLogPriorityNone | Not Output logs
