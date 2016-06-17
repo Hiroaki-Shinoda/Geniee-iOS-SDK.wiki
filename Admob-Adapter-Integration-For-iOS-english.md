@@ -28,13 +28,13 @@ It have following these function.
 
 o AdMob Adapter installation of SDK required for installation is as follows.
 
-1. Setup AdMob SDK
+1. Introduction AdMob SDK
   [AdMob SDK StartGuide](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fquick-start%3Fhl%3Dja&edit-text=&authuser=0)
 
 2. Implementation of AdMob SDK banner ads  
   [Implementation of AdMob SDK banner ads](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fbanner%3Fhl%3Dja&edit-text=&authuser=0)
 
-3. Install Geniee SDK
+3. Introduction Geniee SDK
   [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Implementation of Geniee Ads Delivery via AdMob SDK
