@@ -26,8 +26,8 @@
 
 ## English
 
-#### Getting Started
-  - [[Install iOS SDK|Install-iOS-SDK-english]]
+*#### Getting Started
+*  - [[Install iOS SDK|Install-iOS-SDK-english]]
 
 #### Ads SDK Integration
   - [[Native Ads|Native-Ads-Integration-For-iOS-english]]
