@@ -1,4 +1,4 @@
-## Optimization of ad delivery
+## Optimization of Ad Delivery
 
 It realize optimal ad delivery to use IDFA and Position information, etc.  
 And we can maximize revenue your Ad-Zone.
@@ -11,7 +11,7 @@ And we can maximize revenue your Ad-Zone.
 - Restriction of using IDFA
     - Turn on the "Limit Ad Tracking" in user each terminal. Then IDFA is not used.
 
-## Use "GeoLocation" location information(option)
+## Use "GeoLocation" Location Information(OPTION)
 
 It is available SDK 1.4.0 or a later version.
 
