@@ -5,7 +5,7 @@ Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the a
 ## Ready for Implementation  
 Implementation preparation of interstitial ads, from the following Start Guide,  
 you will need to install the Geniee SDK to the project.  
-[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol
 iOS interstitial ad delivery use the following class.
@@ -15,7 +15,7 @@ iOS interstitial ad delivery use the following class.
 
 ## Initialize Interstitial Ads
 
-0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNInterstitial.h`.
     ```objc
@@ -136,7 +136,7 @@ When you are ready to display interstitial ads, you must check whether the ready
     [_interstitial show:self];
     ```
 
-## Update of interstitial ads
+## Update interstitial ads
 
 Display of new interstitial ad, you will need to display after re-loading ad.
 
