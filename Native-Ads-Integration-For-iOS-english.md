@@ -1,12 +1,12 @@
 ## Native Ads Integration For iOS  
 - In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
-- Therefore it is possible to delivery to advertisment in the original design, whatever you want to title, description text, icons etc.  
+- Therefore it is possible to delivery advertisment in the original design, whatever you want to title, description text, icons etc.  
 - Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
 ## Ready for Implementation
-Preparation Integration for Native Ads, please look at [Install iOS SDK] below :
-
-[Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
+Implementation preparation of Native Ads, please go from the following Start Guide.  
+You need to install Geniee SDK to project.  
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
 Class for iOS Native Ad  
@@ -16,7 +16,7 @@ Class for iOS Native Ad
 
 ## Getting Native Ad
 
-0. Add `GNAdSDK.framework` to your project. [Install iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
+0. Add `GNAdSDK.framework` to your project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNNativeAdRequest.h`, `GNNativeAd.h`
     ```objc
