@@ -171,9 +171,9 @@ If you want to stop the refresh, it is possible with either the following method
     @end
     ```
 
-### Control of screen transition of the landing page
+### Control of screen transition landing page
 
-Landing page of the ad, to start an external browser by default.  
+Landing page of Ads, to start an external browser by default.  
 CallBack function implementation of `GNAdViewDelegate`,  
 it is possible to start in-app browser with URL of the landing page.  
 In addition, by the return value of function, and control that you do not launch an external browser.  
