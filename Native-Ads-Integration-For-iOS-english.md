@@ -228,7 +228,7 @@ When Setting is information of native ad in dashboard below :
     }
     ```
 
-## Control screen transition of the landing page
+## Control of screen transition landing page
 
 Landing page of ads start in an external browser by default.
 It is possible to start in apps browser, when the callback function of `GNNativeAdRequestDelegate` is implemented
