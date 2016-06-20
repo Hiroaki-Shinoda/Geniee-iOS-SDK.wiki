@@ -5,19 +5,19 @@ This guide is explained that the way to install Ads SDK to ios application.
 Installation :
 
 1. Download Geniee iOS SDK  
-2. Adding the SDK to Xcode Project
+2. Add the SDK to Xcode Project
 
 ## Download Geniee iOS SDK  
 
 Download Geniee iOS SDK form the URL below:
 
-- **[iOS-Ads-SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
+- **[Geniee iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
-## Adding the SDK to Xcode Project
+## Add the SDK to Xcode Project
 
 1. Unzipping iOS Ads SDK
 
-2. Adding Ads SDK framework  
+2. Add Ads SDK framework  
 Right-click the project-icon in project explore in Xcode and add `GNAdSDK.framework` from [Add Files to.. ]
 ![image](images/add-sdk.png)
 
