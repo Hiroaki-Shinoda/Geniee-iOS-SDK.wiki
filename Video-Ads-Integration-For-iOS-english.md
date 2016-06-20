@@ -1,4 +1,4 @@
-### Implementation of Video Ads
+## Implementation of Video Ads
 
 Video ads are as well as interstitial ads, full-screen advertising,  
 start-up of the application, video of pre-roll, such as level reading of the game,  
