@@ -13,7 +13,7 @@ Download Geniee iOS SDK form the URL below:
 
 - **[iOS-Ads-SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
-## Adding the SDK to your Project
+## Adding the SDK to Xcode Project
 
 1. Unzipping iOS Ads SDK
 
@@ -21,7 +21,7 @@ Download Geniee iOS SDK form the URL below:
 Right-click the project-icon in project explore in Xcode and add `GNAdSDK.framework` from [Add Files to.. ]
 ![image](images/add-sdk.png)
 
-3. Adding Frameworks  
+3. Add Framework  
 You will need to add some optional and mandatory frameworks to your Xcode project for the SDK to work correctly.
 Open the project setting and choose [Build Phases]->[Link Binary With Libraries] and add frameworks below:
     - `UIkit.framework`
@@ -39,11 +39,11 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
     - `MessageUI.framework`
     - `Foundation.framework`
 
-4. Adding network library (Reachability)
+4. Add network library (Reachability)
     1. Do not need to add, if Reachability is already included in project or another library.
     2. Add Reachability.h, Reachability.m under libs if Reachability is not used.
 
-5. Adding XML analyze library (KissXML)
+5. Add XML analyze library (KissXML)
     1. Do not need to add, if KissXML is already installed or in another library.
     2. Import .h and .m files of KissXML in libs to project.
     3. Add libxml2.dylib framework to project
