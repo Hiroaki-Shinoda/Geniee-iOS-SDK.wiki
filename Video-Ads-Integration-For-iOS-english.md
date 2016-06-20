@@ -6,8 +6,8 @@ will be displayed at the time of screen switching apps.
 
 ## Ready for Implementation  
 Implementation preparation of video ads following Start guide,  
-it is necessary to install a Geniee SDK to the project.  
-[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+it is necessary to install Geniee iOS SDK to project.  
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol  
 iOS video ad delivery use this following class.  
@@ -16,7 +16,7 @@ iOS video ad delivery use this following class.
 
 ## Initialization of video ads
 
-0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNAdVideo.h`.
     ```objc
