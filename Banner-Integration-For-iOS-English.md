@@ -430,7 +430,7 @@ Impression of generation timing
 - When Ads is clicked, to start the landing page of advertising in an external browser.  
 - Automatically counts the number of times the ad click.  
 
-### Control of screen transition of the landing page
+### Control of screen transition landing page
 
 Landing page of the ad, start an external browser by default.  
 CallBack function implementation of `GNAdViewRequestDelegate`,  
@@ -443,7 +443,7 @@ In addition, by the return value of the function, and control that you do not la
     - (BOOL)shouldStartExternalBrowserWithClick:(GNAdView *)gnAdView landingURL:(NSString *)landingURL;
     ```
 
-### Simultaneous re-acquisition of multiple ad 
+### Simultaneous re-acquisition of multiple ads  
 
 - New ad, you need to re-acquisition of advertising.
     ```objc
@@ -464,7 +464,7 @@ In addition, by the return value of the function, and control that you do not la
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-## About using of iOS SDK from Swift
+## About using iOS SDK from Swift
 
 You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to project.
