@@ -98,13 +98,13 @@ You sets instance variables employing `GNInterstitialDelegate` protocol.
 It enable to use AdSize of 300x250.
 
 
-## Interstitial ads load
+## Load Interstitial Ads
 
 Load interstitial ad display tags from Ad server.  
 `GNInterstitial` is preloaded before display,  
 it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
 - If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.  
-- If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.
+- If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.  
 
     ```objc
     [_interstitial load];
