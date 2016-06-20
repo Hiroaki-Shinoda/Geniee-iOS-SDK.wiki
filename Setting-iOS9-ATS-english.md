@@ -5,8 +5,8 @@ This guide explain the configuration procedure that was introduced from iOS9 wit
 If ATS function is enabled, user can't access http connection.
 Because this function works to keep secure connection on App and WEB.
 
-ATS permit only https connection, it may result in trouble AdsDelivery.
-But ATS is disabled, user has no trouble in case of App made by Xcode7.
+ATS permit only https connection, it may result in trouble AdsDelivery.  
+ATS is disabled, user has no trouble in case of App made by Xcode7.
 
 ## Setting Manual for ATS
 1. Add top position following Key in App's Info.plist File.   
