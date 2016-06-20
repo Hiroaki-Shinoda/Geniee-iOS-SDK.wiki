@@ -8,7 +8,7 @@ Than the size setting of the placement, it can be deployed as an in-line adverti
 ### Ready for implementation
 
 Implementation preparation of banner ads, you need to install Geniee SDK to the project, following Start Guide.
-[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ### Class and protocol
 
@@ -18,7 +18,7 @@ iOS banner ad delivery, use the following class.
 
 ### Acquisition and display of banner ads
 
-0. Add project to `GNAdSDK.framework`[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
+0. Add project to `GNAdSDK.framework`[Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 1. Import `GNAdView.h`
     ```objc
