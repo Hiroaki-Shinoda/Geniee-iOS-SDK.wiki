@@ -28,7 +28,7 @@
 
 #### Start Guide
   - [[How to get App ID|Get-AppID-english]]
-  - [[[Install iOS SDK|Install-iOS-SDK-english]]
+  - [[Install iOS SDK|Install-iOS-SDK-english]]
   - [[Setting-iOS9-ATS|Setting-iOS9-ATS-english]]
 
 #### Implementation of Advertising SDK
