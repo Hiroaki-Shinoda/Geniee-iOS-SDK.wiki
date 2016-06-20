@@ -11,7 +11,7 @@ And we can maximize revenue your Ad-Zone.
 - Restriction of using IDFA
     - Turn on the "Limit Ad Tracking" in user each terminal. Then IDFA is not used.
 
-## Use "GeoLocation" Location Information(OPTION)
+## Use "GeoLocation" Location Information (OPTION)
 
 It is available SDK 1.4.0 or a later version.
 
@@ -20,7 +20,7 @@ It is available SDK 1.4.0 or a later version.
     _adView.geoLocationEnable = YES;
     ```
 
-2. Add Two Keys in App's Info.plist.(Necessary to add iOS8)  
+2. Add Two Keys in App's Info.plist. (Necessary to add iOS8)  
     - NSLocationWhenInUseUsageDescription  
     - NSLocationAlwaysUsageDescription  
 ![image](images/geo-plist.png)
