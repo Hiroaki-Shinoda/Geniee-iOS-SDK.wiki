@@ -53,3 +53,8 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
 6. Using ARC（Automatic Reference Countint）
     1. Enable the ARC option if project that not use ARC.
     2. Choose the target and add `-fobjc-arc` to [Build Settings]->[Linking]->[Other Linker Flags].
+
+7. Disable change the Bitcode
+    1. If you are using a version of the Ad SDK less than V.2.1.3, to disabled change the "Enable Bitcode" projects in Xcode7.  
+    2. The change, to select a target in the project root, and set "No" to  
+       "Build Settings" → "Build Options" → "Enable Bitcode".
