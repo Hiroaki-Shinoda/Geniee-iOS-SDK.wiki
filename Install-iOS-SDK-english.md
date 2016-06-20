@@ -13,7 +13,7 @@ Download Geniee iOS SDK form the URL below:
 
 - **[Geniee iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
-## Add the SDK to Xcode Project
+## Add Xcode Project
 
 1. Unzipping iOS Ads SDK
 
