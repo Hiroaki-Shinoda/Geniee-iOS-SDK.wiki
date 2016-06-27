@@ -1,16 +1,16 @@
 ## Frequently Asked Questions (Q&A)
 
-Q: Is there a type of SDK that does not use "ARC".
+Q: Is there any type of SDK that does not use "ARC".
 
 A: By enabling the ARC to a non-ARC project, you can correctly link SDK of the ARC.  
      [ARC Enable configuration steps](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)  
-     In addition, ARC enabled setting will never be short of an impact on the library of other non-ARC.
+     ARC enabled setting will not give the short impact on the library of other non-ARC.
 
 ---
 
-Q: APP_ID to be set in the SDK What kind of ID do.
+Q: what kind of ID of the APP_ID set on SDK ? 
 
-A: It is management for the ID issued by AdsDeliveryZone from Geniee.
+A: It is management ID issued by AdsDeliveryZone from Geniee.
 
 ---
 
@@ -21,20 +21,20 @@ A: If you want to know about kind of argument, please see the document [setting 
 ---
 
 Q: AdsZone of 320x100 size has been displayed shifted to upper position on Screen.  
-   What do I need to do?
+   What should I do?
 
 A: It is necessary to set `GNAdSizeTypeW320H100` to `adSizeType` parameters that are in SDK implementation source.
 
 ---
 
 Q: There is a `Undefined _OBJC_CLASS _ $ _ ASIdentifierManager` build errors.  
-   What I do ?
+   What should I do ?
 
 A: Please add `AdSupport.framework` framework to Xcode project.
 
 ---
 
-Q: Does SDK supports the 64 bit?
+Q: Does SDK support the 64 bit?
 
 A: Yes, SDK support both 32 bit / 64 bit.
 
@@ -46,13 +46,13 @@ A: Yes, by using the Objective-C bridging header, SDK can support Swift language
 
 ---
 
-Q: I have a trouble, ads does not display on Screen.
+Q: I have a trouble that the ad does not display on the screen.
 
-A: I ask you to confirm under following.  
+A: Please check the following instruction;  
 - Have you set delivery for `APP_ID` to SDK? 
 - Is it registered AdSource to `APP_ID` zone?  
 - Is Delivery status of AdSource registered "Delivery Now"?  
 - You set debug log output, and then do you check error in output logs? 
 
-If you can not resolve even it on confirmation of the above,  
+If you can not resolve problems above,  
 please contact our media sales representative. (media@geniee.co.jp)
