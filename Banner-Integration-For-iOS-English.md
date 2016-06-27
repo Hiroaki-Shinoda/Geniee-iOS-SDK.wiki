@@ -427,7 +427,7 @@ Impression of generation timing
 
 ### Ad click tracking
 
-- When Ads is clicked, to start the landing page of advertising in an external browser.  
+- When Ads is clicked, it will start the landing page of advertising in an external browser.  
 - Automatically counts the number of times the ad clicks.  
 
 ### Control of screen transition landing page
