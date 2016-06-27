@@ -476,5 +476,5 @@ You can take advantage of iOS SDK (Objective-C) class from the Swift, is availab
     ````
 - Set file name in the "Build Settings" in project.
 In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
-「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.
+「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
