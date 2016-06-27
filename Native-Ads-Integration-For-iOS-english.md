@@ -1,6 +1,5 @@
 ## Native Ads Integration For iOS  
-- In the native advertising, SDK is providing advertising content ( parts ) rather than providing a complete ad layout.  
-- Therefore it is possible to delivery advertisement in the original design, whatever you want to title, description text, icons etc.  
+- In the native advertising, SDK is providing advertising content ( parts ) rather than providing a complete ad layout. Therefore please deliver the advertisement in the original design, title, description text, icons etc.  
 - Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
 ## Ready for Implementation
