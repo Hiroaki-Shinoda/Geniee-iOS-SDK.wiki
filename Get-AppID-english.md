@@ -33,6 +33,6 @@ Click "About AdsTag" bottan in ZoneList.
 
 ![image](images/admin-zonelist.png)
 
-Appear "Your App ID" in popup window is AppID for SDK distribution.
+Appear "Your App ID" in popup window is AppID for SDK.
 
 ![image](images/admin-appid.png)
