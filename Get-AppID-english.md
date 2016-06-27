@@ -33,6 +33,6 @@ Click "About AdsTag" button in ZoneList.
 
 ![image](images/admin-zonelist.png)
 
-Appear "Your App ID" in popup window is AppID for SDK.
+"Your App ID" appeared on the popup window is AppID for SDK.
 
 ![image](images/admin-appid.png)
