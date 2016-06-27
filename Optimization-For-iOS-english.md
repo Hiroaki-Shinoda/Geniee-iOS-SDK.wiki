@@ -1,17 +1,17 @@
 ## Optimization of Ad Delivery
 
-It realize optimal ad delivery to use IDFA and Position information, etc.  
-And we can maximize revenue your Ad-Zone.
+It realises optimal ad delivery to use IDFA and Position information, etc.  
+And we can maximize revenue to your Ad-Zone.
 
 ## Use IDFA (Identification For Advertisers)
 
-- You use "IDFA" function added from iOS 6.  
+- Use "IDFA" function added from iOS 6.  
 - Use the IDFA, which is generated at each terminal for ad delivery.  
-- Version of the available terminal：Version iOS 6.0 after  
+- Version of the available terminal：later version iOS 6.0 
 - Restriction of using IDFA
-    - Turn on the "Limit Ad Tracking" in user each terminal. Then IDFA is not used.
+    - Turn on the "Limit Ad Tracking" in user each terminal, then IDFA can not be used.
 
-## Use "GeoLocation" Location Information (OPTION)
+## Use "GeoLocation" Location Information (optional)
 
 It is available SDK 1.4.0 or a later version.
 
@@ -25,6 +25,6 @@ It is available SDK 1.4.0 or a later version.
     - NSLocationAlwaysUsageDescription  
 ![image](images/geo-plist.png)
 
-3. User is required approval to get location information only when you started App at first time.  
+3. User will be asked to obtain permission of the location information, only on the first time using the app
     - String of additional key is displayed.  
 ![image](images/geo-dialog.png)
