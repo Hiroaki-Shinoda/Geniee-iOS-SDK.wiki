@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide explains steps to install Geniee Ads SDK to iOS application.
+This guide explains how to install Geniee Ads SDK to iOS application.
 
 Installation :
 
