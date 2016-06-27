@@ -2,7 +2,7 @@
 
 This Guide explains how to get AppID for SDK distribution on Management Screen.
 
-## Prerequisite
+## Pre-requisite
 
 It becomes procedure based on the assumption that it is registered AdsZone application has.
 
