@@ -7,7 +7,7 @@ The size setting of the placement, it can be deployed as an in-line advertising 
 
 ### Ready for implementation
 
-To implement the banner ads you need to install Geniee SDK to the project, please follow the Start Guide for the process. 
+To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ### Class and protocol
