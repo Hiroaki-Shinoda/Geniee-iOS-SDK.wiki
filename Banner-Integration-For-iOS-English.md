@@ -12,7 +12,7 @@ To implement the banner ads, you need to install Geniee SDK to the project. Plea
 
 ### Class and protocol
 
-iOS banner ad delivery, use the following class.
+iOS banner ad delivery use these following classes;
 - GNAdView ---Asynchronous to get a banner ad, the class for display
 - GNAdViewDelegate ---Banner advertising cycle event processing protocol
 
@@ -42,8 +42,8 @@ iOS banner ad delivery, use the following class.
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
     ```
-initWithFrame parameter set Advertising screen arrangement region.
-adSizeType parameter set Advertising size type.
+in it WithFrame parameter set Advertising screen arrangement region.
+ad Size Type parameter set Advertising size type.
 "YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone on Geniee.
 
 5. Set delegate of `GNAdView`
@@ -126,8 +126,8 @@ It can deploy as Icon-based advertising and in-line advertising from Advertising
 ### Banner Rotation (refresh)
 
 From the management screen, you can set the banner rotation (refresh).  
-If you set, automatically refreshed with ads interval specified number of seconds (30 to 120).  
-If you want to stop the refresh, it is possible with either the following methods.  
+If you set, it will automatically refreshed with ads interval specified number of seconds (30 to 120).  
+If you want to stop the refresh, it will be possible with either the following methods.  
 - From the management screen, and disable "Enable banner rotation".  
 - Call `stopAdLoop` function.  
 
@@ -254,7 +254,7 @@ Select target from Project Root, and set `<ProjectName>-Bridging-Header.h` to ã€
     ```
 
 # Implementation of the simultaneous acquisition of multiple frame advertising
-Simultaneous acquisition of multiple ads, and implemented in the following method.
+Simultaneous acquisition of multiple ads and implemented is on these following methods;
 
 - In the same time you get the number frame of the ad, and initializes the instance by specifying the AppID of multiple frames.
 - You can simultaneously acquire up to 10 frame of the ad.
@@ -292,7 +292,7 @@ Ad simultaneous acquisition iOS multiple AdZones, use the following class.
     GNAdViewRequest *_adViewRequest;
     ```
 
-4. Initializes the instance of `GNNativeAdRequest`
+4. Initialize the instance of `GNNativeAdRequest`
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
@@ -310,18 +310,18 @@ Set the instance variable implements `GNAdViewRequestDelegate` protocol.
     ```
 
 7. Implementation of `GNAdViewRequestDelegate` protocol  
-Implement CallBack function of `GNAdViewRequestDelegate`, you will receive the results of native ad load event.  
+Implement Call Back function of `GNAdViewRequestDelegate`, you will receive the results of native ad load event.  
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 Received Advertisement `GNAdView` is passed in `gnAdViews` argument of the array.  
-The distribution processing of multiple Ads, done in `AppID` information of `GNAdView`.  
+The distribution processing of multiple Ads will be done in `AppID` information of `GNAdView`.  
 The number of elements in the array `gridView`ï¼š  
     - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID  
     - In case of multi `GNAdViewRequest`,when you initialize, specify multi App_ID
 
-8. When you release the instance of `GNAdViewRequest`, and set the delegate to `nil`.
+8. When you release the instance of `GNAdViewRequest`and set the delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -422,7 +422,7 @@ Example Rendering implementation
 
 Impression of generation timing  
 - Advertising of rendering both, will be reported automatically impression is generated.  
-- For impressions that is already been reported on advertising, it can not be reported again.  
+- For impressions that has been already reported on advertising, it can not be reported again.  
 - New advertising display, re-acquire the advertisement (or refresh) is required.  
 
 ### Ad click tracking
