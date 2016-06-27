@@ -1,15 +1,14 @@
 ## Native Ads Integration For iOS  
-- In the native advertising, SDK is providing advertising content ( parts ), rather than to provide a compleated ad layout.  
-- Therefore it is possible to delivery advertisment in the original design, whatever you want to title, description text, icons etc.  
+- In the native advertising, SDK is providing advertising content ( parts ) rather than providing a complete ad layout.  
+- Therefore it is possible to delivery advertisement in the original design, whatever you want to title, description text, icons etc.  
 - Ads SDK processes Ad impressions , Ad clicks of tracking.  
 
 ## Ready for Implementation
-Implementation preparation of Native Ads, please go from the following Start Guide.  
-You need to install Geniee SDK to project.  
+To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
-Class for iOS Native Ad  
+Class for iOS Native Ad; 
 - GNNativeAdRequest : Class to Request Native Ad with asynchronous
 - GNNativeAd : Class to provide information of Native Ad
 - GNNativeAdRequestDelegate : Protocol to receive loading event of Native Ad
@@ -116,7 +115,7 @@ The number of elements in the array `GNNativeAd` :
 
 - In order to get the multiple AdZones of advertising at the same time,  
   you need to initialize the instance by specifying APPID of multiple AdZones.
-- It is possible to get maximze 10 Ads at the same time.  
+- It is possible to get maximum 10 Ads at the same time.  
 - Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
 
     ```objc
@@ -199,9 +198,9 @@ When Setting is information of native ad in dashboard below :
 
 ## Impression report for Native Ad
 
-- You need to report the imoression of advertisment When the Native Ad is rendered.
-- It is not possible to report for imoression reported again.
-- You need to request Native Ad again to display new advertismsent.
+- You need to report the impression of advertisement When the Native Ad is rendered.
+- It is not possible to report for impression reported again.
+- You need to request Native Ad again to display new advertisement.
 
     ```objc
     [nativeAd trackingImpressionWithView:cell];
@@ -230,7 +229,7 @@ When Setting is information of native ad in dashboard below :
 
 ## Control of screen transition landing page
 
-Landing page of ads start in an external browser by default.
+Landing page of ads starts in the external browser by default.
 It is possible to start in apps browser, when the callback function of `GNNativeAdRequestDelegate` is implemented
 And it is also possible to control the activation of an external browser by the returning function.
 - YES : It will start an external browser.
@@ -242,7 +241,7 @@ And it is also possible to control the activation of an external browser by the 
 
 ## Re-acquisition Native Ad
 
-- It is neccesary to re-acquisition native ads to display new advertismsent.
+- It is necessary to re-acquisition native ads to display new advertisement.
 
     ```objc
     [_nativeAdRequest loadAds];
@@ -265,8 +264,8 @@ And it is also possible to control the activation of an external browser by the 
 
 ## Integration Ads SDK in Swift
 
-It is neccesary to write an import statetment in header files to Objective-C bridging header file,  
-when it utilized iOS SDK (Objective-C) class from Swift.  
+It is necessary to write an import statement in header files to Objective-C bridging header file,  
+when it utilizes iOS SDK (Objective-C) class from Swift.  
 - Add `<name of project>-Bridging-Header.h` file to project.
 - Add import in `<name of project>-Bridging-Header.h` file.
 
@@ -275,5 +274,5 @@ when it utilized iOS SDK (Objective-C) class from Swift.
     #import <GNAdSDK/GNNativeAd.h>
     ````
 - Set file name to [Build Settings] in project
-Choose the target and set the `<name of Project>-Bridging-Header.h` to [Build Settings]->[Swift Compiler]->[Code Generattion]->[Objective-C bridging header]
+Choose the target and set the `<name of Project>-Bridging-Header.h` to [Build Settings]->[Swift Compiler]->[Code Generation]->[Objective-C bridging header]
 ![image](images/swift-bridging.png)
