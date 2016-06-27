@@ -2,18 +2,18 @@
 
 ### Implementation of iOS Banner Ads
 
-Banner Ads deploy top or under position on App Screen.
-Than the size setting of the placement, it can be deployed as an in-line advertising or icon-based advertising.
+Banner Ads deploys top or under position on App Screen.
+The size setting of the placement, it can be deployed as an in-line advertising or icon-based advertising.
 
 ### Ready for implementation
 
-Implementation preparation of banner ads, you need to install Geniee SDK to the project, following Start Guide.
+To implement the banner ads you need to install Geniee SDK to the project, please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ### Class and protocol
 
 iOS banner ad delivery, use the following class.
-- GNAdView ---Asynchronous get a banner ad, the class for display
+- GNAdView ---Asynchronous to get a banner ad, the class for display
 - GNAdViewDelegate ---Banner advertising cycle event processing protocol
 
 ### Acquisition and display of banner ads
@@ -37,14 +37,14 @@ iOS banner ad delivery, use the following class.
     GNAdView *_adView;
     ```
 
-4. Initializes an instance of `GNAdView`
+4. Initialize an instance of `GNAdView`
     ```objc
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
     ```
 initWithFrame parameter set Advertising screen arrangement region.
 adSizeType parameter set Advertising size type.
-"YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone in Geniee.
+"YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone on Geniee.
 
 5. Set delegate of `GNAdView`
 The banner advertisement processing cycle event will be notified via the delegate.
@@ -174,7 +174,7 @@ If you want to stop the refresh, it is possible with either the following method
 ### Control of screen transition landing page
 
 Landing page of Ads, to start an external browser by default.  
-CallBack function implementation of `GNAdViewDelegate`,  
+Call Back function implementation of `GNAdViewDelegate`,  
 it is possible to start in-app browser with URL of the landing page.  
 In addition, by the return value of function, and control that you do not launch an external browser.  
 - YES → Start external browser.  
@@ -219,7 +219,7 @@ To take advantage of the iOS SDK (Objective-C) class from the Swift, is availabl
     #import <GNAdSDK/GNAdView.h>
     ````
 - Set the file name in the "Build Settings" in the project. 
-Select target from ProjectRoot, and set `<ProjectName>-Bridging-Header.h` to 「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」
+Select target from Project Root, and set `<ProjectName>-Bridging-Header.h` to 「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」
 ![image](images/swift-bridging.png)
 
 - Example implementation of MyViewController.swift：
@@ -422,13 +422,13 @@ Example Rendering implementation
 
 Impression of generation timing  
 - Advertising of rendering both, will be reported automatically impression is generated.  
-- For impressions already been reported of advertising, it can not be reported again.  
+- For impressions that is already been reported on advertising, it can not be reported again.  
 - New advertising display, re-acquire the advertisement (or refresh) is required.  
 
 ### Ad click tracking
 
 - When Ads is clicked, to start the landing page of advertising in an external browser.  
-- Automatically counts the number of times the ad click.  
+- Automatically counts the number of times the ad clicks.  
 
 ### Control of screen transition landing page
 
