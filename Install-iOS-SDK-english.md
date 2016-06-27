@@ -1,6 +1,6 @@
 # Getting Started
 
-This guide is explained that the way to install Ads SDK to ios application.
+This guide explains steps to install Ads SDK to iOS application.
 
 Installation :
 
@@ -9,7 +9,7 @@ Installation :
 
 ## Download Geniee iOS SDK  
 
-Download Geniee iOS SDK form the URL below:
+Download Geniee iOS SDK from the URL below:
 
 - **[Geniee iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
@@ -41,21 +41,21 @@ Open the project setting and choose [Build Phases]->[Link Binary With Libraries]
     - `Foundation.framework`
 
 4. Add network library (Reachability)
-    1. Do not need to add, if Reachability is already included in project or another library.
+    1. No need to add, if Reachability is already included in project or another library.
     2. Add Reachability.h, Reachability.m under libs if Reachability is not used.
 
 5. Add XML analyze library (KissXML)
-    1. Do not need to add, if KissXML is already installed or in another library.
+    1. No need to add, if KissXML is already installed or in another library.
     2. Import .h and .m files of KissXML in libs to project.
     3. Add libxml2.dylib framework to project
     4. Add `-lxml2` to [Build Settings]->[Other Linker Flags].
     5. Add `${SDKROOT}/usr/include/libxml2` to [Build Settings]->[Header Search Paths].
 
 6. Using ARC（Automatic Reference Countint）
-    1. Enable the ARC option if project that not use ARC.
+    1. Enable the ARC option if project does not use ARC.
     2. Choose the target and add `-fobjc-arc` to [Build Settings]->[Linking]->[Other Linker Flags].
 
 7. Disable change the Bitcode
-    1. If you are using a version of the Ad SDK less than V.2.1.3, to disabled change the "Enable Bitcode" projects in Xcode7.  
-    2. The change, to select a target in the project root, and set "No" to  
+    1. If you are using a version of the Ad SDK less than V.2.1.3, disable change of the "Enable Bitcode" projects in Xcode7.  
+    2. To change, please select a target in the project root, and set "No" to  
        "Build Settings" → "Build Options" → "Enable Bitcode".
