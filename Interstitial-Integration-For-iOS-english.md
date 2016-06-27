@@ -3,12 +3,11 @@
 Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll,   such as the level reading of the game, will be displayed at the time of screen switching apps.
 
 ## Ready for Implementation  
-Implementation preparation of interstitial ads, from the following Start Guide,  
-you will need to install the Geniee SDK to the project.  
+To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol
-iOS interstitial ad delivery use the following class.
+iOS interstitial ad delivery use the following classes;
 
 - GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display  
 - GNInterstitialDelegate   Interstitial cycle event processing protocol
@@ -95,14 +94,13 @@ You sets instance variables employing `GNInterstitialDelegate` protocol.
 
 ## Size of Interstitial Ads
 
-It enable to use AdSize of 300x250.
-
+It enables to use AdSize of 300x250.
 
 ## Load Interstitial Ads
 
 Load interstitial ad display tags from Ad server.  
 `GNInterstitial` is preloaded before display,  
-it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+it is recommended to use at the appropriate time to prepare for the ad has been completed.  
 - If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.  
 - If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.  
 
@@ -112,8 +110,8 @@ it is recommended that you use at the appropriate time to prepare for the ad has
 
 ## Display Interstitial Ads
 
-When you are ready to display interstitial ads, you must check whether the ready before displaying.  
-- In the following example, explain how to display interstitial at the time of the screen transition.  
+When you are ready to display interstitial ads, you must check whether it is ready before displaying.  
+- In the following example, explains how to display interstitial at the time of the screen transition.  
 
     ```objc
     - (void)showEventFunc
@@ -179,5 +177,5 @@ You can take advantage of iOS SDK (Objective-C) class from the Swift, is availab
     ````
 - Set file name in the "Build Settings" in project.  
 In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to  
-「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.
+「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
