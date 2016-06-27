@@ -5,16 +5,15 @@ start-up of the application, video of pre-roll, such as level reading of the gam
 will be displayed at the time of screen switching apps.
 
 ## Ready for Implementation  
-Implementation preparation of video ads following Start guide,  
-it is necessary to install Geniee iOS SDK to project.  
+To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol  
 iOS video ad delivery use this following class.  
-- GNAdVideo   Asynchronous retrieve the video ads, the class for display  
+- GNAdVideo   Asynchronous retrieve the video ads and the class for display  
 - GNAdVideoDelegate   Interstitial cycle event processing protocol  
 
-## Initialization of video ads
+## Initialize of video ads
 
 0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -48,7 +47,7 @@ YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
     _videoAd.delegate = self;
     ```
 
-6. Set the rootViewController of `GNAdVideo`.
+6. Set the root ViewController of `GNAdVideo`.
     ```objc
     _videoAd.rootViewController = self;
     ```
@@ -98,8 +97,8 @@ YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 
 Load video ads display for the tag from Ad server.  
 GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
-- If it success to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.  
-- If it fail to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.  
+- If it successes to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.  
+- If it fails to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.  
 
     ```objc
     [_videoAd load];
@@ -127,7 +126,7 @@ Display of new video ad, you will need to display to re-load ads.
 ## Set Alternative Interstitial Ads
 
 - Video ad when there is no stock or acquisition failure, you can display alternative interstitial ads.  
-- Setting of alternative interstitial ads, set management ID of interstitial AdZone.  
+- Setting of alternative interstitial ads and set management ID of interstitial AdZone.  
 
     ```objc
     [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
@@ -172,5 +171,5 @@ You can take advantage of iOS SDK (Objective-C) class from the Swift, is availab
     ````
 - Set file name in the "Build Settings" in project.  
 In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
-「Build Settings」->「Swift Compiler - Code Generattion」->「Objective-C bridging header」.  
+「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」.  
 ![image](images/swift-bridging.png)
