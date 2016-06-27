@@ -2,11 +2,11 @@
 
 ### Rule of Bug reports and improvement
 
-- About bug report, please fill out as much as possible.  
- - App ID (Refer [Get AppID](Get-AppID))  
- - Date and time when trouble occured  
+- About bug report, please fill in the information as much as possible.  
+ - App ID (Refer [Get AppID](Get-AppID)) 
+ - Date and time when trouble occurred  
  - About trouble  
- - SDK Verdsion  
+ - SDK Version  
  - Target Devices  
  - OS Version  
  - Logs  
