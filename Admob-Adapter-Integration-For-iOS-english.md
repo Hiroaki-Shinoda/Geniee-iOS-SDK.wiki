@@ -1,8 +1,8 @@
 ## Geniee ad delivery via AdMob SDK
 
-You can deliver Geniee Ads from AdMob SDK, use AdMob-Mediation-Adapter.
+You can deliver Geniee Ads from AdMob SDK by using AdMob-Mediation-Adapter.
 
-It have following these function.  
+It has these following functions;  
 - Add Geniee AdNetwork to AdMob Advertising mediation  
 - Display delivered Ads from Geniee-AdServers in the AdMob SDK  
 - Setting Geniee App ID in AdMob ManagementScreen  
@@ -24,9 +24,9 @@ It have following these function.
 - Start how to Ad's link forward  
   Start from Default Browser App.
 
-## Setup to Install
+## Set up to Install
 
-o AdMob Adapter installation of SDK required for installation is as follows.
+o AdMob Adapter installation of SDK is required for installation, as follows;
 
 1. Introduction AdMob SDK  
   [AdMob SDK StartGuide](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fquick-start%3Fhl%3Dja&edit-text=&authuser=0)
@@ -42,13 +42,13 @@ o AdMob Adapter installation of SDK required for installation is as follows.
 1. Setting AdMob Mediation
 
     Set AdMob Mediation from AdMob-ManagementScreen.  
-    How to Operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=en&rd=1)
+    How to operate：[Setting AdMob Mediation](https://support.google.com/admob/answer/3124703?hl=en&rd=1)
 
 2. Create custom events in AdMob Mediation
 
-    You create custom events from AdMob-ManagementScreen.  
-    You set Adapter Information to custom events.  
-    How to Operate：[Create Custom Events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091)
+    Create custom events from AdMob-ManagementScreen.  
+    Set Adapter Information to custom events.  
+    How to operate：[Create Custom Events](https://support.google.com/admob/answer/3083407?hl=en&ref_topic=3063091)
 
     - Label : Ad network identification name, any setting possible. Example：Geniee
     - Class Name : `GNAdMediationAdapter`
@@ -59,13 +59,13 @@ o AdMob Adapter installation of SDK required for installation is as follows.
     Add `libGNAdMediationAdapter-(version_number).a` under libAdsMediation/GNAdAdMobAdapter to project.  
     Add link to project's "Build Phases" → "Link Binary With Libraries"  
 
-4. Select `-ObjC` in "Other Linker Flags" of BuildSetting.
+4. Select `-ObjC` in "Other Linker Flags" of Build Setting.
 
     Add `-ObjC` to "Other Linker Flags" in App target's build-setting.
 
 ## Example Implementation for AdMob SDK banner ads
 
-- It is possible to deliver Mediation-Ads by implementation AdMob SDK banner ads.  
+- It is possible to deliver Mediation-Ads by implementating AdMob SDK banner ads.  
     ```objc
     //  MyViewController.h
 
