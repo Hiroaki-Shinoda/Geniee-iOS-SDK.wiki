@@ -2,7 +2,7 @@
 
 It is possible to deliver Admob Ads from Geniee SDK by using AdMob Adapter For Geniee Mediation.
 
-To start AdMob Adapter For Geniee Mediation, it is in need of SDK following under.
+To start AdMob Adapter For Geniee Mediation, please follow the instructions below; 
 
 1. Start Geniee SDK  
   [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
@@ -15,10 +15,10 @@ To start AdMob Adapter For Geniee Mediation, it is in need of SDK following unde
 
 ## Implementation of Admob Ads delivery via Geniee SDK
 
-1. Make Geniee's Ad Source
+1. Create Geniee's Ad Source
 
-    You make AdSourcers for AdMob AdsDelivery from Geniee Management Screen.  
-    You set Tag Information in Ad Source.  
+    Create AdSourcers for AdMob AdsDelivery from Geniee Management Screen.  
+    Set Tag Information in Ad Source.  
     Input the contents of the Tag column：  
     ```html
     <!--geniee_sdk_tagtype_mediation
@@ -42,13 +42,13 @@ To start AdMob Adapter For Geniee Mediation, it is in need of SDK following unde
 
     Add `-ObjC` to "Other Linker Flags" in App target Build-Setting.
 
-## Specify device receive test ads(Option)
+## Specify device receive test ads(optiona;)
 
-It is possible to specify device receive test ads.  
-So that waste impressions does not occur, this property is used only in development stage.  
-To verify SDK has been incorporated into the appropriate, add device to be tested, and then click test ads that are displayed.
+It is possible to specify device to receive test ads.  
+In order to prevent waste of impressions, this property is used only on development stage.  
+To verify SDK has been incorporated into the appropriate; please add device to be tested and then click test ads that are displayed.
 
-1. In console log, and then output the identifier of the device in the following manner.  
+1. In console log and then output the identifier of the device in the following manner.  
 2. Set DEVICE_IDENTIFIER outputted to "AdmobTestDevice" Key Value of GNAdView.requestExtra.  
     ```log
     <Google> To get test ads on this device, call: request.testDevices = @[ @"2485df3f43e3e4b6e311cfa7a7821335" ];
