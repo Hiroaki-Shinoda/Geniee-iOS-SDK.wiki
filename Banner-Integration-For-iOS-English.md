@@ -2,8 +2,8 @@
 
 ### Implementation of iOS Banner Ads
 
-Banner Ads deploys top or under position on App Screen.
-The size setting of the placement, it can be deployed as an in-line advertising or icon-based advertising.
+Banner Ads are placed on top or under position of application screen.
+The size setting of the Ad placement, it can be deployed as an in-line advertising or icon-based advertising.
 
 ### Ready for implementation
 
