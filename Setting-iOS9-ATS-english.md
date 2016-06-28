@@ -1,11 +1,11 @@
 # Setting ATS for iOS9
 
-This guide explains the configuration procedure that was introduced from iOS9 with the new app "App Transport Security (ATS)".
+This guide explains the configuration procedure of iOS9 with the new app "App Transport Security (ATS)".
 
-If ATS function is enabled, user can not access http connection, because this function works to keep the connection secured on App and Web.
+Function of ATS is to secure connection on App and Web. 
 
-ATS permit is only on https connection, it may result trouble on the AdsDelivery.  
-If you disabled "ATS", it will also be possible to deliver Ads on the application developed by Xcode7.
+If you enabled ATS permit, you will not be able to communicate on http connection which will also affect or result problem on the Ad delivery.
+If you disabled "ATS", you will also be able to deliver Ads but only limited to the application developed by Xcode7.
 
 ## Setting Manual for ATS
 1. Add top position following Key in App's Info.plist File.   
