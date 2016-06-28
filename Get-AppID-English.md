@@ -11,7 +11,7 @@ Media and Zone has to be registered on the SSP dashboard
 
 If it is not registered, please register AdsZone according to the "Manual for Media Company".
 
-## Operation to Get AppID
+## Steps to Get AppID
 
 1. Login Management Screen
 2. Go to Zone List Screen
