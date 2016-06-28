@@ -5,7 +5,7 @@
 Banner Ads are placed on top or under position of application screen.
 The size setting of the Ad placement, it can be placed as an in-line advertising or icon-based advertising.
 
-### Implementation Preparation
+### Preparation
 
 To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
@@ -37,7 +37,7 @@ iOS banner ad delivery use these following classes;
     GNAdView *_adView;
     ```
 
-4. Instance of Initialising `GNAdView` 
+4. Initialise `GNAdView` instance
     ```objc
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
@@ -317,8 +317,8 @@ Implementation of CallBack function `GNAdViewRequestDelegate` will result the na
 Received advertisement of `GNAdView` will be passed in `gnAdViews` argument.  
 The distribution processing of multiple Ads will be done in `AppID` information of `GNAdView`.  
 The number of elements in the array `gridView`：  
-    - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID  
-    - In case of multi `GNAdViewRequest`,when you initialize, specify multi App_ID
+    - In case of one `GNAdViewRequest` , when you initialise, specify one App_ID  
+    - In case of multi `GNAdViewRequest`,when you initialise, specify multi App_ID
 
 8. When you release the instance of `GNAdViewRequest`and set the delegate to `nil`.
     ```objc
