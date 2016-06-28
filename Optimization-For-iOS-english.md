@@ -1,13 +1,12 @@
-## Optimization of Ad Delivery
+## Optimisation of Ad Delivery
 
-It realises optimal ad delivery to use IDFA and Position information, etc.  
-And we can maximize revenue to your Ad-Zone.
+It optimise ad delivery to use IDFA and Position information, etc. and we can maximise revenue to your Ad-Zone.
 
 ## Use IDFA (Identification For Advertisers)
 
 - Use "IDFA" function added from iOS 6.  
 - Use the IDFA, which is generated at each terminal for ad delivery.  
-- Version of the available terminal：later version iOS 6.0 
+- Version of the available terminal：later version of iOS 6.0 
 - Restriction of using IDFA
     - Turn on the "Limit Ad Tracking" in user each terminal, then IDFA can not be used.
 
