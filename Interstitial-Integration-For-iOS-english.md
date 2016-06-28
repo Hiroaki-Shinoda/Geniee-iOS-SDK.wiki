@@ -2,7 +2,7 @@
 
 Interstitial ads, full-screen advertising, rich media HTML5, start-up an application, pre-roll video, reading of the game will be displayed while switching to the screen app.
 
-## Implementation Preparation 
+## Preparation 
 To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
