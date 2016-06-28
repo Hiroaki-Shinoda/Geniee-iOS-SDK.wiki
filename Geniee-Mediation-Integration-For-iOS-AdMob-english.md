@@ -1,6 +1,6 @@
 ## Delivery Admob Ads via Geniee SDK
 
-It is possible to deliver Admob Ads from Geniee SDK by using AdMob Adapter For Geniee Mediation.
+You can deliver Admob Ads from Geniee SDK by using AdMob Adapter For Geniee Mediation.
 
 To start AdMob Adapter For Geniee Mediation, please follow the instructions below; 
 
@@ -42,10 +42,9 @@ To start AdMob Adapter For Geniee Mediation, please follow the instructions belo
 
     Add `-ObjC` to "Other Linker Flags" in App target Build-Setting.
 
-## Specify device receive test ads(optional)
+## Specify device receive test ads (optional)
 
-Please specify device to receive test ads.  
-In order to prevent waste of impressions, this property is only used on development stage.  
+Please specify device to receive test ads to prevent waste of impressions. This property is only used on development stage.  
 To verify SDK has been incorporated into the appropriate; please add device to be tested and then click test ads that are displayed.
 
 1. In console log and then output the identifier of the device in the following manner.  
