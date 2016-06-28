@@ -1,8 +1,8 @@
 ## Implementation of Interstitial Ads
 
-Interstitial ads, full-screen advertising, such as rich HTML5, start-up of the application, the video of the pre-roll,   such as the level reading of the game, will be displayed at the time of screen switching apps.
+Interstitial ads, full-screen advertising, rich media HTML5, start-up an application, pre-roll video, reading of the game will be displayed while switching to an screen app.
 
-## Ready for Implementation  
+## Implementation Preparation 
 To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -12,7 +12,7 @@ iOS interstitial ad delivery use the following classes;
 - GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display  
 - GNInterstitialDelegate   Interstitial cycle event processing protocol
 
-## Initialize Interstitial Ads
+## Initialise Interstitial Ads
 
 0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -33,7 +33,7 @@ iOS interstitial ad delivery use the following classes;
     GNInterstitial *_interstitial;
     ```
 
-4. Initialize the instance of `GNInterstitial`.
+4. Initialise the instance of `GNInterstitial`.
     ```objc
     _interstitial = [[GNInterstitial alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
@@ -94,15 +94,15 @@ You sets instance variables employing `GNInterstitialDelegate` protocol.
 
 ## Size of Interstitial Ads
 
-It enables to use AdSize of 300x250.
+AdSize of 300x250.
 
 ## Load Interstitial Ads
 
 Load interstitial ad display tags from Ad server.  
 `GNInterstitial` is preloaded before display,  
-it is recommended to use at the appropriate time to prepare for the ad has been completed.  
-- If it success to load, it will be notified by `onReceiveSetting` callback function of delegate.  
-- If it fail to load, it will be notified by `onFailedToReceiveSetting` callback function of delegate.  
+Please set the appropriate time to prepare the completion of Ad  
+- If loading is success, it will be notified by `onReceiveSetting` callback function of delegate.  
+- If loading is failed, it will be notified by `onFailedToReceiveSetting` callback function of delegate.  
 
     ```objc
     [_interstitial load];
@@ -110,8 +110,8 @@ it is recommended to use at the appropriate time to prepare for the ad has been 
 
 ## Display Interstitial Ads
 
-When you are ready to display interstitial ads, you must check whether it is ready before displaying.  
-- In the following example, explains how to display interstitial at the time of the screen transition.  
+Please check whether the interstitial ads is ready to be displayed before displaying period.  
+- This example explains how to display interstitial at the time of the screen transition.  
 
     ```objc
     - (void)showEventFunc
@@ -125,8 +125,8 @@ When you are ready to display interstitial ads, you must check whether it is rea
     - Parameter `self`：Variable of the current screen ViewController
 
 ## Background transparency of interstitial ads  
-- From the management screen, and set the background transparency of the advertisement.  
-- If you do not become transparent even to set the background transparency, add following code before ad display.  
+- From the management screen, set the background transparency of the advertisement.  
+- If it is not working please add following code before ad display.  
     ```objc
     UIViewController *rootViewController = [UIApplication sharedApplication].delegate.window.rootViewController;
     rootViewController.modalPresentationStyle = UIModalPresentationCurrentContext;
@@ -136,11 +136,11 @@ When you are ready to display interstitial ads, you must check whether it is rea
 
 ## Update interstitial ads
 
-Display of new interstitial ad, you will need to display after re-loading ad.
+to display new interstitial ad, you need to display after re-loading ad.
 
 ## GNInterstitialDelegate Protocol
 
-- Call back function implementation of `GNInterstitialDelegate`, it will receive advertisement processing cycle events.
+- CallBack function implementation of `GNInterstitialDelegate`, it will receive advertisement processing cycle events.
 
     ```objc
     @protocol GNInterstitialDelegate <NSObject>
@@ -166,16 +166,16 @@ Display of new interstitial ad, you will need to display after re-loading ad.
     @end
     ```
 
-## About using iOS SDK from Swift
+## Using iOS SDK from Swift
 
-You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.  
+You can use iOS SDK (Objective-C) class from the Swift, by writing the import statement of header files in a file called Objective-C bridging header.  
 - Add `<ProjectName>-Bridging-Header.h` file to project.  
 - Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.  
 
     ```objc
     #import <GNAdSDK/GNInterstitial.h>
     ````
-- Set file name in the "Build Settings" in project.  
-In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to  
+- Set file name in the "Build Settings" to project.  
+In settings, please select a target in the project root and set `<ProjectName>-Bridging-Header.h` to  
 「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」.
 ![image](images/swift-bridging.png)
