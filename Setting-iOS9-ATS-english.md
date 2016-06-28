@@ -11,7 +11,7 @@ If you disabled "ATS", you will also be able to deliver Ads but only limited to 
 1. Add top position following Key in App's Info.plist File.   
 `NSAppTransportSecurity` (Dictionary)
 
-2. Add under "NSAppTransportSecurity" following Key, and change "yes".
+2. Add under "NSAppTransportSecurity" following Key and change "yes".
 `NSAllowsArbitraryLoads` (Boolean)
 
 ![image](images/info_plist_ats.png)
