@@ -14,21 +14,21 @@ A: It is management ID issued by AdsDeliveryZone from Geniee.
 
 ---
 
-Q: Can you tell us the meaning of the type of set to SDK `adSizeType` argument?
+Q: What is the meaning of the type of set to SDK `adSizeType` argument?
 
 A: If you want to know about kind of argument, please see the document [setting of ad size type].
 
 ---
 
-Q: AdsZone of 320x100 size has been displayed shifted to upper position on Screen.  
-   What should I do?
+Q: The AdsZone of 320x100 size has been displayed shifted to upper position on Screen. 
+
 
 A: It is necessary to set `GNAdSizeTypeW320H100` to `adSizeType` parameters that are in SDK implementation source.
 
 ---
 
-Q: There is a `Undefined _OBJC_CLASS _ $ _ ASIdentifierManager` build errors.  
-   What should I do ?
+Q: There is a `Undefined _OBJC_CLASS _ $ _ ASIdentifierManager` build errors.
+   
 
 A: Please add `AdSupport.framework` framework to Xcode project.
 
@@ -46,9 +46,9 @@ A: Yes, by using the Objective-C bridging header, SDK can support Swift language
 
 ---
 
-Q: I have a trouble that the ad does not display on the screen.
+Q: The ad does not display on the screen.
 
-A: Please check the following instruction;  
+A: Please check ;  
 - Have you set delivery for `APP_ID` to SDK? 
 - Is it registered AdSource to `APP_ID` zone?  
 - Is Delivery status of AdSource registered "Delivery Now"?  
