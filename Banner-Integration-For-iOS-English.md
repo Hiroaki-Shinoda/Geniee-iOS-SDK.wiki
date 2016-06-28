@@ -252,10 +252,10 @@ Select target from Project Root, and set `<ProjectName>-Bridging-Header.h` to ã€
     }
     ```
 
-# Implementation of the simultaneous acquisition of multiple frame advertising
-Simultaneous acquisition of multiple ads and implemention is on these following methods;
+# Implementation of the simultaneous acquisition for multiple frame advertising
+Simultaneous acquisition and implementation of multiple ads is on these following methods;
 
-- In the same time you get the number frame of the ad and initialise the instance by specifying the AppID of multiple frames.
+- In the same time you can get the number frame of the ad and initialise the instance by specify the AppID of multiple frames.
 - You can simultaneously acquire up to 10 frame of the ad.
 - Separate each AppID by a comma, please do not put a space between the AppID.
 
@@ -463,9 +463,9 @@ In addition, by the return value of the function, and control that you do not la
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
 
-## About using iOS SDK from Swift
+## Using iOS SDK from Swift
 
-You can take advantage of iOS SDK (Objective-C) class from the Swift by writing the import statement of header files in a file called Objective-C bridging header.
+You can use iOS SDK (Objective-C) class from the Swift by writing the import statement of header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to project.
 - Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
