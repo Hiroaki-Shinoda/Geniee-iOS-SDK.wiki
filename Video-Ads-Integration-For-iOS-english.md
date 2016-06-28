@@ -1,11 +1,10 @@
 ## Implementation of Video Ads
 
-Video ads are as well as interstitial ads, full-screen advertising,  
-start-up of the application, video of pre-roll, such as level reading of the game,  
-will be displayed at the time of screen switching apps.
+Video ads and interstitial ads, full-screen advertising,  
+start-up the apps, pre-roll video, level reading of the game will be displayed at the time of screen switching apps.
 
-## Ready for Implementation  
-To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
+## Implementation Preparation
+To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol  
@@ -34,7 +33,7 @@ iOS video ad delivery use this following class.
     GNAdVideo *_videoAd;
     ```
 
-4. Initializes the instance of `GNAdVideo`.
+4. Initialise the instance of `GNAdVideo`.
     ```objc
     _videoAd = [[GNAdVideo alloc] initWithID:@"YOUR_SSP_APP_ID_FOR_VIDEO"];
     ```
@@ -52,7 +51,7 @@ YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
     _videoAd.rootViewController = self;
     ```
 
-7. When you release the instance of `GNAdVideo`, and set the delegate to `nil`.
+7. When you release the instance of `GNAdVideo` set the delegate to `nil`.
     ```objc
     - (void)dealloc
     {
@@ -96,7 +95,7 @@ YOUR_SSP_APP_ID sets management ID of AdsZone in Geniee.
 ## Load Video Ads
 
 Load video ads display for the tag from Ad server.  
-GNAdVideo is preloaded before display, it is recommended that you use at the appropriate time to prepare for the ad has been completed.  
+GNAdVideo is preloaded before display, please set the appropriate time to prepare for completion of ads.
 - If it successes to load, it will be notified by `onGNAdVideoReceiveSetting` callback function of delegate.  
 - If it fails to load, it will be notified by `onGNAdVideoFailedToReceiveSetting` callback function of delegate.  
 
@@ -106,8 +105,8 @@ GNAdVideo is preloaded before display, it is recommended that you use at the app
 
 ## Display Video Ads
 
-When you are ready to display video ads, you must see if you are ready before displaying.  
-- In the following example, to display the video ads at the time of the screen transition.  
+Please check whether video ads is ready to be displayed before displaying period.
+- This example explains how to display video ads at the time of the screen transition.
 
     ```objc
     - (void)showEventFunc
@@ -121,12 +120,12 @@ When you are ready to display video ads, you must see if you are ready before di
     - Parameter`self`：Variable of ViewController of the current screen
 
 ## Update Video Ads  
-Display of new video ad, you will need to display to re-load ads.
+To update video ads, you need to display to re-load ads.
 
 ## Set Alternative Interstitial Ads
 
-- Video ad when there is no stock or acquisition failure, you can display alternative interstitial ads.  
-- Setting of alternative interstitial ads and set management ID of interstitial AdZone.  
+- When there is no stock or acquisition failure on the video ads, you can display alternative interstitial ads.  
+- Sett the alternative interstitial ads and set management ID of interstitial AdZone.  
 
     ```objc
     [_videoAd setAlternativeInterstitialAppID:@"YOUR_SSP_APP_ID_FOR_INTERSTITIAL"];
@@ -134,7 +133,7 @@ Display of new video ad, you will need to display to re-load ads.
 
 ## GNAdVideoDelegate protocol
 
-- Implement CallBack function of `GNAdVideoDelegate`, you will receive advertisement processing cycle events.  
+- Implement CallBack function of `GNAdVideoDelegate` and you will receive advertisement processing cycle events.  
 
     ```objc
     @protocol GNAdVideoDelegate <NSObject>
@@ -160,9 +159,9 @@ Display of new video ad, you will need to display to re-load ads.
     @end
     ```
 
-## About using iOS SDK from Swift
+## Using iOS SDK from Swift
 
-You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
+You can use iOS SDK (Objective-C) class from the Swift, by writing the import statement of header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to project.
 - Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
@@ -170,6 +169,6 @@ You can take advantage of iOS SDK (Objective-C) class from the Swift, is availab
     #import <GNAdSDK/GNAdVideo.h>
     ````
 - Set file name in the "Build Settings" in project.  
-In settings, select a target in the project root, and set `<ProjectName>-Bridging-Header.h` to 
+In settings, please select a target in the project root and set `<ProjectName>-Bridging-Header.h` to 
 「Build Settings」->「Swift Compiler - Code Generation」->「Objective-C bridging header」.  
 ![image](images/swift-bridging.png)
