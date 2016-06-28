@@ -3,9 +3,9 @@
 ### Implementation of iOS Banner Ads
 
 Banner Ads are placed on top or under position of application screen.
-The size setting of the Ad placement, it can be deployed as an in-line advertising or icon-based advertising.
+The size setting of the Ad placement, it can be placed as an in-line advertising or icon-based advertising.
 
-### Ready for implementation
+### Implementation Preparation
 
 To implement the banner ads, you need to install Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
@@ -37,13 +37,13 @@ iOS banner ad delivery use these following classes;
     GNAdView *_adView;
     ```
 
-4. Initialize an instance of `GNAdView`
+4. Instance of Initialising `GNAdView` 
     ```objc
     _adView = [[GNAdView alloc] initWithFrame:CGRectMake(0, 20, 320, 50)
                                    adSizeType:GNAdSizeTypeSmall appID:@"YOUR_SSP_APP_ID"];
     ```
-in it WithFrame parameter set Advertising screen arrangement region.
-ad Size Type parameter set Advertising size type.
+initWithFrame parameter sets Advertising screen layout area.
+adSizeType parameter set Advertising size type.
 "YOUR_SSP_APP_ID" set ManagementID of AdvertisingZone on Geniee.
 
 5. Set delegate of `GNAdView`
@@ -63,7 +63,7 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     [self.view addSubview:_adView];
     ```
 
-8. load Advertising, and display it.
+8. load Advertising and display it.
     ```objc
     [_adView startAdLoop];
     ```
@@ -126,9 +126,9 @@ It can deploy as Icon-based advertising and in-line advertising from Advertising
 ### Banner Rotation (refresh)
 
 From the management screen, you can set the banner rotation (refresh).  
-If you set, it will automatically refreshed with ads interval specified number of seconds (30 to 120).  
-If you want to stop the refresh, it will be possible with either the following methods.  
-- From the management screen, and disable "Enable banner rotation".  
+If you set it, it will automatically refreshed with ads interval specified number of seconds (30 to 120).  
+If you want to stop the refresh, please follow this steps;  
+- From the management screen and disable "Enable banner rotation".  
 - Call `stopAdLoop` function.  
 
     ```objc
@@ -150,7 +150,7 @@ If you want to stop the refresh, it will be possible with either the following m
     /// It will be sent when the reading of the advertising data has been completed.
     - (void)adViewDidReceiveAd:(GNAdView *)adView;
 
-    /// It will be sent to when that failed to read the ad in the cause such as a network error.
+    /// It will be sent when that failed to read the ad in the cause such as a network error.
     - (void)adView:(GNAdView *)adView didFailReceiveAdWithError:(NSError *)error;
 
     /// It will be sent immediately before the terminal of the browser by advertising of touch is started.
@@ -173,10 +173,9 @@ If you want to stop the refresh, it will be possible with either the following m
 
 ### Control of screen transition landing page
 
-Landing page of Ads, to start an external browser by default.  
-Call Back function implementation of `GNAdViewDelegate`,  
-it is possible to start in-app browser with URL of the landing page.  
-In addition, by the return value of function, and control that you do not launch an external browser.  
+Use landing page of Ads, to start an external browser by default.  
+CallBack function implementation of `GNAdViewDelegate` to start in-app browser with URL of the landing page.  
+In addition, by the return value of function you can control to not launch an external browser.  
 - YES → Start external browser.  
 - NO  → Don't start external browser.
 
@@ -211,7 +210,7 @@ Expansion and contraction of the advertising display area.
 
 ### For use of the iOS SDK from Swift
 
-To take advantage of the iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of the header files in a file called Objective-C bridging header.
+To take advantage of the iOS SDK (Objective-C) class from the Swift, you need to write the import statement of the header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to the project.
 - Describes the import statement in `<ProjectName>-Bridging-Header.h` file.
 
@@ -254,9 +253,9 @@ Select target from Project Root, and set `<ProjectName>-Bridging-Header.h` to �
     ```
 
 # Implementation of the simultaneous acquisition of multiple frame advertising
-Simultaneous acquisition of multiple ads and implemented is on these following methods;
+Simultaneous acquisition of multiple ads and implemention is on these following methods;
 
-- In the same time you get the number frame of the ad, and initializes the instance by specifying the AppID of multiple frames.
+- In the same time you get the number frame of the ad and initialise the instance by specifying the AppID of multiple frames.
 - You can simultaneously acquire up to 10 frame of the ad.
 - Separate each AppID by a comma, please do not put a space between the AppID.
 
@@ -292,13 +291,13 @@ Ad simultaneous acquisition iOS multiple AdZones, use the following class.
     GNAdViewRequest *_adViewRequest;
     ```
 
-4. Initialize the instance of `GNNativeAdRequest`
+4. Instance of Initialising `GNNativeAdRequest`
     ```objc
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 
 5. Set the delegate of `GNAdViewRequestDelegate`
-The results of multiple ads load event, you will be notified via the delegate.  
+The results of multiple ads load event will be notified via the delegate.  
 Set the instance variable implements `GNAdViewRequestDelegate` protocol.
     ```objc
     _adViewRequest.delegate = self;
@@ -310,12 +309,12 @@ Set the instance variable implements `GNAdViewRequestDelegate` protocol.
     ```
 
 7. Implementation of `GNAdViewRequestDelegate` protocol  
-Implement Call Back function of `GNAdViewRequestDelegate`, you will receive the results of native ad load event.  
+Implementation of CallBack function `GNAdViewRequestDelegate` will result the native ad load event.  
     ```objc
     - (void)gnAdViewRequestDidReceiveAds:(NSArray*)gnAdViews;
     - (void)gnAdViewRequest:(GNAdViewRequest *)request didFailToReceiveAdsWithError:(NSError *)error;
     ```
-Received Advertisement `GNAdView` is passed in `gnAdViews` argument of the array.  
+Received advertisement of `GNAdView` will be passed in `gnAdViews` argument.  
 The distribution processing of multiple Ads will be done in `AppID` information of `GNAdView`.  
 The number of elements in the array `gridView`：  
     - In case of one `GNAdViewRequest` , when you initialize, specify one App_ID  
@@ -371,7 +370,7 @@ The number of elements in the array `gridView`：
 ### Render Advertisements
 
 Render acquired multiple ads  
-- In order to Ad Rendering, it must be specifying display area size and ad size.
+- In order to Ad Rendering, you must specify display area size and ad size.
 
     ```objc
     - (void)showBannerWithFrame:(CGRect)frame adSize:(CGSize)adSize;
@@ -418,21 +417,21 @@ Example Rendering implementation
     }
     ```
 
-### Ad impressions report
+### Ad Impressions Report
 
 Impression of generation timing  
-- Advertising of rendering both, will be reported automatically impression is generated.  
-- For impressions that has been already reported on advertising, it can not be reported again.  
-- New advertising display, re-acquire the advertisement (or refresh) is required.  
+- Advertising of rendering both will be reported automatically when impression is generated.  
+- The impressions that has been already reported, can not be reported again.  
+- New advertising display and re-acquire the advertisement (or refresh).  
 
 ### Ad click tracking
 
-- When Ads is clicked, it will start the landing page of advertising in an external browser.  
+- when the ad is click, the landing page will start by default in external browser 
 - Automatically counts the number of times the ad clicks.  
 
 ### Control of screen transition landing page
 
-Landing page of the ad, start an external browser by default.  
+Landing page of the ad will start an external browser by default.  
 CallBack function implementation of `GNAdViewRequestDelegate`,  
 it is possible to start in-app browser with the URL of the landing page.  
 In addition, by the return value of the function, and control that you do not launch an external browser.  
@@ -466,7 +465,7 @@ In addition, by the return value of the function, and control that you do not la
 
 ## About using iOS SDK from Swift
 
-You can take advantage of iOS SDK (Objective-C) class from the Swift, is available by writing the import statement of header files in a file called Objective-C bridging header.
+You can take advantage of iOS SDK (Objective-C) class from the Swift by writing the import statement of header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to project.
 - Write Import-Sentence in `<ProjectName>-Bridging-Header.h` file.
 
