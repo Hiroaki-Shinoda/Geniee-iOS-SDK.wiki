@@ -2,7 +2,7 @@
 
 By using the iAd Adapter, you can deliver the iAd advertising from Geniee SDK.
 
-## Setup to Install
+## Set up to Install
 
 iAd Adapter introduction of SDK required for the introduction is as follows;
 
