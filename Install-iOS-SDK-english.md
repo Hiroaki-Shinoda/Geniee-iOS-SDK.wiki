@@ -9,7 +9,7 @@ Installation Steps :
 
 ## Download Geniee iOS SDK  
 
-Download Geniee iOS SDK from the URL below:
+Download Geniee iOS SDK from the URL below;
 
 - **[Geniee iOS SDK](https://github.com/geniee-ssp/Geniee-iOS-SDK/releases)**
 
