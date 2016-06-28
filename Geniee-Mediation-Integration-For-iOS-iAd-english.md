@@ -4,7 +4,7 @@ By using the iAd Adapter, you can deliver the iAd advertising from Geniee SDK.
 
 ## Set up to Install
 
-iAd Adapter introduction of SDK required for the introduction is as follows;
+Introduction Geniee SDK to iAD adapter
 
 1. Install Geniee SDK  
   [Geniee SDK StartGuide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK)
