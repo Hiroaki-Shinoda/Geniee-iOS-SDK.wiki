@@ -136,7 +136,7 @@ Please check whether the interstitial ads is ready to be displayed before displa
 
 ## Update interstitial ads
 
-to display new interstitial ad, you need to display after re-loading ad.
+To update interstitial ads, you need to display after re-loading ad.
 
 ## GNInterstitialDelegate Protocol
 
