@@ -1,9 +1,8 @@
 ## Native Ads Integration For iOS  
-- In the native advertising, SDK is providing advertising content ( parts ) rather than providing a complete ad layout. Therefore please deliver the advertisement in the original design, title, description text, icons etc.  
-- Ads SDK processes Ad impressions , Ad clicks of tracking.  
+- for native ads please provide advertising content (parts) instead of providing a complete ad layout. Please deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
 
-## Ready for Implementation
-To Implement the interstitial ads, you will need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
+## Implementation Preparation
+To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
@@ -12,7 +11,7 @@ Class for iOS Native Ad;
 - GNNativeAd : Class to provide information of Native Ad
 - GNNativeAdRequestDelegate : Protocol to receive loading event of Native Ad
 
-## Getting Native Ad
+## Get Started Native Ad
 
 0. Add `GNAdSDK.framework` to your project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -34,7 +33,7 @@ Class for iOS Native Ad;
     GNNativeAdRequest *_nativeAdRequest;
     ```
 
-4. Initialize `GNNativeAdRequest` instance
+4. Initialise `GNNativeAdRequest` instance
     ```objc
     _nativeAdRequest = [[GNNativeAdRequest alloc] initWithID:@"YOUR_SSP_APP_ID"];
     ```
@@ -113,7 +112,7 @@ The number of elements in the array `GNNativeAd` :
 ## Get Ads in multiple AdZones at the same time  
 
 - In order to get the multiple AdZones of advertising at the same time,  
-  you need to initialize the instance by specifying APPID of multiple AdZones.
+  you need to initialise the instance by specifying APPID of multiple AdZones.
 - It is possible to get maximum 10 Ads at the same time.  
 - Separate multiple APP_ID by comma, Do not put SPACE between APP_ID.  
 
@@ -197,8 +196,8 @@ When Setting is information of native ad in dashboard below :
 
 ## Impression report for Native Ad
 
-- You need to report the impression of advertisement When the Native Ad is rendered.
-- It is not possible to report for impression reported again.
+- When the Native Ad is rendered, you can extract the ad impression report.
+- For impressions native ads that has been previously reported, can not be reported again.
 - You need to request Native Ad again to display new advertisement.
 
     ```objc
@@ -207,7 +206,7 @@ When Setting is information of native ad in dashboard below :
 
 ## Click tracking for Native Ad
 
-- When the native ad is clicked, it will start the landing page of advertising in an external browser.
+- When the native ad is clicked, it will start the ad landing page in the external browser.
 
     ```objc
     [nativeAd trackingClick];
@@ -228,7 +227,7 @@ When Setting is information of native ad in dashboard below :
 
 ## Control of screen transition landing page
 
-Landing page of ads starts in the external browser by default.
+Landing page of ads starts on the external browser by default.
 It is possible to start in apps browser, when the callback function of `GNNativeAdRequestDelegate` is implemented
 And it is also possible to control the activation of an external browser by the returning function.
 - YES : It will start an external browser.
@@ -264,7 +263,7 @@ And it is also possible to control the activation of an external browser by the 
 ## Integration Ads SDK in Swift
 
 It is necessary to write an import statement in header files to Objective-C bridging header file,  
-when it utilizes iOS SDK (Objective-C) class from Swift.  
+when it utilises iOS SDK (Objective-C) class from Swift.  
 - Add `<name of project>-Bridging-Header.h` file to project.
 - Add import in `<name of project>-Bridging-Header.h` file.
 
