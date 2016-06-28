@@ -4,12 +4,12 @@ This Guide explains how to get AppID for SDK distribution on Management Screen.
 
 ## Pre-requisite
 
-It becomes procedure based on the assumption that it is registered AdsZone application has.
+Media and Zone has to be registered on the SSP dashboard
 
 - Media Registered
 - Zone Registered
 
-If it is not registered,please register AdsZone according to the "Manual for Media Company".
+If it is not registered, please register AdsZone according to the "Manual for Media Company".
 
 ## Operation to Get AppID
 
