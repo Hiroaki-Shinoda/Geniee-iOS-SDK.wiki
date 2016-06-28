@@ -2,7 +2,7 @@
 
 You can deliver Geniee Ads from AdMob SDK by using AdMob-Mediation-Adapter.
 
-It has these following functions;  
+The functions;  
 - Add Geniee AdNetwork to AdMob Advertising mediation  
 - Display delivered Ads from Geniee-AdServers in the AdMob SDK  
 - Setting Geniee App ID in AdMob ManagementScreen  
@@ -19,14 +19,14 @@ It has these following functions;
   Refresh ads according to refresh-seconds setting in AdMob.
 
 - How to operate Ads  
-  Tapped Ads, move to Ad's link forward.
+  Tapped Ads and move to Ad's link forward.
 
 - Start how to Ad's link forward  
   Start from Default Browser App.
 
 ## Set up to Install
 
-o AdMob Adapter installation of SDK is required for installation, as follows;
+o AdMob Adapter installation of SDK is required for installation;
 
 1. Introduction AdMob SDK  
   [AdMob SDK StartGuide](https://translate.google.co.jp/translate?sl=ja&tl=en&js=y&prev=_t&hl=ja&ie=UTF-8&u=https%3A%2F%2Fdevelopers.google.com%2Fmobile-ads-sdk%2Fdocs%2Fadmob%2Fios%2Fquick-start%3Fhl%3Dja&edit-text=&authuser=0)
