@@ -51,7 +51,7 @@ You sets instance variables employing `GNInterstitialDelegate` protocol.
     _interstitial.rootViewController = self;
     ```
 
-7. When you release instance of `GNInterstitial`, and set delegate to `nil`.
+7. When you release instance of `GNInterstitial`, set delegate to `nil`.
     ```objc
     - (void)dealloc
     {
