@@ -1,7 +1,7 @@
 ## Native Ads Integration For iOS  
-- for native ads please provide advertising content (parts) instead of providing a complete ad layout. Please deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
+For native ads please provide advertising content (parts) instead of providing a complete ad layout. Please deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
 
-## Implementation Preparation
+## Preparation
 To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -11,7 +11,7 @@ Class for iOS Native Ad;
 - GNNativeAd : Class to provide information of Native Ad
 - GNNativeAdRequestDelegate : Protocol to receive loading event of Native Ad
 
-## Get Started Native Ad
+## Set up Native Ad
 
 0. Add `GNAdSDK.framework` to your project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
