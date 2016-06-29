@@ -4,7 +4,7 @@ This guide explains the configuration procedure of iOS9 with the new app "App Tr
 
 Function of ATS is to secure connection on App and Web. 
 
-If you enabled ATS permit, you will not be able to communicate on http connection which will also affect or result problem on the Ad delivery.
+If you enabled ATS permit, you will not be able to communicate on http connection. It might affect or result problem on the Ad delivery.
 If you disabled "ATS", you will also be able to deliver Ads but only limited to the application developed by Xcode7.
 
 ## Setting Manual for ATS
