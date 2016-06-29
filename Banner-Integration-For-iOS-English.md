@@ -125,10 +125,10 @@ You can deploy as icon-based advertising or in-line advertising based on the siz
 
 ### Banner Rotation (refresh)
 
-From the management screen, you can set the banner rotation (refresh).  
+From the SSP dashboard, you can set the banner rotation (refresh).  
 If you set it, it will automatically refreshed with ads interval specified number of seconds (30 to 120).  
 If you want to stop the refresh, please follow this steps;  
-- From the management screen and disable "Enable banner rotation".  
+- From the SSP dashboard and disable "Enable banner rotation".  
 - Call `stopAdLoop` function.  
 
     ```objc
@@ -202,7 +202,7 @@ Expansion and contraction of the advertising display area.
         _adView.rootViewController = self;
         [self.view addSubview:_adView];
         // Expansion of 320x50 banner ad
-        // frame:Display area ,adSize:Set in management screen ad sizes
+        // frame:Display area ,adSize:Set in SSP dashboard ad sizes
         [_adView showBannerWithFrame:CGRectMake(0, 20, 375, 58)
                                      adSize:CGSizeMake(320, 50)];
         [_adView startAdLoop];
@@ -263,7 +263,7 @@ Simultaneous acquisition and implementation of multiple ads is on these followin
     _adViewRequest = [[GNAdViewRequest alloc] initWithID:@"APPID1,APPID2,APPID3,...,APPID10"];
     ```
 - If you want to exclude ads duplicate when you get multiple AdsZones of advertising at the same time,  
-  please uncheck "whether to use banner rotation" each AdZones in the management screen.
+  please uncheck "whether to use banner rotation" each AdZones in the SSP dashboard.
 
 ### Class and protocol  
 Ad simultaneous acquisition iOS multiple AdZones, use the following class.  
@@ -376,7 +376,7 @@ Rendering to get multiple ads
     - (void)showBannerWithFrame:(CGRect)frame adSize:(CGSize)adSize;
     ```
 - frame  → Display area size, area size to display ads in App  
-- adSize → Ad size, ad size that you specified when AdZone registered in the management screen
+- adSize → Ad size, ad size that you specified when AdZone registered in the SSP dashboard
 
 Example Rendering implementation  
 - Example implementation of UITableViewController：
