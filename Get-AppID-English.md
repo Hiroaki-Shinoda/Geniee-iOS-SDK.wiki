@@ -1,10 +1,10 @@
 # Get AppID
 
-This Guide explains how to get AppID for SDK distribution on Management Screen.
+This Guide explains how to get AppID for SDK distribution on SSP Dashboard.
 
 ## Pre-Requisite
 
-Media and Zone has to be registered on the SSP dashboard
+Media and Zone has to be registered on the SSP Dashboard
 
 - Media Registered
 - Zone Registered
@@ -13,21 +13,21 @@ If it is not registered, please register AdsZone according to the "Manual for Me
 
 ## Steps to Get AppID
 
-1. Login Management Screen
-2. Go to Zone List Screen
-3. Set up Ads-Tag Windows
+1. Login SSP Dashboard
+2. Go into Inventory tab and Zone List
+3. Set up Ads-Tag 
 
-## Login Management Screen
+## Login SSP Dashboard
 
 ![image](images/login_screen.png)
 
 ## Go to Zone List Screen
 
-Click URL link of "WebSiteNames or AppNames" in MediaList from Inventory.
+Click URL link of "WebSiteNames or AppNames" in Media List from Inventory.
 
 ![image](images/admin-medialist.png)
 
-## Set up Ads-TagWindows
+## Set up Ads-Tag Windows
 
 Click "About AdsTag" button in ZoneList.
 
