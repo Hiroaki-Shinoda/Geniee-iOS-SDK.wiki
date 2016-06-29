@@ -17,7 +17,7 @@ To start AdMob Adapter For Geniee Mediation, please follow the instructions belo
 
 1. Create Geniee's Ad Source
 
-    Create AdSourcers for AdMob AdsDelivery from Geniee Management Screen.  
+    Create AdSourcers for AdMob AdsDelivery from the SSP dashboard.  
     Set Tag Information in Ad Source.  
     Input the contents of the Tag column：  
     ```html
