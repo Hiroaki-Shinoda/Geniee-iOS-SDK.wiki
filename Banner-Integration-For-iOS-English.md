@@ -2,8 +2,8 @@
 
 ### Implementation of iOS Banner Ads
 
-Banner Ads are placed on top or under position of application screen.
-The size setting of the Ad placement, it can be placed as an in-line advertising or icon-based advertising.
+Banner ads are placed at bottom or top of application screen.  
+You can use as an icon-based advertising or in-line advertising depending on the ad size setting.
 
 ### Preparation
 
@@ -109,9 +109,9 @@ Set the instance variable adopted `GNAdViewDelegate` protocol.
     }
     ```
 
-### Setting of Advertising size type
+### Setting ad size type
 
-It can deploy as Icon-based advertising and in-line advertising from AdvertisingZone size type setting.
+You can deploy as icon-based advertising or in-line advertising based on the size type setting of ad inventory.
 - Banner-based advertising : GNAdSizeTypeSmall、GNAdSizeTypeTall、GNAdSizeTypeW320H100
 - Icon-based advertising   : GNAdSizeTypeW57H57、GNAdSizeTypeW76H76
 
@@ -173,7 +173,7 @@ If you want to stop the refresh, please follow this steps;
 
 ### Control of screen transition landing page
 
-Use landing page of Ads, to start an external browser by default.  
+Landing page of Ads will start on an external browser by default.  
 CallBack function implementation of `GNAdViewDelegate` to start in-app browser with URL of the landing page.  
 In addition, by the return value of function you can control to not launch an external browser.  
 - YES → Start external browser.  
@@ -210,7 +210,7 @@ Expansion and contraction of the advertising display area.
 
 ### For use of the iOS SDK from Swift
 
-To take advantage of the iOS SDK (Objective-C) class from the Swift, you need to write the import statement of the header files in a file called Objective-C bridging header.
+To use iOS SDK (Objective-C) class from the Swift, you need to write the import statement of the header files in a file called Objective-C bridging header.
 - Add `<ProjectName>-Bridging-Header.h` file to the project.
 - Describes the import statement in `<ProjectName>-Bridging-Header.h` file.
 
@@ -367,9 +367,9 @@ The number of elements in the array `gridView`：
     }
     ```
 
-### Render Advertisements
+### Rendering Ad
 
-Render acquired multiple ads  
+Rendering to get multiple ads    
 - In order to Ad Rendering, you must specify display area size and ad size.
 
     ```objc
