@@ -1,6 +1,6 @@
 ## Optimisation of Ad Delivery
 
-It optimise ad delivery to use IDFA and Position information, etc. and we can maximise revenue to your Ad-Zone.
+Optimisation to achieve optimal Ad delivery and maximize revenue from Adzones by using IDFA and geo location information, etc.
 
 ## Use IDFA (Identification For Advertisers)
 
@@ -12,7 +12,7 @@ It optimise ad delivery to use IDFA and Position information, etc. and we can ma
 
 ## Use "GeoLocation" Location Information (optional)
 
-It is available SDK 1.4.0 or a later version.
+SDK 1.4.0 or later version is available
 
 1. Set "geoLocationEnable" parameter to "YES"  
     ```objc
