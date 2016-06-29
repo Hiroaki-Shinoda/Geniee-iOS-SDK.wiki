@@ -18,7 +18,7 @@ Introduction Geniee SDK to iAD adapter
 ## Install iAd Ad Delivery
 
 1. Setting Geniee Ad Source  
-    Set AdSource to delivery Screen.iAd ads from Geniee Management Screen.  
+    Set AdSource to delivery Screen.iAd ads from the SSP dashboard.  
     Write tag information in Ad Source.  
     Input contents of Tag column：  
     ```html  
