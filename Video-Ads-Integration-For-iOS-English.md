@@ -1,9 +1,9 @@
 ## Implementation of Video Ads
 
-Video ads and interstitial ads, full-screen advertising, start-up the apps, pre-roll video, level reading of the game will be displayed at the time of screen switching apps.
+Video ads and interstitial ads will be displayed at the time of apps screen switching, like start-up the apps, pre-roll video, level reading of the game.
 
 ## Preparation
-To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
+To Implement the Video ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and protocol  
