@@ -6,7 +6,7 @@ Features ;
 - Add Geniee AdNetwork to AdMob Advertising mediation  
 - Display delivered Ads from Geniee-AdServers in the AdMob SDK  
 - Setting Geniee App ID in AdMob ManagementScreen  
-- Display ClickCounts, Ads delivered from Geniee in AdMob-ReportScreen.
+- Display ClickCounts, Ads delivered from Geniee in AdMob-Reporting page.
 
 ## AdMob-Mediation-Adapter specifications
 
