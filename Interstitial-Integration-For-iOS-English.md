@@ -12,7 +12,7 @@ iOS interstitial ad delivery use the following classes;
 - GNInterstitial   Asynchronous acquisition interstitial Ads, Class for Display  
 - GNInterstitialDelegate   Interstitial cycle event processing protocol
 
-## Initialise Interstitial Ads
+## Set Up Interstitial Ads
 
 0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -110,8 +110,8 @@ Please set the appropriate time to prepare the completion of Ad
 
 ## Display Interstitial Ads
 
-Please check whether the interstitial ads is ready to be displayed before displaying period.  
-- This example explains how to display interstitial at the time of the screen transition.  
+Please check the display interstitial ads before delivering.  
+- Example explains how to display interstitial at the time of the screen transition.  
 
     ```objc
     - (void)showEventFunc
