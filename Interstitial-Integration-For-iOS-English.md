@@ -1,6 +1,6 @@
 ## Implementation of Interstitial Ads
 
-Interstitial ads is full-screen advertising, which is displayed while switching the app screen, like during start-up the application, reading.
+Interstitial ads are full-screen advertising that cover the interface of the host app. The ads are typically displayed at natural transition points in the flow of an app, such as start-up the application, or between activities or during the pause between levels in a game.
 
 ## Preparation 
 To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
