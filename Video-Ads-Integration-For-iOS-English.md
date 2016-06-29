@@ -3,7 +3,7 @@
 Video ads and interstitial ads, full-screen advertising,  
 start-up the apps, pre-roll video, level reading of the game will be displayed at the time of screen switching apps.
 
-## Implementation Preparation
+## Preparation
 To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
@@ -12,7 +12,7 @@ iOS video ad delivery use this following class.
 - GNAdVideo   Asynchronous retrieve the video ads and the class for display  
 - GNAdVideoDelegate   Interstitial cycle event processing protocol  
 
-## Initialize of video ads
+## Set up video ads
 
 0. Add `GNAdSDK.framework` to project. [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
