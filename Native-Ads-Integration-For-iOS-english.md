@@ -1,8 +1,8 @@
 ## Native Ads Integration For iOS  
-For native ads please provide advertising content (parts) instead of providing a complete ad layout. Please deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
+Native ads provide advertising content (parts) instead of providing a complete image. So that you can deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
 
 ## Preparation
-To Implement the interstitial ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
+To Implement the Native ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
 [Start Guide](https://github.com/geniee-ssp/Geniee-iOS-SDK/wiki/Install-iOS-SDK-english)
 
 ## Class and Protocol
@@ -149,7 +149,7 @@ You need to render Native Ad based on information of received data.
     app_targetAge | NSString | Target age of App (e.g:ios App:rating)
 
 - e.g.:Implementation of UITableViewController :
-When Setting is information of native ad in dashboard below :
+In the case the native ads information is set in dashboard :
     - title
     - description
     - icon image URL
