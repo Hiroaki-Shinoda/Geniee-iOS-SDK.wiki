@@ -1,5 +1,5 @@
 ## Native Ads Integration For iOS  
-Native ads provide advertising content (parts) instead of providing a complete image. So that you can deliver the advertisement in the original design, title, description text, icons etc. Ad impressions, ad clicks tracking, processing Advertising SDK.
+Native Ads are a component-based ad format that allow publisher to display the customized ads on the application, how layouts headlines and call to action button. By choosing colors, image size and fonts etc for your application, you are able to display natural, well matched advertisement that can give better user experience. Ad impressions, ad clicks tracking, processing Advertising SDK.
 
 ## Preparation
 To Implement the Native ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process.
