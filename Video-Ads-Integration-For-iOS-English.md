@@ -1,6 +1,6 @@
 ## Implementation of Video Ads
 
-Video ads and interstitial ads will be displayed at the time of apps screen switching, like start-up the apps, pre-roll video, level reading of the game.
+VIDEO ads are displayed at natural transition points in the flow of an app like interstitial ads, such as start-up the application, or between activities or during the pause between levels in a game.
 
 ## Preparation
 To Implement the Video ads, you need to install the Geniee SDK to the project. Please follow the Start Guide for the process. 
