@@ -25,7 +25,7 @@ If it is not registered, please register AdsZone according to the "Manual for Me
 
 Click URL link of "WebSiteNames or AppNames" in Media List from Inventory.
 
-![image](images/admin-medialist.png)
+![image](images/sdk-man_english/sdk_man01.png)
 
 ## Set up Ads-Tag Windows
 
